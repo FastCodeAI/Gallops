@@ -142,12 +142,12 @@ file's hash as it ran. The trainer's run file (run.json, 1.07 MB) is in POINTERS
 
   [runs.checkpoint]
   model = "drivejepa_physicalai_motion_history"
-  train_run = "h19-r1-history-shown"
+  train_run = "h20-r1-history-shown"
   step = 930
   step_unit = "optimizer_step"
   weights_sha256 = "d1a40752613e0dad4e678bc44cba904dc314fc7b57ebfd5dcd79c592450b4f4e"
   file = "p00.2.pt"
-  location = "{weights}/drivejepa_physicalai_motion_history/h19-r1-history-shown/step_000000930/"
+  location = "{weights}/drivejepa_physicalai_motion_history/h20-r1-history-shown/step_000000930/"
   sidecar = false
 
   [[runs.results]]
@@ -251,12 +251,12 @@ chosen check is 0.6 (step 2,790). It was stopped twice and resumed from its save
 
   [runs.checkpoint]
   model = "drivejepa_physicalai_motion_history"
-  train_run = "h19-r2-history-hidden"
+  train_run = "h20-r2-history-hidden"
   step = 2790
   step_unit = "optimizer_step"
   weights_sha256 = "35c83bf67e89b4579cb3d8f77fc45862da2f0b2070caecc1f5193caed940dd9a"
   file = "p00.6.pt"
-  location = "{weights}/drivejepa_physicalai_motion_history/h19-r2-history-hidden/step_000002790/"
+  location = "{weights}/drivejepa_physicalai_motion_history/h20-r2-history-hidden/step_000002790/"
   sidecar = false
 
   [[runs.results]]

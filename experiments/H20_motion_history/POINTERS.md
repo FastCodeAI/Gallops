@@ -30,7 +30,7 @@ starting model exactly (`04_model_and_trainer/tables/step0_check.json`).
 
 ### H20.r1, history shown
 
-Template location `{weights}/drivejepa_physicalai_motion_history/h19-r1-history-shown/step_<n>/`. Where it sits:
+Template location `{weights}/drivejepa_physicalai_motion_history/h20-r1-history-shown/step_<n>/`. Where it sits:
 `{approach4_store}/runs/arm_A/`. The chosen check is `ckpt/p00.2.pt`, which the record pins. `ckpt/p00.0.pt` drove the wiring proof.
 
 | File | Bytes | sha256 |
@@ -47,7 +47,7 @@ Template location `{weights}/drivejepa_physicalai_motion_history/h19-r1-history-
 
 ### H20.r2, history hidden
 
-Template location `{weights}/drivejepa_physicalai_motion_history/h19-r2-history-hidden/step_<n>/`. Where it sits:
+Template location `{weights}/drivejepa_physicalai_motion_history/h20-r2-history-hidden/step_<n>/`. Where it sits:
 `{approach4_store}/runs/arm_B/`. The chosen check is `ckpt/p00.6.pt`, which the record pins.
 
 | File | Bytes | sha256 |
