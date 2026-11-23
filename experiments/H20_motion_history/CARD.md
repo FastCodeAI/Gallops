@@ -19,7 +19,7 @@ Eight past states of the car (the last 4 s, one every 0.5 s, built from poses on
 
 ## Predictions
 
-⚠️ Not pre-registered: the rule was written on 17 Nov 05:01 and hashed (sha256 f8f4b975…a450, amendment 1 at 07:10) before the first training step on 18 Nov 03:09, in a folder outside git, so no commit date shows it
+⚠️ Not pre-registered: the rule was written on 17 Nov 05:01, amended at 07:10, and hashed after the amendment (sha256 f8f4b975…a450) before the first training step on 18 Nov 03:09, in a folder outside git, so no commit date shows it
 
 ## What we learned
 

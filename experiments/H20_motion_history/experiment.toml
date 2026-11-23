@@ -25,7 +25,7 @@ and one into the scorer's rating head, and trained with the generator and the sc
 training: it passes only if the model shown the history scores at least 0.8194 on average (the starting \
 model's 0.7527 plus 0.0667, two scenes of 30) and above the same training with the history always hidden. \
 Anything else refutes it."""
-predictions = "none: the rule was written on 17 Nov 05:01 and hashed (sha256 f8f4b975…a450, amendment 1 at 07:10) before the first training step on 18 Nov 03:09, in a folder outside git, so no commit date shows it"
+predictions = "none: the rule was written on 17 Nov 05:01, amended at 07:10, and hashed after the amendment (sha256 f8f4b975…a450) before the first training step on 18 Nov 03:09, in a folder outside git, so no commit date shows it"
 narrative = "experiments/H20_motion_history/README.md"
 parents = ["H17"]
 learned = """Giving the generator and the scorer the car's own motion over the last 4 s did not improve \
