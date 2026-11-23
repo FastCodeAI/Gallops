@@ -64,8 +64,8 @@ scenes) and above the hidden copy's.
 ## Decision
 
 Parked, verdict negative. The checkpoints never went to paddock's regression gate, because neither was a
-candidate to ship: the rule written beforehand had already said FAIL. No decision row: nothing here
-changes what the team does next. The hidden copy's gain (retraining on cached tokens without GridMask, the
+candidate to ship: the rule written beforehand had already said FAIL. No decision row yet: D21 made this
+experiment the next one, and what follows it is for the team to decide. The hidden copy's gain (retraining on cached tokens without GridMask, the
 rule file's amendment 1) is a possible new hypothesis for the team to decide on. `det_grid_sample.py` is a
 candidate for a separate enabler PR under `src/gallops/`; it needs torch tests that CI cannot run.
 
