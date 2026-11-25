@@ -49,8 +49,15 @@ decided = "no patch to ActWorld's agent; H21.r1 compares the two scorers on the 
 source = "checks/check2_code_diff.md; full diffs in POINTERS.md"
 
 [[checks]]
-name = "Check 3: adapter built, paddock verify (stopped here)"
+name = "Check 3: adapter built, paddock verify"
 date = 2026-11-26
-result = "FAIL, on the release, not the adapter: upstream's own load (ActWorldJEPAAgent.initialize, which run_pdm_score.py calls) refuses actworld_navsim_v2.ckpt under the documented command (actworld_critic_variant=f2_base_residual, training_stage=actor) because the published file holds only state_dict, without the actworld_critic_variant and actworld_training_stage fields training writes, so it reads as 'legacy'. Its tensors load exactly under either variant (0 missing, 0 unexpected), but the variants score differently (F2: base logit + 0.05 tanh(residual); legacy: a gated fusion), and the selectors are F2's. Upstream's run_navtest.sh fails the same way (argued from the same call; not run)."
-decided = "stopped for Siddesh: supply the two missing fields at load (no tensor changes), or ask the authors"
-source = "paddock verify log (POINTERS.md); actworld_agent.py:1317-1327, 1380-1400 at 19616302"
+result = "First FAIL, on the release: upstream's own restore (ActWorldJEPAAgent.initialize, which run_pdm_score.py calls) refuses actworld_navsim_v2.ckpt under the documented command (critic variant f2_base_residual, stage actor), because the published file holds only its state dict, without the actworld_critic_variant and actworld_training_stage fields training writes, so it reads as legacy. Its tensors load exactly under either variant (0 missing, 0 unexpected), but the variants score differently (F2: base logit + 0.05 tanh(residual); legacy: a gated fusion), and the selectors are F2's. With the two fields supplied in memory (Siddesh's decision of 26 Nov; no tensor changed, the file keeps its sha256): PASS, 9 of 9 contract checks. Strength: proof."
+decided = "the adapter supplies the two absent fields to ACTWORLD_CHECKPOINT at load, logs it and reports it in diagnostics(); upstream's run_navtest.sh gets the same through an in-memory wrapper (scripts/upstream_wrapper/); H21.r1 is the test of the fix; no issue opened with the authors yet"
+source = "paddock verify logs verify.log (fail) and verify2.log (pass), POINTERS.md; actworld_agent.py:1317-1327, 1380-1400 at 19616302"
+
+[[checks]]
+name = "Check 4: reranker off against drivejepa, momentum off, 50 navtest scenes"
+date = 2026-11-26
+result = "Parity: 50 of 50 plans bit-identical (max waypoint difference 0.0 m), the same 50 tokens. With the reranker off every plan driven is an original Drive-JEPA proposal (final pick = base pick, refinement 0 m, 50 of 50). With the reranker on, on the same 50: the final pick differs from the base pick on 6 (the gain selector accepted 2 reranks; the reranked argmax alone differs on 2), and the refinement moved the driven plan on all 50: per-plan maximum waypoint displacement median 3.8 mm, mean 6.9 cm, max 1.09 m (mean displacement max 0.66 m). So the A arms differ from D by reranking and refinement. Strength: proof for parity; the counts are measured on 50 scenes (smoke)."
+decided = "the adapter is wired as drivejepa with the reranker off; step 1 reads A against D as reranking plus refinement, not reranking alone"
+source = "scripts/check4_parity.py; its report check4_parity.json; paddock runs drivejepa 20261125T204004-760423, actworld 20261125T210719-499b00 (off) and 20261125T211111-258aa8 (on), all valid: false (site overrides); POINTERS.md"

@@ -1,0 +1,187 @@
+# H21's cross-model pairs for paddock's gate: `python -m tools.gate check gate.toml`, from a paddock checkout.
+#
+# The queue pairs a candidate only with its own model's baselines, so it scores D->D+m (drivejepa) and
+# A->A+m (actworld) itself. The two pairs that cross models are here, one per gate subset (--tier all):
+#   D+m -> A+m   drivejepa with momentum (the queue's baseline) against actworld with momentum (actworld --baseline)
+#   D   -> A     drivejepa, DRIVEJEPA_MOMENTUM=off, against actworld, DRIVEJEPA_MOMENTUM=off
+# The interaction (A+m - D+m) - (A - D) is scripts/interaction.py on the same four runs.
+#
+# Not runnable yet: every run id in <angle brackets> is a queue job that has not been submitted (H21's
+# record, the queue plan). D+m below is the queue's drivejepa baseline as of 2026-11-26 (job
+# 20261026T232633-naren-4b7a and the baselines it kept); bench2drive_quick and alpasim_quick have no
+# entry of their own and fall back to their benchmark's, as the gate does. Those baselines ran at
+# paddock commits from 23-27 Oct; see the queue plan for why D+m may need remaking at the A arms' commit.
+#
+# `*_results` name the results store holding each run: the queue checkout of the commit it ran at,
+# under the site's queue root (written {paddock_site}/queue/... here; gallops does not resolve it).
+# Subset names as in paddock's tools/gate_smoke/; can_ship as each subset's own file sets it.
+
+# kitscenes: D+m -> A+m
+[[pair]]
+bench = "kitscenes"
+subset = "kitscenes"
+baseline = "drivejepa:20261023T195836-e90d98"
+baseline_results = "{paddock_site}/queue/checkouts/d889539c90070f44d9690bf49d92a9ffa09b8982/results"
+candidate = "actworld:<A+m run id, actworld --baseline>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+
+# kitscenes: D -> A
+[[pair]]
+bench = "kitscenes"
+subset = "kitscenes"
+baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
+baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
+candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+
+# nuscenes: D+m -> A+m
+[[pair]]
+bench = "nuscenes"
+subset = "nuscenes"
+baseline = "drivejepa:20261023T200508-261359"
+baseline_results = "{paddock_site}/queue/checkouts/d889539c90070f44d9690bf49d92a9ffa09b8982/results"
+candidate = "actworld:<A+m run id, actworld --baseline>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+
+# nuscenes: D -> A
+[[pair]]
+bench = "nuscenes"
+subset = "nuscenes"
+baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
+baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
+candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+
+# navsim: D+m -> A+m
+[[pair]]
+bench = "navsim"
+subset = "navsim"
+baseline = "drivejepa:20261023T202240-de2f00"
+baseline_results = "{paddock_site}/queue/checkouts/d889539c90070f44d9690bf49d92a9ffa09b8982/results"
+candidate = "actworld:<A+m run id, actworld --baseline>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+
+# navsim: D -> A
+[[pair]]
+bench = "navsim"
+subset = "navsim"
+baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
+baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
+candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+
+# neuroncap_quick: D+m -> A+m
+[[pair]]
+bench = "neuroncap"
+subset = "neuroncap_quick"
+baseline = "drivejepa:20261026T195633-2a9a76"
+baseline_results = "{paddock_site}/queue/checkouts/54306afa92923af01f8f91d7b81b81cf22925632/results"
+candidate = "actworld:<A+m run id, actworld --baseline>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+can_ship = false
+
+# neuroncap_quick: D -> A
+[[pair]]
+bench = "neuroncap"
+subset = "neuroncap_quick"
+baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
+baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
+candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+can_ship = false
+
+# neuroncap: D+m -> A+m
+[[pair]]
+bench = "neuroncap"
+subset = "neuroncap"
+baseline = "drivejepa:20261026T232704-7bcf0e"
+baseline_results = "{paddock_site}/queue/checkouts/06870801c05a8e43b81887a469d869ce468935ab/results"
+candidate = "actworld:<A+m run id, actworld --baseline>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+
+# neuroncap: D -> A
+[[pair]]
+bench = "neuroncap"
+subset = "neuroncap"
+baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
+baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
+candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+
+# bench2drive_quick: D+m -> A+m
+[[pair]]
+bench = "bench2drive"
+subset = "bench2drive_quick"
+baseline = "drivejepa:20261026T233957-56d38c"
+baseline_results = "{paddock_site}/queue/checkouts/06870801c05a8e43b81887a469d869ce468935ab/results"
+candidate = "actworld:<A+m run id, actworld --baseline>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+can_ship = false
+
+# bench2drive_quick: D -> A
+[[pair]]
+bench = "bench2drive"
+subset = "bench2drive_quick"
+baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
+baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
+candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+can_ship = false
+
+# bench2drive: D+m -> A+m
+[[pair]]
+bench = "bench2drive"
+subset = "bench2drive"
+baseline = "drivejepa:20261026T233957-56d38c"
+baseline_results = "{paddock_site}/queue/checkouts/06870801c05a8e43b81887a469d869ce468935ab/results"
+candidate = "actworld:<A+m run id, actworld --baseline>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+can_ship = false
+
+# bench2drive: D -> A
+[[pair]]
+bench = "bench2drive"
+subset = "bench2drive"
+baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
+baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
+candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+can_ship = false
+
+# alpasim_quick: D+m -> A+m
+[[pair]]
+bench = "alpasim"
+subset = "alpasim_quick"
+baseline = "drivejepa:20261027T005941-d3f828"
+baseline_results = "{paddock_site}/queue/checkouts/1561b66ac3dfa1b718e6aa962045f2f398cf6018/results"
+candidate = "actworld:<A+m run id, actworld --baseline>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+can_ship = false
+
+# alpasim_quick: D -> A
+[[pair]]
+bench = "alpasim"
+subset = "alpasim_quick"
+baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
+baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
+candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+can_ship = false
+
+# alpasim: D+m -> A+m
+[[pair]]
+bench = "alpasim"
+subset = "alpasim"
+baseline = "drivejepa:20261027T005941-d3f828"
+baseline_results = "{paddock_site}/queue/checkouts/1561b66ac3dfa1b718e6aa962045f2f398cf6018/results"
+candidate = "actworld:<A+m run id, actworld --baseline>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+
+# alpasim: D -> A
+[[pair]]
+bench = "alpasim"
+subset = "alpasim"
+baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
+baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
+candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
+candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
