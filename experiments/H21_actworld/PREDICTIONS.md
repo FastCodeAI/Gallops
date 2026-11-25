@@ -1,0 +1,68 @@
+# H21 — predictions, written before the first run
+
+**Commit this file before anything trains.** Its commit date is the evidence that the predictions
+came first; a prediction written after the result is not one. Nothing in H21 trains, so here the
+rule is: committed before the first GPU run (step 0's parity check, check 4).
+
+- **Written:** 2026-11-26, by Siddesh (structure); the predicted values are Siddesh's to fill in
+  before step 1, and the commit that fills them is the one that counts.
+- **Hypothesis:** On the released Drive-JEPA base, ActWorld's reranker with its three selectors picks
+  better than the base's own score, with momentum on and off.
+
+## The four arms
+
+Every arm runs the same weights: released Drive-JEPA (sha256 `740335c8…`, paddock's
+`DRIVEJEPA_CHECKPOINT`) plus, in the A arms, ActWorld's `_actworld_planner` from
+`actworld_navsim_v2.ckpt`. The base tensors in that file are bit-identical to ours (check 1).
+
+| Arm | Paddock model | `ACTWORLD_RERANK` | `DRIVEJEPA_MOMENTUM` | What picks the plan |
+|---|---|---|---|---|
+| **D+m** | `drivejepa` (the queue's existing baselines) | — | on | base score, momentum re-score, argmax |
+| **D** | `drivejepa` | — | off | base score, argmax |
+| **A+m** | `actworld` | on | on | base and reranked score, momentum re-score on both, argmax, then the gain, candidate and variant selectors |
+| **A** | `actworld` | on | off | as A+m, with no momentum re-score |
+
+`actworld` with `ACTWORLD_RERANK=off` must equal `drivejepa` sample for sample (check 4); it is a
+wiring check, not an arm.
+
+## What will be measured
+
+Baseline is the left arm of each pair; a gain is positive in the metric's better direction. All
+values TODO(Siddesh).
+
+| # | Pair | Benchmark / subset | Metric | Baseline value | Predicted change | Counts as support if | Counts as refuted if |
+|---|---|---|---|---|---|---|---|
+| P1 | D+m → A+m (the headline) | the gate's subsets: NAVSIM, KITScenes, nuScenes, neuroNCAP, Bench2Drive, AlpaSim | each subset's own score | the queue's D+m baselines | TODO | TODO | TODO |
+| P2 | D → A (reranker alone) | as P1 | as P1 | TODO | TODO | TODO | TODO |
+| P3 | D → D+m (momentum alone, base) | as P1 | as P1 | TODO | TODO | TODO | TODO |
+| P4 | A → A+m (momentum alone, reranked) | as P1 | as P1 | TODO | TODO | TODO | TODO |
+| P5 | interaction (A+m − D+m) − (A − D) | as P1 | as P1 | — | TODO | TODO | TODO |
+| P6 | D → A | NAVSIM v1 navtest | PDMS | TODO | TODO | TODO | TODO |
+| P7 | D → A | navhard (NAVSIM v2, two-stage) | EPDMS | TODO | TODO | TODO | TODO |
+
+Every NAVSIM row (P1–P7) carries the A mark: the selectors were calibrated on navtest
+(`adapted`, `selected-on-report`). The closed-loop rows are the ones that can decide the hypothesis.
+
+## Controls
+
+- **Wiring:** `actworld` with the reranker off against `drivejepa`, momentum off for both, same 50
+  navtest tokens: trajectories must match sample for sample (check 4).
+- **Base identity:** the base tensors are bit-identical to released Drive-JEPA (check 1), so a
+  difference between arms is the reranker and selectors, not the weights.
+- **Momentum alone:** P3 and P4 measure momentum without the reranker's change, so P1 is not
+  read as the reranker's effect when part of it is momentum's.
+- TODO(Siddesh): anything else, such as the gain selector's acceptance rate per arm, logged per step
+  as `gain_accepted`.
+
+## Decision rules
+
+- If supported: TODO(Siddesh).
+- If refuted: TODO(Siddesh).
+- If inconclusive: TODO(Siddesh).
+
+## Selection
+
+Nothing is selected in H21: the weights, selectors and settings are the authors' release, used as
+shipped (`navsim_v2/scripts/release_environment.sh`). The authors chose them against navtest,
+which is why every NAVSIM number is marked; the gate's other benchmarks are untouched by that
+choice and report it.
