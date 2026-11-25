@@ -24,3 +24,7 @@ pickled code from the authors' repository.
 
 | Item | Where it sits at the training site | Bytes | sha256 |
 |---|---|---:|---|
+| Check 1 report | `{data.data8t}/actworld/checks/check1_base_identity.json` | 733 | `9537b5b6ce64616b3a2f73cec7ba438407fa3d8c6acc5419f3aafa9b93553536` |
+| Check 2, the agent diff (ActWorld 19616302 against Drive-JEPA e21f474, `drive_jepa_perception_based/`) | `{data.data8t}/actworld/checks/check2_agent_vs_drivejepa_e21f474.diff` | 14,594 | `50532b8a5e245d84d3031d055f0f1255e9d8a0b571d0bf4d0ffacabf35de5a64` |
+| Check 2, the whole `navsim_v2/` diff | `{data.data8t}/actworld/checks/check2_navsim_v2_vs_drivejepa_e21f474.diff` | 141,565 | `ffaa391ca21a408995ce0d265a6dc0e2667da12a1181c8a846bd8df03a5db0a7` |
+| Check 3, `paddock verify --model actworld` | `{data.data8t}/actworld/step0/verify.log` | 531 | `90eb13f47db9696011f55c97dd420d6127ed5d05ec0b61d62c21e6ae596be0d7` |
