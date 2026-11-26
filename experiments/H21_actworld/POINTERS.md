@@ -35,3 +35,14 @@ pickled code from the authors' repository.
 
 The check 4 runs' per-sample records and plan dumps are under `{data.data8t}/actworld/paddock-runs/navsim/` by run id;
 their tracked run.json and metrics.json (valid: false, site overrides) are kept beside them, not in paddock's results.
+| H21.r1, paddock run 20261125T211525-7c6b83: run.json (valid: false, momentum override) | `{data.data8t}/actworld/check5/results/20261125T211525-7c6b83/run.json` | 2,837 | `393b433429187d1ac4f1d33d2c331821cf7b08dd6012bda5781043cd9c0ba4b5` |
+| H21.r1, paddock run: metrics.json | `{data.data8t}/actworld/check5/results/20261125T211525-7c6b83/metrics.json` | 4,028 | `b487fba2c81353307a0ff7481e122790dbafed67a1d7a2e1960a2efbd55d2c46` |
+| H21.r1, paddock run: merged scorer CSV, 12,146 scenes | `{data.data8t}/actworld/paddock-runs/navsim/actworld/20261125T211525-7c6b83/scores.csv` | 989,892 | `9d18f16ca76bf8de1832d2959d8e40b45a39123e4f40adc381bc437cdfa7a18d` |
+| H21.r1, paddock run: per-sample records | `{data.data8t}/actworld/paddock-runs/navsim/actworld/20261125T211525-7c6b83/samples.jsonl` | 5,479,743 | `ae2acefff829b05ff5a467e1737b1586d62c2e1b3f5cb7149445931c78a39ea3` |
+| H21.r1, the node's pick log, 12,146 plans | `{data.data8t}/actworld/check5/picks_rerank_on_full.jsonl` | 9,765,887 | `bf1e55825b3f0990ba560a2b0d28ef59652eea0258e236cbd50ae4684cd71e73` |
+| H21.r1, upstream run_navtest.sh: CSV | `{data.data8t}/actworld/navsim-exp/actworld_navtest_release/2026.11.26.07.27.52/2026.11.26.08.57.16.csv` | 991,457 | `eebe53976067ba13618f15fd3f8dc739c1fbfb6f698ac2f79547e9c29d7fb9cd` |
+| H21.r1, upstream run_navtest.sh: log | `{data.data8t}/actworld/upstream_navtest/run_navtest.log` | 7,096,287 | `138ce7e5845ed9c0c02e83314cd7d403a759b4cfe55264c44faa5a7e5d113fa2` |
+| H21.r1, upstream's plans, dumped by the wrapper | `{data.data8t}/actworld/upstream_navtest/plans/trajectories.jsonl` | 4,459,456 | `53d4700ff15edb0eb5e4301a5809bc2461cc1bb29272fb59c1a46361d6f49e8a` |
+| H21.r1, upstream's plans scored by paddock's scorer: CSV | `{data.data8t}/actworld/check5/replay_upstream_plans/2026.11.26.09.34.21.csv` | 993,872 | `c8cef5921321185fff9b85311a3bea2eaa08ea45d94fa7db3f56a756f124cb5f` |
+| H21.r1, the comparison (scripts/check5_compare.py) | `{data.data8t}/actworld/checks/check5_compare.json` | 4,215 | `ed796f01158745586b2914a33f4eb315afbdff3892320b9491f86fd702d817a4` |
+| The wrapper as run (= scripts/upstream_wrapper/sitecustomize.py) | `{data.data8t}/actworld/upstream_wrapper/sitecustomize.py` | 3,376 | `b865b032adbe70828f2d1be2f8f43ba431154a421fa8c8ca5c9389d5256d15ee` |

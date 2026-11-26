@@ -65,7 +65,7 @@ One structural change each, judged against the base by paddock's regression gate
 | [**H08**](experiments/H08_sideways_velocity_fov/CARD.md) | Sideways velocity and camera FOV | Naren | ⏳ running | KITScenes ADE (m), cropped 3.222 → **2.521** (n=223 keyframes) | ●●○○ moderate · open-loop | — |
 | [**H14**](experiments/H14_aux_heads/CARD.md) | Aux heads on the refiner | Shreedhar | ⏳ running | nuScenes picked-plan L2 at 3 s, m 3.760 → **2.934** (n=2,996 keyframes) | ●●○○ moderate · adapted, open-loop | — |
 | [**H18**](experiments/H18_fact_scorer_navsim_lead/CARD.md) | Fact scorer, NAVSIM + LEAD | Navvrat | ⏳ running | NAVSIM navtest EPDMS, human filter 87.78 → **86.35** (n=12,146 scenes) | ●●○○ moderate · adapted, open-loop | ⛔ **FAIL** 20 Nov |
-| [**H21**](experiments/H21_actworld/CARD.md) | ActWorld reranker on released DJ | Siddesh | ⏳ running | — | — | — |
+| [**H21**](experiments/H21_actworld/CARD.md) | ActWorld reranker on released DJ | Siddesh | ⏳ running | NAVSIM navtest EPDMS, human filter 87.78 → **87.92** (n=12,146 scenes) | ●●○○ moderate · adapted, selected-on-report, open-loop | — |
 <!-- /experiments:hypotheses -->
 
 **Strength:** ●●●● proof · ●●●○ strong · ●●○○ moderate · ●○○○ argued · ○○○○ unverified.

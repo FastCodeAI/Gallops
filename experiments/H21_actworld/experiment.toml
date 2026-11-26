@@ -34,6 +34,86 @@ external = [
   "The checks' reports and the runs' outputs sit off-repo at the training site; POINTERS.md lists them with bytes and sha256.",
 ]
 
+[[runs]]
+id = "H21.r1"
+label = "Reproduction: full navtest, ActWorld with the released settings (reranker on, momentum off), through paddock and through the authors' own run_navtest.sh"
+started = 2026-11-26
+ended = 2026-11-26
+start_from = "released"
+trained = []
+frozen = ["everything: released Drive-JEPA (sha256 740335c8...) and the authors' _actworld_planner and three selectors, as published"]
+notes = "Nothing trained. Paddock: model actworld at paddock commit f9f43992 (branch actworld-adapter), ActWorld-JEPA 19616302 + paddock patch 0001, run 20261125T211525-7c6b83, 34 chunks of 4 logs, 4 scorer workers, one node, 16,511 s; momentum off by a site override (DRIVEJEPA_MOMENTUM=off), so the run is stored valid: false; in paddock's standard navtest mode momentum is never fed either way (0 of 12,146 plans fed). Upstream: navsim_v2/run_navtest.sh at 19616302, unchanged, run through scripts/upstream_wrapper/sitecustomize.py (supplies the checkpoint's two missing fields in memory, as the adapter does; the file keeps its sha256; also dumps each plan) with worker=single_machine_thread_pool, 2 workers, on the same checkout (with patch 0001: mmcv's compiled kernel has no code for this card). Replay: upstream's 12,146 plans scored by paddock's scorer (Drive-JEPA's devkit e21f474 + paddock patches, run_pdm_score_sequential.py, agent paddock_replay). EPDMS (human filter) is H18's recombination (experiments/H18_fact_scorer_navsim_lead/scripts/run3a/build/navtest_table.py) on each CSV; the CSV score mean is paddock's own figure (paddock.results.ingest.navsim). Every number is on all 12,146 navtest scenes, none failed."
+
+  [runs.code]
+  as_run = ["experiments/H21_actworld/scripts/"]
+
+  [runs.code.upstream]
+  repo = "ActWorld-JEPA (adept-thu/ActWorld-JEPA), navsim_v2/"
+  commit = "19616302"
+
+  [runs.checkpoint]
+  model = "actworld"
+  file = "actworld_navsim_v2.ckpt"
+  weights_sha256 = "10f8652dde2e7b1d8b3899a63d7a4dfb0d96c5dc5afa9cd2a5face3dc065d319"
+  location = "{weights}/actworld/"
+  sidecar = false
+  shipped_as = "the authors' Hugging Face release (shengkaizhang/ActWorld-JEPA); base tensors loaded from released Drive-JEPA (sha256 740335c8...), bit-identical (check 1)"
+  members = ["10f8652dde2e7b1d8b3899a63d7a4dfb0d96c5dc5afa9cd2a5face3dc065d319  actworld_navsim_v2.ckpt"]
+
+  [[runs.data]]
+  dataset = "navsim"
+  split = "navtest"
+  role = "eval"
+  n = 12146
+  unit = "scenes"
+  note = "all 136 navtest logs; the authors chose the deployment settings against this split, so every number here is marked adapted and selected-on-report"
+
+  [[runs.results]]
+  bench = "navsim"
+  metric = "navtest EPDMS, human filter"
+  subset = "paddock, released settings, momentum off"
+  n = 12146
+  unit = "scene"
+  baseline = "released Drive-JEPA through paddock, same recombination (H18's record)"
+  baseline_value = "87.78"
+  value = "87.92"
+  better = "higher"
+  strength = "moderate"
+  flags = ["adapted", "selected-on-report", "open-loop"]
+  headline = true
+  note = "the authors publish 91.6 for this model and split. The baseline is H18's released Drive-JEPA run (another run, another day, the same scorer and recombination), so the +0.14 is not paired. Sub-scores NC .986 DAC .985 DDC .991 TLC .998 EP .890 TTC .981 LK .974 HC .979 EC .489. CSV score mean 84.57. The final pick differs from the base pick on 13.4 % of scenes (gain selector accepted 6.6 %); refinement moves the driven plan by median 3.3 mm, mean 9.7 cm, p95 0.45 m, max 6.29 m."
+  source = "paddock run 20261125T211525-7c6b83 scores.csv and the node's pick log (POINTERS.md), through navtest_table.py"
+
+  [[runs.results]]
+  bench = "navsim"
+  metric = "navtest EPDMS, human filter"
+  subset = "the authors' run_navtest.sh on this machine (in-memory wrapper, 2 workers)"
+  n = 12146
+  unit = "scene"
+  baseline = "the authors' published figure"
+  baseline_value = "91.6"
+  value = "88.05"
+  better = "higher"
+  strength = "moderate"
+  flags = ["adapted", "selected-on-report", "open-loop"]
+  note = "upstream's own figures: 'Final average score of valid results: 0.880507841470162' in its log, average_all_frames 0.88054 in its CSV; its devkit's #151 fix makes the CSV score column the human-filtered EPDMS (recombined 88.05). The release, run as documented apart from the two supplied checkpoint fields, lands 3.55 points under its published 91.6."
+  source = "upstream CSV 2026.11.26.08.57.16.csv and run_navtest.log (POINTERS.md)"
+
+  [[runs.results]]
+  bench = "navsim"
+  metric = "navtest EPDMS, human filter"
+  subset = "the authors' 12,146 plans, scored by paddock's scorer (replay)"
+  n = 12146
+  unit = "scene"
+  baseline = "the same plans under ActWorld's devkit"
+  baseline_value = "88.05"
+  value = "88.05"
+  better = "higher"
+  strength = "strong"
+  flags = ["adapted", "selected-on-report", "open-loop"]
+  note = "the devkit share of the gap. Every sub-score is identical under the two devkits (difference 0 on all nine); only the CSV score column differs (84.74 against 88.05, on 5,262 scenes), because ActWorld's devkit recomputes the aggregate after the human filter (#151) and paddock's reports the unfiltered one. Under one EPDMS definition the devkits agree exactly. The model share, paddock's plans against the authors' under paddock's scorer: 87.92 against 88.05 (-0.13; score column 84.57 against 84.74). The plans themselves differ: 140 of 12,146 within 1 mm, 1,616 within 1 cm, 4,762 more than 10 cm apart, per-scene maximum gap mean 0.43 m, max 26.5 m; paddock's input path to the model is not upstream's dataloader."
+  source = "replay CSV 2026.11.26.09.34.21.csv and check5_compare.json from scripts/check5_compare.py (POINTERS.md)"
+
 [[checks]]
 name = "Check 1: is ActWorld's base bit-identical to released Drive-JEPA?"
 date = 2026-11-26

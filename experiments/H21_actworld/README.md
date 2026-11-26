@@ -33,7 +33,24 @@ Step 0 only: register the experiment, build the paddock adapter (`actworld`, pad
 
 ## What it showed
 
-Filled in as the checks finish; the numbers are in [experiment.toml](experiment.toml).
+Step 0, 26 Nov (numbers and strengths in [experiment.toml](experiment.toml)):
+
+- **The base is ours, bit for bit** (check 1), and ActWorld's copy of Drive-JEPA changes no plan at the
+  released settings; its comfort weight is Drive-JEPA's 2 (check 2).
+- **The release does not load as published** (check 3): the checkpoint lacks two fields upstream's own
+  restore checks. Supplied in memory (no tensor changed), the adapter passes paddock's verify.
+- **Wired correctly** (check 4): with the reranker off, actworld drives drivejepa's exact plans
+  (50 of 50, 0.0 m). With it on, the A arms differ from D by reranking and refinement: on all of
+  navtest the pick changes on 13.4 % of scenes and the refinement moves every plan (median 3.3 mm).
+- **The published 91.6 does not reproduce** (H21.r1): the authors' own run_navtest.sh on this machine
+  scores EPDMS 88.05, and paddock 87.92, against 87.78 for released Drive-JEPA through paddock. Paddock
+  and upstream agree to 0.13 (under the 0.5 tolerance). Under one EPDMS definition the two devkits score
+  the same plans identically; ActWorld's devkit reports the human-filtered figure in its score column and
+  paddock's does not, which is the whole of the 3.3-point gap between their score columns. Paddock's plans
+  are not the authors' plans (mean per-scene gap 0.43 m): its input path is not upstream's dataloader.
+
+Stopped here (Siddesh's rule: far from 0.916, report before trying the legacy variant). Not run: the
+momentum-on parity (streamed navtest, one neuroNCAP episode); nothing pushed.
 
 ## Queue plan for step 1 (not submitted)
 
