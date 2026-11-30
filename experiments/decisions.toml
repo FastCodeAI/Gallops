@@ -228,3 +228,13 @@ evidence = ["H02.timing", "H07.exp3"]
 next = ["H01"]
 baseline = "released Drive-JEPA; the 4-camera stack (`H01.four-camera-planner`) went through the gate by hand on 21, 27 and 28 Oct (overall HOLD, no pair regressed) with a paddock adapter not yet committed"
 source = "Naren, 6 Nov 2026"
+
+[[decision]]
+id = "D21"
+date = 2026-11-30
+short = "Camera memory closed (negative); memory lane closed"
+decision = """Closed (negative). Camera-history memory for the scorer did not pass the go/no-go probe. The follow-up \
+memory designs (H19, H17, H20) also did not justify adoption. Memory lane closed 30 Nov."""
+by = ["Siddesh"]
+evidence = ["H05.r2"]
+source = "Siddesh, 30 Nov 2026"
