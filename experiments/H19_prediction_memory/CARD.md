@@ -3,11 +3,11 @@
 
 # H19 · Carrying the planner's output embeddings across moments makes the picker steadier and earlier
 
-**Naren, Siddesh** · NAVSIM, neuroNCAP, Bench2Drive, AlpaSim, KITScenes, nuScenes · ⏳ running · 5 Nov 2026 · hypothesis
+**Naren, Siddesh** · NAVSIM, neuroNCAP, Bench2Drive, AlpaSim, KITScenes, nuScenes · 🗑 dropped · 5 Nov 2026 · hypothesis
 
 [← all experiments](../../README.md#hypothesis-experiments) · [the account](README.md) · [experiment.toml](experiment.toml)
 
-**Builds on:** [H05](../H05_ssm_memory/CARD.md)
+**Builds on:** [H05](../H05_ssm_memory/CARD.md) · **Evidence for:** D22 ([decision log](../README.md#decision-log))
 
 ## Question
 
@@ -20,6 +20,10 @@ A selective state-space memory per path, fed that path's planner output embeddin
 ## Predictions
 
 [PREDICTIONS.md](PREDICTIONS.md), written before the run.
+
+## What we learned
+
+Offline (214 held-out logs, 3 seeds, momentum off), the memory carried across moments picked paths with a mean true grade 0.00112 [0.00020, 0.00212] above the same layer wiped every moment: a fifth of the +0.005 set beforehand as useful, so supported but not useful, and the seeds of one arm differ by four times the effect. Against released Drive-JEPA it was level on grade and 3.0 points worse on two-frame comfort. At paddock's gate (seed 0, momentum on) both arms held on the quick and closed tiers with no closed-loop gain; carried against wiped was NEUTRAL on all six benchmarks, and on neuroNCAP's side scenarios carried scored 1.52 against wiped 2.50, so the side-crash prediction failed. Not checked: that the gate fed the adapter the inputs the memory trained on. Closed (negative) on 30 Nov 2026 with the memory lane (D22).
 
 ## Runs
 

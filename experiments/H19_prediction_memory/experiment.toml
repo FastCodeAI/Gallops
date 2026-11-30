@@ -6,6 +6,7 @@
 # numbered in his working notes; the numbers are written "choice 10" here, because D10, D11, ... name other
 # decisions in experiments/decisions.toml. PREDICTIONS.md and GATE_EXPECTATIONS.md (added in #31) were committed before the
 # runs and keep the old labels ("Sid D23", "Sid D29", "Sid D30"): they mean these choices, not the decision log.
+# Closed (negative) 30 Nov 2026, D22.
 # The rules for every field are in docs/experiments.md; src/gallops/experiments.py validates them.
 
 schema = 1
@@ -17,8 +18,8 @@ owner = "Naren"
 contributors = ["Siddesh"]
 benchmarks = ["navsim", "neuroncap", "bench2drive", "alpasim", "kitscenes", "nuscenes"]
 started = 2026-11-05
-status = "running"
-verdict = "none"
+status = "dropped"
+verdict = "negative"
 question = """Released Drive-JEPA decides every moment from scratch: its 32 proposals and their scores \
 are recomputed from one moment (now and 0.5 s ago) with nothing kept. On saved data (40 val logs, \
 released model, momentum off, predicted scores rather than true grades) back-to-back picks are more \
@@ -41,6 +42,14 @@ regresses against released and braking starts no later. The effect size is state
 once the val logs are graded, before training."""
 predictions = "experiments/H19_prediction_memory/PREDICTIONS.md"
 narrative = "experiments/H19_prediction_memory/README.md"
+learned = """Offline (214 held-out logs, 3 seeds, momentum off), the memory carried across moments picked paths \
+with a mean true grade 0.00112 [0.00020, 0.00212] above the same layer wiped every moment: a fifth of the +0.005 \
+set beforehand as useful, so supported but not useful, and the seeds of one arm differ by four times the effect. \
+Against released Drive-JEPA it was level on grade and 3.0 points worse on two-frame comfort. At paddock's gate \
+(seed 0, momentum on) both arms held on the quick and closed tiers with no closed-loop gain; carried against wiped \
+was NEUTRAL on all six benchmarks, and on neuroNCAP's side scenarios carried scored 1.52 against wiped 2.50, so the \
+side-crash prediction failed. Not checked: that the gate fed the adapter the inputs the memory trained on. Closed \
+(negative) on 30 Nov 2026 with the memory lane (D22)."""
 parents = ["H05"]  # the cache H05.r1 built is this experiment's input data
 
 # Pinned before anything runs (Siddesh, 5 Nov; Naren's agreement assumed on choices 10-12):

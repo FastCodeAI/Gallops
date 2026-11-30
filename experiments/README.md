@@ -46,7 +46,7 @@ indexed now, and the record moves into the folder when the branch merges.
 | [H11](H11_hugsim/CARD.md) | HUGSIM trial beside neuroNCAP, checked by reproducing WA-JEPA's published 0.4462 | enabler | Navvrat | 21 Oct 2026 | ⏳ running | [H11_hugsim/](H11_hugsim/) |
 | [H14](H14_aux_heads/CARD.md) | Auxiliary prediction heads on Drive-JEPA's refiner, fine-tuned on nuScenes train | hypothesis | Shreedhar | 20 Oct 2026 | ⏳ running | [H14_aux_heads/](H14_aux_heads/) |
 | [H18](H18_fact_scorer_navsim_lead/CARD.md) | The sub-score agent-look model's architecture, trained from scratch on NAVSIM + LEAD with a per-waypoint fact scorer | hypothesis | Navvrat | 18 Nov 2026 | ⏳ running | [H18_fact_scorer_navsim_lead/](H18_fact_scorer_navsim_lead/) |
-| [H19](H19_prediction_memory/CARD.md) | Carrying the planner's output embeddings across moments makes the picker steadier and earlier | hypothesis | Naren, Siddesh | 5 Nov 2026 | ⏳ running | [H19_prediction_memory/](H19_prediction_memory/) |
+| [H19](H19_prediction_memory/CARD.md) | Carrying the planner's output embeddings across moments makes the picker steadier and earlier | hypothesis | Naren, Siddesh | 5 Nov 2026 | 🗑 dropped | [H19_prediction_memory/](H19_prediction_memory/) |
 <!-- /experiments:index -->
 
 ## Enablers
@@ -115,6 +115,7 @@ What the team decided, in date order, on what evidence. It is kept in
 | **D19** | 6 Nov 2026 | **H12 and H13 removed.** The nuScenes scene selector (H12) and the Alpamayo teacher (H13) are not this repo's work: #19 and #18 closed unmerged, and their records are removed, as they served no experiment here. The two IDs stay retired, never reused; the code is at those PRs' heads. | Naren | — | — |
 | **D20** | 6 Nov 2026 | **Base: released Drive-JEPA.** The base is released Drive-JEPA, not the 4-camera stack D11 named. The queue's baselines are already released Drive-JEPA, so every gate comparison is against the base. Navvrat runs the stack through the gate next. Records from before this decision say `the base` for that stack. | Naren | [H02.timing](H02_smallest_valid_gate/CARD.md), [H07.exp3](H07_encoder_lora/CARD.md) | [H01](H01_four_camera_base/CARD.md) |
 | **D21** | 30 Nov 2026 | **Camera memory closed (negative); memory lane closed.** Closed (negative). Camera-history memory for the scorer did not pass the go/no-go probe. The follow-up memory designs (H19, H17, H20) also did not justify adoption. Memory lane closed 30 Nov. | Siddesh | [H05.r2](H05_ssm_memory/CARD.md) | — |
+| **D22** | 30 Nov 2026 | **Prediction memory closed (negative).** Closed (negative). The per-path prediction memory (H19) did not justify adoption: offline it beat the same layer wiped every moment by a fifth of the gain set beforehand as useful, and at the gate both arms held with no closed-loop gain, carried against wiped neutral on all six benchmarks. Part of the memory lane closed on 30 Nov (D21). | Siddesh | [H19.r3](H19_prediction_memory/CARD.md), [H19.r3-a-s0](H19_prediction_memory/CARD.md) | — |
 <!-- /experiments:decisions -->
 
 ## How to read the results

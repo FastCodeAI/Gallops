@@ -238,3 +238,14 @@ memory designs (H19, H17, H20) also did not justify adoption. Memory lane closed
 by = ["Siddesh"]
 evidence = ["H05.r2"]
 source = "Siddesh, 30 Nov 2026"
+
+[[decision]]
+id = "D22"
+date = 2026-11-30
+short = "Prediction memory closed (negative)"
+decision = """Closed (negative). The per-path prediction memory (H19) did not justify adoption: offline it beat the \
+same layer wiped every moment by a fifth of the gain set beforehand as useful, and at the gate both arms held with no \
+closed-loop gain, carried against wiped neutral on all six benchmarks. Part of the memory lane closed on 30 Nov (D21)."""
+by = ["Siddesh"]
+evidence = ["H19.r3", "H19.r3-a-s0"]
+source = "Siddesh, 30 Nov 2026"
