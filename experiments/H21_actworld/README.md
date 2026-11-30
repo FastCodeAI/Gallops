@@ -125,9 +125,24 @@ Before submitting:
   actworld` as `paddock`: 9 of 9.
 - **Bench2Drive is missing from every arm:** at 9ace6b50 paddock refuses to run it, because the queue's
   Bench2Drive clone lacks `patches/Bench2Drive/0003-actorflow-remove-far-flow-cars-before-dormancy.patch`
-  (D+m's `bench2drive_quick` exited 1, no run). It affects all four arms the same way. To add it later:
-  apply the patch to that clone, then `retry` the jobs. A candidate keeps the `baseline.toml` it copied
-  when it first started, so its retry needs that file's bench2drive entry filled in by hand.
+  (D+m's `bench2drive_quick` exited 1, no run). It affects all four arms the same way, so the four jobs
+  run on without it (Siddesh, 1 Dec). Until the step below is done, step 1's results have no
+  Bench2Drive: no D->D+m or A->A+m pair there, no cross-model pair, and no Bench2Drive term in the
+  interaction.
+- **Planned: Bench2Drive for all four arms, once Naren applies patch 0003** to the queue's Bench2Drive
+  clone. The same commit (9ace6b50) for every arm. A `retry` resumes a job and keeps each benchmark it
+  already finished, so only `bench2drive_quick` and `bench2drive` run again. Start after all four jobs
+  have finished, in this order, baselines first:
+  1. `retry` D+m (20261130T202918-siddesh-b4f0) and A+m (20261130T232252-siddesh-9f42). When each
+     ends, its finished Bench2Drive runs are added to the queue's `baselines/<model>.toml`.
+  2. By hand, copy the new `[baseline.bench2drive_quick]` and `[baseline.bench2drive]` entries from
+     `baselines/drivejepa.toml` into D's own `jobs/20261130T202921-siddesh-c6b6/baseline.toml`, and from
+     `baselines/actworld.toml` into A's `jobs/20261130T232254-siddesh-4ea5/baseline.toml`. A candidate
+     copies the baselines once, when it first starts, and `retry` keeps that copy. Without this step,
+     D's and A's Bench2Drive runs have nothing to pair with.
+  3. `retry` D and A.
+  4. Add the eight Bench2Drive run ids to gate.toml's cross-model pairs, and rerun
+     `scripts/interaction.py`.
 
 ## What paddock cannot record yet
 
