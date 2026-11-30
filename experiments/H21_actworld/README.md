@@ -69,11 +69,11 @@ Stopped there on 26 Nov (Siddesh's rule: far from 0.916, report before trying th
   (momentum fed on 315), and one neuroNCAP episode, 41 of 41 plans and ego poses (ncap_score 2.101 both).
   The paddock branch is pushed (no PR). Gallops is not.
 
-## Queue plan for step 1 (not submitted)
+## Queue plan for step 1 (D+m and D submitted 1 Dec)
 
 Siddesh's plan of 26 Nov, amended 30 Nov. Each arm is one queue job at `--tier all`, all five jobs at
 the same paddock commit (the pushed `actworld-adapter` head, `--ref`); every run's sha256-pinned weights
-are the release's. Nothing is submitted yet.
+are the release's. D+m and D are queued; A+m and A wait on the ActWorld clone (below).
 
 | Arm | Job | What it runs |
 |---|---|---|
@@ -112,30 +112,17 @@ Before submitting:
     resets the node, so momentum is never fed (verified in the code; the streamed modes are opt-in and
     the gate does not set them). The other ~80 commits change no plan and no score, e.g. Bench2Drive's
     agent rewrite gives Drive-JEPA the same cameras and the same six points.
-- **The queue's site cannot run these jobs yet** (checked 30 Nov; nothing shared was changed).
-  The NAS mount is now a read-only overlay of a backup, 98 % full. In the worker's config
-  (`/srv/paddock/paddock.toml`) these paths are on it:
-  - `[roots] runs` = the NAS `paddock/runs`. Every run writes its run folder there (samples, plans,
-    chunks), so **every job fails**, baselines included. It needs a writable root, for example under
-    the data8t disk ({data.data8t}). The gate still reads the old baselines' per-sample records from there, which works
-    while the mount stays readable.
-  - `[queue] store` = the NAS `paddock/checkpoints`. `submit` writes there only when an `--env` value
-    names a file. The five jobs above pass none, so they do not touch it. A candidate checkpoint
-    submitted by path would fail.
-  - `[roots] weights` = the NAS `naren/weights`: read-only. `{weights}/actworld/` does not exist
-    there and cannot be created.
-  - Read-only inputs on the NAS, still readable: nuScenes, KITScenes' third tier, the neuroNCAP NeuRAD
-    checkpoints and outputs.
-  - Local, unaffected: the queue root `/srv/paddock/queue` (jobs, checkouts and their `results/`,
-    baselines, lock, repo.git), `stage` on the local SSD, the worker's venv.
-- **The actworld entry for the queue's config** is drafted, not applied:
-  `{data.data8t}/actworld/queue_site_actworld.toml`. It sets `[models.actworld] venv` to the drivejepa
-  queue env (sklearn 1.2.2, joblib 1.5.3) and points `ACTWORLD_CHECKPOINT` and the three selectors at
-  their real path under `{data.data8t}/actworld/weights/`. The `paddock` account reads all four there
-  (tested as `paddock`, 30 Nov). With the weights root on the NAS, that path override marks every
-  actworld run `valid: false`: paddock accepts a site path only when the file model.yaml declares
-  exists with the same bytes, and `{weights}/actworld/` is absent there. Fix by putting the files at
-  `{weights}/actworld` on the queue site, or by moving its weights root.
+- **The queue's site is moved and can run jobs** (1 Dec): its runs, weights and checkpoint-store roots
+  moved off the read-only NAS to the data8t disk, the seven drivejepa baseline run folders were copied
+  with them, and the `[models.actworld]` entry is applied, with the four ActWorld files at
+  `{weights}/actworld/` (same bytes, so actworld runs are stored `valid: true`). The move note:
+  `{data.data8t}/../paddock/QUEUE_MOVE.md`.
+- **Submitted 1 Dec at 9ace6b50, `--tier all`:** D+m (`drivejepa --baseline`, job
+  20261130T202918-siddesh-b4f0) and D (`--env DRIVEJEPA_MOMENTUM=off`, job 20261130T202921-siddesh-c6b6,
+  queued behind it, so it pairs against the fresh D+m).
+- **A+m and A wait only on the ActWorld-JEPA clone** in the queue's repos folder (Naren's, writable only
+  by naren and kushal); the commands are in the move note. Then `paddock verify --model actworld` as the
+  `paddock` account, and both jobs are submitted at 9ace6b50.
 
 ## What paddock cannot record yet
 
