@@ -69,11 +69,11 @@ Stopped there on 26 Nov (Siddesh's rule: far from 0.916, report before trying th
   (momentum fed on 315), and one neuroNCAP episode, 41 of 41 plans and ego poses (ncap_score 2.101 both).
   The paddock branch is pushed (no PR). Gallops is not.
 
-## Queue plan for step 1 (D+m and D submitted 1 Dec)
+## Queue plan for step 1 (all four submitted 1 Dec)
 
 Siddesh's plan of 26 Nov, amended 30 Nov. Each arm is one queue job at `--tier all`, all five jobs at
 the same paddock commit (the pushed `actworld-adapter` head, `--ref`); every run's sha256-pinned weights
-are the release's. D+m and D are queued; A+m and A wait on the ActWorld clone (below).
+are the release's. All four are queued (below).
 
 | Arm | Job | What it runs |
 |---|---|---|
@@ -117,12 +117,17 @@ Before submitting:
   with them, and the `[models.actworld]` entry is applied, with the four ActWorld files at
   `{weights}/actworld/` (same bytes, so actworld runs are stored `valid: true`). The move note:
   `{data.data8t}/../paddock/QUEUE_MOVE.md`.
-- **Submitted 1 Dec at 9ace6b50, `--tier all`:** D+m (`drivejepa --baseline`, job
-  20261130T202918-siddesh-b4f0) and D (`--env DRIVEJEPA_MOMENTUM=off`, job 20261130T202921-siddesh-c6b6,
-  queued behind it, so it pairs against the fresh D+m).
-- **A+m and A wait only on the ActWorld-JEPA clone** in the queue's repos folder (Naren's, writable only
-  by naren and kushal); the commands are in the move note. Then `paddock verify --model actworld` as the
-  `paddock` account, and both jobs are submitted at 9ace6b50.
+- **All four arms queued 1 Dec at 9ace6b50, `--tier all`, in this order:** D+m (`drivejepa --baseline`,
+  20261130T202918-siddesh-b4f0), D (`--env DRIVEJEPA_MOMENTUM=off`, 20261130T202921-siddesh-c6b6), A+m
+  (`actworld --baseline`, 20261130T232252-siddesh-9f42), A (`--env DRIVEJEPA_MOMENTUM=off`,
+  20261130T232254-siddesh-4ea5). Each candidate runs after its own baseline. The ActWorld-JEPA clone in
+  the queue's repos folder is at the pin with the patch, identical to step 0's; `paddock verify --model
+  actworld` as `paddock`: 9 of 9.
+- **Bench2Drive is missing from every arm:** at 9ace6b50 paddock refuses to run it, because the queue's
+  Bench2Drive clone lacks `patches/Bench2Drive/0003-actorflow-remove-far-flow-cars-before-dormancy.patch`
+  (D+m's `bench2drive_quick` exited 1, no run). It affects all four arms the same way. To add it later:
+  apply the patch to that clone, then `retry` the jobs. A candidate keeps the `baseline.toml` it copied
+  when it first started, so its retry needs that file's bench2drive entry filled in by hand.
 
 ## What paddock cannot record yet
 
