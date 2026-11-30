@@ -1,6 +1,6 @@
 # H05 — State-space memory
 
-**Owner:** Naren · **Priority:** 5 of 11 · **Started:** 21 Oct 2026 (planned) · **Status:** parked, inconclusive (hypothesis) · step 0 run by Siddesh, 3–5 Nov 2026
+**Owner:** Naren · **Priority:** 5 of 11 · **Started:** 21 Oct 2026 (planned) · **Status:** dropped, negative (hypothesis), closed 30 Nov 2026 (D21) · step 0 run by Siddesh, 3–5 Nov 2026
 
 The facts are in [experiment.toml](experiment.toml). The why, the hypothesis and the plan below are
 transcribed from Renesas Progress and Plan, 22 Oct 2026 ("Next steps", item 5, and "Naren · hypothesis to
@@ -74,15 +74,16 @@ human's speed changes by more than 1 m/s within 2 s), with paired, log-clustered
   at k = 2" was not met: ridge speed still improved from k = 2 to k = 4. The control puts that gain on
   the ego state, not the camera.
 
-## Where it stands (5 Nov 2026)
+## Where it stands (30 Nov 2026)
 
-Parked, verdict inconclusive, **by choice and not by the rule.** The rule written before the probe
+Closed, verdict negative (decision D21, 30 Nov 2026): camera-history memory for the scorer
+did not justify building the layer, and the follow-up memory designs (H19, H17, H20) did not
+justify adoption either, so the memory lane is closed. The camera layer was not built
+**by choice and not by the rule.** The rule written before the probe
 returned GO (`probe.json`: "overall": "GO", "only ridge meets the rule"): one of its eight comparisons,
 ridge on speed at +2 s with four moments against two, improved with an interval clear of zero. Control
 (c), designed after that result was seen, put the gain on the car's own past rather than the camera's.
-On that, Siddesh, who ran step 0, chose not to build the camera layer and to try H19 (registered as H15) instead. Naren
-owns H05; the parking is provisional until he agrees, and no row in `experiments/decisions.toml`
-records it yet.
+On that, the camera layer was not built, and H19 was tried instead.
 
 The probe reads ordinary driving through a lossy 128-number summary and cannot see a crossing car, so
 it neither supports nor rules out a trained scene memory. The follow-on
@@ -95,8 +96,7 @@ default for Drive-JEPA (#95, merged 26 Oct), so the released arm (c) is the mome
 on `main` says "Every scene starts with /reset" (`adapters/benchmarks/alpasim/bridge.py`, from #93,
 merged 21 Oct); whether that covers the path the page meant was not checked.
 
-## How it will be decided
+## How it was decided
 
-Step 0's rule said go; the camera layer was not built by choice (above). If H05 is resumed, steps 2 and
-3 decide whether to keep it, through paddock's regression gate, with (b) as the control that separates
-memory from capacity.
+Step 0's rule said go; the camera layer was not built by choice (above), and D21 closes H05 as
+negative. Steps 2 and 3, with (b) as the control that separates memory from capacity, were never run.
