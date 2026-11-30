@@ -7,7 +7,7 @@ workers. This one does nothing unless H21_ACTWORLD_WRAP=1, and then two things:
 1. **The checkpoint fields.** The published actworld_navsim_v2.ckpt holds only
    its state dict, so under run_navtest.sh's own overrides (critic variant
    f2_base_residual, stage actor) upstream's restore reads it as "legacy" and
-   refuses it. Upstream's reader, `ActWorldJEPAAgent._checkpoint_payload`, is
+   refuses it. (For r2, H21_ACTWORLD_VARIANT=legacy: the supplied variant is legacy.) Upstream's reader, `ActWorldJEPAAgent._checkpoint_payload`, is
    wrapped so that the file named by H21_ACTWORLD_CHECKPOINT gets the two
    fields it lacks, with run_navtest.sh's own values, after it is read and
    before the check. Fields already present are kept; no tensor is touched; the
@@ -30,7 +30,14 @@ if os.environ.get("H21_ACTWORLD_WRAP") == "1":
     import json
     from pathlib import Path
 
-    _FIELDS = {"actworld_critic_variant": "f2_base_residual", "actworld_training_stage": "actor"}
+    # H21_ACTWORLD_VARIANT: the critic variant the run is configured with (r1: the
+    # release's f2_base_residual, the default; r2: legacy, passed to run_navtest.sh
+    # as a later agent.config.actworld_critic_variant override). The supplied
+    # field follows it, so upstream's check judges the configured variant.
+    _FIELDS = {
+        "actworld_critic_variant": os.environ.get("H21_ACTWORLD_VARIANT", "f2_base_residual"),
+        "actworld_training_stage": "actor",
+    }
     _CHECKPOINT = os.environ["H21_ACTWORLD_CHECKPOINT"]
     _DUMP = os.environ["H21_PLAN_DUMP"]
 

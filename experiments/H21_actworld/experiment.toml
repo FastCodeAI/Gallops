@@ -114,6 +114,23 @@ notes = "Nothing trained. Paddock: model actworld at paddock commit f9f43992 (br
   note = "the devkit share of the gap. Every sub-score is identical under the two devkits (difference 0 on all nine); only the CSV score column differs (84.74 against 88.05, on 5,262 scenes), because ActWorld's devkit recomputes the aggregate after the human filter (#151) and paddock's reports the unfiltered one. Under one EPDMS definition the devkits agree exactly. The model share, paddock's plans against the authors' under paddock's scorer: 87.92 against 88.05 (-0.13; score column 84.57 against 84.74). The plans themselves differ: 140 of 12,146 within 1 mm, 1,616 within 1 cm, 4,762 more than 10 cm apart, per-scene maximum gap mean 0.43 m, max 26.5 m; paddock's input path to the model is not upstream's dataloader."
   source = "replay CSV 2026.11.26.09.34.21.csv and check5_compare.json from scripts/check5_compare.py (POINTERS.md)"
 
+[[runs]]
+id = "H21.r2"
+label = "Diagnostic: the legacy critic (actworld_critic_variant=legacy, stage actor, everything else as H21.r1), through paddock and run_navtest.sh. Not runnable with the released selectors"
+started = 2026-11-30
+ended = 2026-11-30
+start_from = "released"
+trained = []
+frozen = ["everything, as H21.r1"]
+notes = "Siddesh's diagnostic of 30 Nov: if legacy landed within ~1 point of 91.6, gate legacy; otherwise keep f2. Result: legacy cannot run as specified, so f2 stays. Paddock: model actworld at commit 6d1fbf5d (adds ACTWORLD_CRITIC_VARIANT; the supplied checkpoint fields follow it). The checkpoint loads under legacy (upstream reads a missing variant as legacy; no stage check for legacy). paddock verify passes the load checks, then fails policy.returns_trajectory on the first sample, inside upstream's ActWorldJEPAAgent.forward: KeyError gain selector missing predictions: ['actworld_residual_logits']. The released gain selector (factor005.pkl) reads the F2 critic's residual logits, which the legacy critic does not produce, so legacy plus the release's selectors fails in upstream's own code before any plan. The full runs (paddock, then upstream run_navtest.sh with agent.config.actworld_critic_variant=legacy appended, which Hydra applies over the script's own f2 override; wrapper with H21_ACTWORLD_VARIANT=legacy) were staged and not started; the 50-scene smoke run was stopped. Legacy without the selectors is another pipeline, which the paper does not report, so it would not answer the question; not run, ~6 GPU hours, Siddesh's call. Also found: the authors' docs use 'legacy' for the human-filter aggregation, not the critic (docs/EVALUATION_PROTOCOLS.md: the frozen predictions scored 88.1771 under the old aggregation and 91.59 after the #151 correction, over 11,989 valid scenes). H21.r1's upstream run already applies that correction (its per-scene scores recompute from its columns to 2e-16), so r1's 88.05 is the corrected figure. Our plans sit ~3.5 points under theirs under both definitions (84.74 under paddock's uncorrected scorer, 88.05 corrected). Aggregation does not explain the gap; nor does the scene count (dropping 157 zero-scoring scenes would add ~1.2). EC (two-frame) is binary per scene, 0 on 5,146 of the 10,040 scenes where it is defined (mean .487; released Drive-JEPA .478); with EC weighted 0 the same plans would score 92.75. The authors publish no sub-scores, so where their plans differ is not known."
+
+  [runs.code]
+  as_run = ["experiments/H21_actworld/scripts/"]
+
+  [runs.code.upstream]
+  repo = "ActWorld-JEPA (adept-thu/ActWorld-JEPA), navsim_v2/"
+  commit = "19616302"
+
 [[checks]]
 name = "Check 1: is ActWorld's base bit-identical to released Drive-JEPA?"
 date = 2026-11-26
@@ -141,3 +158,10 @@ date = 2026-11-26
 result = "Parity: 50 of 50 plans bit-identical (max waypoint difference 0.0 m), the same 50 tokens. With the reranker off every plan driven is an original Drive-JEPA proposal (final pick = base pick, refinement 0 m, 50 of 50). With the reranker on, on the same 50: the final pick differs from the base pick on 6 (the gain selector accepted 2 reranks; the reranked argmax alone differs on 2), and the refinement moved the driven plan on all 50: per-plan maximum waypoint displacement median 3.8 mm, mean 6.9 cm, max 1.09 m (mean displacement max 0.66 m). So the A arms differ from D by reranking and refinement. Strength: proof for parity; the counts are measured on 50 scenes (smoke)."
 decided = "the adapter is wired as drivejepa with the reranker off; step 1 reads A against D as reranking plus refinement, not reranking alone"
 source = "scripts/check4_parity.py; its report check4_parity.json; paddock runs drivejepa 20261125T204004-760423, actworld 20261125T210719-499b00 (off) and 20261125T211111-258aa8 (on), all valid: false (site overrides); POINTERS.md"
+
+[[checks]]
+name = "Momentum-on parity: reranker off against drivejepa, momentum on, where momentum is fed"
+date = 2026-11-30
+result = "Parity. Streamed navtest on three logs (PADDOCK_NAVSIM_STREAMED=1, 370 scenes): 370 of 370 plans bit-identical (max difference 0.0), momentum fed on 315 of 370 in both runs, EPDMS 0.928272 both. One neuroNCAP episode (frontal, scene 0103): 41 of 41 plans and 41 of 41 ego poses bit-identical, ncap_score 2.101 both. Actworld's pick log: 415 plans, momentum fed on 355, reranker off on all, final pick = base pick and refinement 0 m on all 415. Strength: proof of wiring on these samples (smoke-sized)."
+decided = "the paddock branch actworld-adapter was pushed to origin (no PR), as Siddesh's condition of 30 Nov set"
+source = "scripts/momentum_parity.py; its report momentum_parity.json; paddock commit 6d1fbf5d; runs navsim drivejepa 20261130T180628-4ad0a3 and actworld 20261130T181321-77e0b4, neuroncap drivejepa 20261130T182225-f38800 and actworld 20261130T182731-6cb988 (all valid: false: --limit or site overrides); POINTERS.md"
