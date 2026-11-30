@@ -204,7 +204,7 @@ decision = """The encoder + generator + scorer checkpoint trained on KITScenes f
 AlpaSim regress); its checkpoints stay a research record, not for deployment."""
 by = ["Siddesh"]
 evidence = ["H07.exp3"]
-source = "branch train/drivejepa-kitscenes, docs/drivejepa-kitscenes.md"
+source = "experiments/H07_encoder_lora/README.md"
 
 [[decision]]
 id = "D19"
@@ -231,12 +231,21 @@ source = "Naren, 6 Nov 2026"
 
 [[decision]]
 id = "D21"
-date = 2026-11-20
-short = "Approach 3 closes; approach 4 next"
-decision = """Approach 3, a memory that the generator and the scorer are trained to use (H17), closes: over 50 AlpaSim \
-scenes the memory model scored 0.7464 against the starting model's 0.7574, and on the 20 scenes never used before it \
-scored 0.6353 against 0.7644, against it by the rule written beforehand. Next is approach 4, the car's own motion \
-history, which has no ID yet."""
-by = ["Siddesh", "Naren"]
-evidence = ["H17.closed-loop"]
-source = "Naren, 20 Nov 2026"
+date = 2026-11-30
+short = "Camera memory closed (negative); memory lane closed"
+decision = """Closed (negative). Camera-history memory for the scorer did not pass the go/no-go probe. The follow-up \
+memory designs (H19, H17, H20) also did not justify adoption. Memory lane closed 30 Nov."""
+by = ["Siddesh"]
+evidence = ["H05.r2"]
+source = "Siddesh, 30 Nov 2026"
+
+[[decision]]
+id = "D22"
+date = 2026-11-30
+short = "Prediction memory closed (negative)"
+decision = """Closed (negative). The per-path prediction memory (H19) did not justify adoption: offline it beat the \
+same layer wiped every moment by a fifth of the gain set beforehand as useful, and at the gate both arms held with no \
+closed-loop gain, carried against wiped neutral on all six benchmarks. Part of the memory lane closed on 30 Nov (D21)."""
+by = ["Siddesh"]
+evidence = ["H19.r3", "H19.r3-a-s0"]
+source = "Siddesh, 30 Nov 2026"

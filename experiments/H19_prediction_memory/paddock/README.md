@@ -1,6 +1,6 @@
-# What ran in paddock for H15's gate
+# What ran in paddock for H19's gate
 
-H15's memory never went into paddock: paddock holds only the released models' checkpoints (paddock
+H19's memory never went into paddock: paddock holds only the released models' checkpoints (paddock
 rule of 4 Nov). For the gate it was added to a throwaway paddock worktree off paddock `origin/main`
 `0fae534`, never committed there and never pushed. These are the files as they ran, at the paths they
 had there.
@@ -21,9 +21,9 @@ printed logs are not committed; [POINTERS.md](../POINTERS.md) lists them.
 ## Running them again
 
 Check out paddock at `0fae534` and copy `src/` from here over it. Build the test array first:
-`<drive-jepa python> experiments/H15_prediction_memory/scripts/make_memory_fixture.py
+`<drive-jepa python> experiments/H19_prediction_memory/scripts/make_memory_fixture.py
 src/paddock/adapters/models/drivejepa/tests/fixtures/memory_fixture.npz`; without it, nine of the 14
 memory tests skip and the run looks green. Then run the gate with
-`--model drivejepa --env DRIVEJEPA_MEMORY=<checkpoint directory>` (the H15 report,
+`--model drivejepa --env DRIVEJEPA_MEMORY=<checkpoint directory>` (the gate report,
 `MEMORY_H15_GATE.md`, has the exact commands and the site config). Momentum stays on, as `model.yaml`
 sets it. Do not commit them there.

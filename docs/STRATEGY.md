@@ -23,14 +23,13 @@ so — that distinction is the standard both repos are held to.
 > normal pace and the crossing car hits it. A full sweep replaces 3.57. Its
 > KITScenes and NAVSIM rows are unaffected (identity lidar2ego there).
 
-> **Correction (2026-11-12): NAVSIM's `navtrain` is on disk at the training site**, against the
-> "absent" in the data table below and in docs/data.md. H05 read its logs, its camera images and
+> **Correction (2026-11-12), adding to the H01 correction above: what H05 read of `navtrain`.** H05 read its logs, its camera images and
 > the vendor's train metric cache: 1,192 graded logs, 126,694 moments with both front frames,
 > 91,977 of them graded (`experiments/H05_ssm_memory/`). The images are incomplete there: one copy
 > lacks the current frames of 298 logs and a second fills in 134 of them
 > (`src/gallops/memory/ticks.py`). Whether `trainval_sensor` is whole and whether
-> `synthetic_scenes/` is present were not checked. A site names it as `[datasets.navtrain]`; see
-> `gallops.toml.example`.
+> `synthetic_scenes/` is present were not checked. H01's trainers find it through `[datasets.navsim]`;
+> `gallops.memory` reads it through `[datasets.navtrain]` (see `gallops.toml.example`).
 
 ---
 
@@ -215,7 +214,7 @@ prerequisite, not a detail, and it has a long lead time.
 | dataset | what we hold | usable for training? |
 |---|---|---|
 | **nuScenes** | full 850 scenes, 34,149 keyframes | **Yes** — the one real corpus. Camera-only: no `sweeps/`, zero radar files, lidar 7,044 keyframes short of the keyframe count. |
-| **KITScenes** | 127 of 1,006 sequences from `val` / `overlap_train_val`, and since 2026-09 at least 373 of the 533 `train` sequences | **Partly.** The re-ranker ([First target](#first-target--taken-drive-jepas-selection-not-its-head)) trained on 5,711 keyframes from those 373. Whether the rest of the 2.38 TB `train` split has arrived since has not been re-measured. |
+| **KITScenes** | 127 of 1,006 sequences from `val` / `overlap_train_val`, and since 2026-09 at least 373 of the 533 `train` sequences | **Partly.** The re-ranker ([First target](#first-target--taken-drive-jepas-selection-not-its-head)) trained on 5,711 keyframes from those 373. By 2026-10-16, 532 of the 534 scenes `train.txt` lists were on disk; the KITScenes retraining ([H07](../experiments/H07_encoder_lora/README.md)) trained on 482 of them. |
 | **NAVSIM / OpenScene** | `navtest` only (136 logs, 12,146 scenes) | **No.** `navtrain` and `trainval_sensor` are absent, as is `synthetic_scenes/`. |
 
 Two long-lead items follow directly: a KITScenes `train` pull is 2.38 TB and
