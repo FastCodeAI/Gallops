@@ -1,6 +1,6 @@
 # H17 — Memory in the generator and the scorer
 
-**Owner:** Siddesh · **Started:** 7 Nov 2026 · **Status:** dropped, negative (hypothesis)
+**Owner:** Siddesh · **Started:** 7 Nov 2026 · **Status:** dropped, negative (hypothesis), closed 30 Nov 2026 (D23)
 
 The facts — runs, data, checkpoints, results — live in [experiment.toml](experiment.toml) and are rendered
 into the repository README and [CARD.md](CARD.md). This page is the account: why, what was done, what it
@@ -136,10 +136,9 @@ What is measured and what is argued:
 
 ## Decision
 
-Dropped, verdict negative: approach 3 is closed. The regression gate has not run: no checkpoint here is a
-candidate to ship. The next experiment is the car's own motion history (approach 4), which was the stronger
-signal in both reader tests. Naren ruled on 20 Nov: decision D21 in
-`experiments/decisions.toml`, "close approach 3; next is approach 4, motion history", by Siddesh and Naren.
+Closed, verdict negative: decision D23 in `experiments/decisions.toml` (30 Nov 2026), with the rest of the
+memory lane (D21). The regression gate has not run: no checkpoint here is a candidate to ship. The car's own
+motion history, the stronger signal in both reader tests, was tried next as H20.
 
 ## Limits
 
@@ -238,7 +237,7 @@ Words the reports use, and what they mean here:
 | In the reports | Means |
 |---|---|
 | approach 3 | this experiment; approaches 1 and 2 are H05 and H19 |
-| H15 (in `01_survey/`, written before the renumbering) | H19, the prediction memory, renumbered on 20 Nov by Naren's ruling |
+| H15 (in `01_survey/`, written before the renumbering) | H19, the prediction memory, renumbered on 20 Nov by the rule for clashing IDs |
 | recon; build 1 to build 5 | the survey; then the slices, the full cache, the model and trainer, the memory-collapse fix, the recall lesson |
 | pilot | the first training run |
 | carry, wiped, reset | memory kept from moment to moment; the same layer trained with its memory zeroed every moment; a trained memory put back to its start state every moment at test time |
