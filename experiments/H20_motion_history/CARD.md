@@ -3,11 +3,11 @@
 
 # H20 · The car's own motion over the last 4 s, read by the generator and the scorer, makes the driving better
 
-**Siddesh** · AlpaSim, offline · ⏸ parked (negative) · 17 Nov – 20 Nov 2026 · hypothesis
+**Siddesh** · AlpaSim, offline · 🗑 dropped · 17 Nov – 20 Nov 2026 · hypothesis
 
 [← all experiments](../../README.md#hypothesis-experiments) · [the account](README.md) · [experiment.toml](experiment.toml)
 
-**Builds on:** [H17](../H17_generator_scorer_memory/CARD.md)
+**Builds on:** [H17](../H17_generator_scorer_memory/CARD.md) · **Evidence for:** D24 ([decision log](../README.md#decision-log))
 
 ## Question
 

@@ -67,7 +67,7 @@ One structural change each, judged against the base by paddock's regression gate
 | [**H17**](experiments/H17_generator_scorer_memory/CARD.md) | Generator and scorer memory | Siddesh | 🗑 dropped | AlpaSim scene_score 0.7574 → **0.7464** (n=50 scenes) | ●●○○ moderate · adapted | — |
 | [**H18**](experiments/H18_fact_scorer_navsim_lead/CARD.md) | Fact scorer, NAVSIM + LEAD | Navvrat | ⏳ running | NAVSIM navtest EPDMS, human filter 87.78 → **86.35** (n=12,146 scenes) | ●●○○ moderate · adapted, open-loop | ⛔ **FAIL** 20 Nov |
 | [**H19**](experiments/H19_prediction_memory/CARD.md) | Prediction memory | Naren, Siddesh | 🗑 dropped | offline P1: mean strict PDM grade of the pick, (a) carried L=4 0.86715 → **0.86827** (n=15,320 samples) | ●●○○ moderate · open-loop | ⏸ **HOLD** 6 Nov |
-| [**H20**](experiments/H20_motion_history/CARD.md) | Car motion history | Siddesh | ⏸ parked (negative) | AlpaSim mean windowed score, 30 scenes, history shown (line written beforehand 0.8194, not met) 0.7527 → **0.7771** (n=30 scenes) | ●●○○ moderate | — |
+| [**H20**](experiments/H20_motion_history/CARD.md) | Car motion history | Siddesh | 🗑 dropped | AlpaSim mean windowed score, 30 scenes, history shown (line written beforehand 0.8194, not met) 0.7527 → **0.7771** (n=30 scenes) | ●●○○ moderate | — |
 <!-- /experiments:hypotheses -->
 
 **Strength:** ●●●● proof · ●●●○ strong · ●●○○ moderate · ●○○○ argued · ○○○○ unverified.

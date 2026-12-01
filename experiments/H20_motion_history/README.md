@@ -1,6 +1,6 @@
 # H20 — The car's own motion history
 
-**Owner:** Siddesh · **Started:** 2026-11-17 · **Status:** parked, verdict negative
+**Owner:** Siddesh · **Started:** 2026-11-17 · **Status:** dropped, verdict negative, closed 30 Nov 2026 (D24)
 
 The facts — runs, data, checkpoints, results — live in [experiment.toml](experiment.toml) and are rendered
 into the repository README. This page is the account: why, what was done, what it showed, and what was
@@ -11,7 +11,7 @@ decided.
 Drive-JEPA plans each moment from two camera frames 0.5 s apart and the car's current state. Three memory
 experiments ([H05](../H05_ssm_memory/README.md), [H19](../H19_prediction_memory/README.md) and [H17](../H17_generator_scorer_memory/README.md))
 found that the camera's past adds little. In H05 and H17 the stronger signal was the car's own motion over
-the last few seconds. H17 named it as a separate, later experiment, and decision D21 made it the next one. This is that experiment: it gives
+the last few seconds. H17 named it as a separate, later experiment, and it was run next. This is that experiment: it gives
 that motion to the model and asks whether it drives better.
 
 ## What was done
@@ -63,10 +63,11 @@ scenes) and above the hidden copy's.
 
 ## Decision
 
-Parked, verdict negative. The checkpoints never went to paddock's regression gate, because neither was a
-candidate to ship: the rule written beforehand had already said FAIL. No decision row yet: D21 made this
-experiment the next one, and what follows it is for the team to decide. The hidden copy's gain (retraining on cached tokens without GridMask, the
-rule file's amendment 1) is a possible new hypothesis for the team to decide on. `det_grid_sample.py` is a
+Closed, verdict negative: decision D24 in `experiments/decisions.toml` (30 Nov 2026), with the rest of the
+memory lane (D21). The checkpoints never went to paddock's regression gate, because neither was a
+candidate to ship: the rule written beforehand had already said FAIL. The hidden copy's gain (retraining on
+cached tokens without GridMask, the rule file's amendment 1) was not followed up; testing it would be a new
+hypothesis. `det_grid_sample.py` is a
 candidate for a separate enabler PR under `src/gallops/`; it needs torch tests that CI cannot run.
 
 ## Limits

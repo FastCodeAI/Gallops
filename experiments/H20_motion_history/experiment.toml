@@ -1,6 +1,7 @@
 # H20 -- the car's own motion over the last 4 s, read by the generator and the scorer. Owner Siddesh.
 # Sources: every number is copied from a report or table in this folder's step folders (named in each `source`),
 # or from a run file listed in POINTERS.md.
+# Closed (negative) 30 Nov 2026, D24.
 # The rules for every field are in docs/experiments.md; src/gallops/experiments.py validates them.
 
 schema = 1
@@ -12,7 +13,7 @@ owner = "Siddesh"
 benchmarks = ["alpasim", "offline"]
 started = 2026-11-17
 ended = 2026-11-20
-status = "parked"
+status = "dropped"
 verdict = "negative"
 question = """Drive-JEPA plans each moment from two camera frames 0.5 s apart and the car's current state. \
 H05 and H17 found that the camera's past adds little, and in both the stronger signal was the car's own \
