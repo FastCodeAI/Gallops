@@ -261,3 +261,15 @@ on 30 Nov (D21)."""
 by = ["Siddesh"]
 evidence = ["H17.closed-loop"]
 source = "Siddesh, 30 Nov 2026"
+
+[[decision]]
+id = "D24"
+date = 2026-11-30
+short = "Motion history closed (negative)"
+decision = """Closed (negative). The car's own motion history, read by the generator and the scorer (H20), did not \
+justify adoption: with the history shown, the mean over 30 AlpaSim scenes was 0.7771 against the starting model's \
+0.7527 and 0.8431 for the same training with the history hidden; the rule written beforehand needed 0.8194 and a win \
+over the hidden copy, and failed both. Part of the memory lane closed on 30 Nov (D21)."""
+by = ["Siddesh"]
+evidence = ["H20.r1"]
+source = "Siddesh, 30 Nov 2026"
