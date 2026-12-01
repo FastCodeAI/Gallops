@@ -249,3 +249,15 @@ closed-loop gain, carried against wiped neutral on all six benchmarks. Part of t
 by = ["Siddesh"]
 evidence = ["H19.r3", "H19.r3-a-s0"]
 source = "Siddesh, 30 Nov 2026"
+
+[[decision]]
+id = "D23"
+date = 2026-11-30
+short = "Generator and scorer memory closed (negative)"
+decision = """Closed (negative). The memory read by both the generator and the scorer (H17) did not justify adoption: \
+over 50 AlpaSim scenes the memory model scored 0.7464 against the starting model's 0.7574, and on the 20 scenes never \
+used before it scored 0.6353 against 0.7644, against it by the rule written beforehand. Part of the memory lane closed \
+on 30 Nov (D21)."""
+by = ["Siddesh"]
+evidence = ["H17.closed-loop"]
+source = "Siddesh, 30 Nov 2026"
