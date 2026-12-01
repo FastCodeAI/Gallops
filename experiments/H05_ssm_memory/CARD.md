@@ -7,7 +7,7 @@
 
 [← all experiments](../../README.md#hypothesis-experiments) · [the account](README.md) · [experiment.toml](experiment.toml)
 
-**Priority:** 5 · **Evidence for:** D21 ([decision log](../README.md#decision-log))
+**Priority:** 5 · **Evidence for:** D21, D25 ([decision log](../README.md#decision-log))
 
 ## Question
 
@@ -23,7 +23,7 @@ Drive-JEPA sees two frames 0.5 s apart and the current ego status; nothing survi
 
 ## What we learned
 
-Against the model's own view (one moment: now and 0.5 s ago), one extra moment improved a ridge probe of human speed at +2 s by 0.021 m/s [0.014, 0.028] (4%, events slice, 176 val logs); 0.013 [0.008, 0.019] of it is the camera frame from 1 s ago, possibly just the extra 128 numbers. Beyond 1 s only the car state's past helped (0.007 m/s); camera history added nothing (CI includes 0). Braking was never better than one moment; the rise with longer camera windows is likely overfitting. Limits: 128-number pooled summaries, ordinary driving, no crossing-car events; the probe could not see what a trained memory could. The registered step-0 refutation ("stops improving at k = 2") was not met by ridge speed, which still improved from k = 2 to k = 4 (0.0070 m/s [0.0023, 0.0120]), so the rule returned GO; control (c), designed after that result was seen, puts that gain on the car state's past. The camera layer was not built, by choice and not by the rule; closed (negative) on 30 Nov 2026 with the memory lane (D21).
+Against the model's own view (one moment: now and 0.5 s ago), one extra moment improved a ridge probe of human speed at +2 s by 0.021 m/s [0.014, 0.028] (4%, events slice, 176 val logs); 0.013 [0.008, 0.019] of it is the camera frame from 1 s ago, possibly just the extra 128 numbers. Beyond 1 s only the car state's past helped (0.007 m/s); camera history added nothing (CI includes 0). Braking was never better than one moment; the rise with longer camera windows is likely overfitting. Limits: 128-number pooled summaries, ordinary driving, no crossing-car events; the probe could not see what a trained memory could. The registered step-0 refutation ("stops improving at k = 2") was not met by ridge speed, which still improved from k = 2 to k = 4 (0.0070 m/s [0.0023, 0.0120]), so the rule returned GO; control (c), designed after that result was seen, puts that gain on the car state's past. The camera layer was not built, by choice and not by the rule; closed (negative) on 30 Nov 2026 with the memory lane (D25, correcting D21).
 
 ## Runs
 

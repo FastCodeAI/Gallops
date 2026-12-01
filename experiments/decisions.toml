@@ -273,3 +273,17 @@ over the hidden copy, and failed both. Part of the memory lane closed on 30 Nov 
 by = ["Siddesh"]
 evidence = ["H20.r1"]
 source = "Siddesh, 30 Nov 2026"
+
+[[decision]]
+id = "D25"
+date = 2026-11-30
+short = "Corrects D21: camera memory not significant"
+decision = """Closed (negative). Camera history beyond 1 s showed no significant improvement; the camera frame from 1 s \
+ago improved speed RMSE by 0.0134 m/s [0.0082, 0.0186], possibly just the extra 128 numbers. The step-0 probe met its \
+pre-written rule on only 1 of 8 comparisons, which is consistent with chance, and the control put even that gain on \
+the car's own past, not the camera: camera history beyond 1 s added −0.0009 m/s [−0.0045, +0.0025], an interval that \
+includes zero. No window predicted braking better than one moment. The camera layer was therefore not built. The \
+follow-up memory designs (H19, H17, H20) also did not justify adoption. Memory lane closed 30 Nov."""
+by = ["Siddesh"]
+evidence = ["H05.r2"]
+source = "Siddesh, 30 Nov 2026. Corrects D21, whose text said the probe did not pass: probe.json returned GO."
