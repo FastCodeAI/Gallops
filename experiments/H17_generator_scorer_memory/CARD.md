@@ -7,7 +7,7 @@
 
 [← all experiments](../../README.md#hypothesis-experiments) · [the account](README.md) · [experiment.toml](experiment.toml)
 
-**Builds on:** [H05](../H05_ssm_memory/CARD.md), [H19](../H19_prediction_memory/CARD.md) · **Evidence for:** D21 ([decision log](../README.md#decision-log))
+**Builds on:** [H05](../H05_ssm_memory/CARD.md), [H19](../H19_prediction_memory/CARD.md) · **Evidence for:** D23 ([decision log](../README.md#decision-log))
 
 ## Question
 

@@ -3,7 +3,7 @@
 # with steps 0-4). Step 0 (feature cache, probe, control) ran 3-5 Nov 2026 (Siddesh); its numbers are
 # copied from MEMORY_STEP1_LAUNCH.md, MEMORY_STEP2_PROBE.md and MEMORY_STEP2C_CONTROL.md (paddock-sid/memory)
 # and from {data}/memory_cache/probe/{probe.json, c/control_c.json, k1/refit_k1.json}. Parked 5 Nov: the
-# new design (carry the planner's outputs, not the camera) is H19.
+# new design (carry the planner's outputs, not the camera) is H19. Closed (negative) 30 Nov 2026, D21.
 
 schema = 1
 id = "H05"
@@ -15,8 +15,8 @@ benchmarks = ["navsim", "neuroncap", "bench2drive", "alpasim"]
 contributors = ["Siddesh"]
 started = 2026-10-21
 ended = 2026-11-05
-status = "parked"
-verdict = "inconclusive"
+status = "dropped"
+verdict = "negative"
 priority = 5
 question = """Does a planner that carries a running state across ticks drive better than one that sees \
 only the last 0.5 s? Extended comfort is the base's biggest NAVSIM gap (−0.077); neuroNCAP's side \
@@ -41,8 +41,8 @@ moment; the rise with longer camera windows is likely overfitting. Limits: 128-n
 ordinary driving, no crossing-car events; the probe could not see what a trained memory could. The \
 registered step-0 refutation ("stops improving at k = 2") was not met by ridge speed, which still improved \
 from k = 2 to k = 4 (0.0070 m/s [0.0023, 0.0120]), so the rule returned GO; control (c), designed after \
-that result was seen, puts that gain on the car state's past. Parked on that by choice (Siddesh, who ran \
-step 0), not by the rule, and provisionally until the owner agrees."""
+that result was seen, puts that gain on the car state's past. The camera layer was not built, by choice \
+and not by the rule; closed (negative) on 30 Nov 2026 with the memory lane (D21)."""
 
 [[runs]]
 id = "H05.r1"

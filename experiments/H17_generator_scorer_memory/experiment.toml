@@ -1,6 +1,7 @@
 # H17 -- a memory that the generator and the scorer both read, trained with them on Physical AI AV. Owner Siddesh.
 # Sources: every number is copied from a json file in this folder's step folders (named in each `source`), or
 # from a run file listed in POINTERS.md. The step reports quote the same files.
+# Closed (negative) 30 Nov 2026, D23.
 # The rules for every field are in docs/experiments.md; src/gallops/experiments.py validates them.
 
 schema = 1
