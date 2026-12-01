@@ -1,6 +1,6 @@
 # H05 — State-space memory
 
-**Owner:** Naren · **Priority:** 5 of 11 · **Started:** 21 Oct 2026 (planned) · **Status:** dropped, negative (hypothesis), closed 30 Nov 2026 (D21) · step 0 run by Siddesh, 3–5 Nov 2026
+**Owner:** Naren · **Priority:** 5 of 11 · **Started:** 21 Oct 2026 (planned) · **Status:** dropped, negative (hypothesis), closed 30 Nov 2026 (D25, correcting D21) · step 0 run by Siddesh, 3–5 Nov 2026
 
 The facts are in [experiment.toml](experiment.toml). The why, the hypothesis and the plan below are
 transcribed from Renesas Progress and Plan, 22 Oct 2026 ("Next steps", item 5, and "Naren · hypothesis to
@@ -76,19 +76,21 @@ human's speed changes by more than 1 m/s within 2 s), with paired, log-clustered
 
 ## Where it stands (30 Nov 2026)
 
-Closed, verdict negative (decision D21, 30 Nov 2026): camera-history memory for the scorer
-did not justify building the layer, and the follow-up memory designs (H19, H17, H20) did not
-justify adoption either, so the memory lane is closed. The camera layer was not built
-**by choice and not by the rule.** The rule written before the probe
-returned GO (`probe.json`: "overall": "GO", "only ridge meets the rule"): one of its eight comparisons,
-ridge on speed at +2 s with four moments against two, improved with an interval clear of zero. Control
-(c), designed after that result was seen, put the gain on the car's own past rather than the camera's.
-On that, the camera layer was not built, and H19 was tried instead.
+Closed, verdict negative (decision D25, 30 Nov 2026, which corrects D21's wording): camera history
+beyond 1 s showed no significant improvement. The camera frame from 1 s ago improved speed RMSE by
+0.0134 m/s [0.0082, 0.0186], possibly just the extra 128 numbers. The rule written before the probe
+returned GO (`probe.json`: "overall": "GO", "only ridge meets the rule"), but on only one of its eight
+comparisons (ridge on speed at +2 s, four moments against two), which is consistent with chance.
+Control (c), designed after that result was seen, put even that gain on the car's own past, not the
+camera: camera history beyond 1 s added −0.0009 m/s [−0.0045, +0.0025], an interval that includes zero.
+No window predicted braking better than one moment. The camera layer was therefore not built: **by
+choice on the control, not by the rule**, and H19 was tried instead. The follow-up memory designs (H19,
+H17, H20) did not justify adoption either, and the memory lane closed on 30 Nov (D21).
 
 The probe reads ordinary driving through a lossy 128-number summary and cannot see a crossing car, so
 it neither supports nor rules out a trained scene memory. The follow-on
 design carries the planner's own outputs forward instead of the camera; that is a different claim, so
-it is recorded as H19. Any later "more or longer camera history" work stays here as a new run.
+it is recorded as H19. Any later "more or longer camera history" work would be a new hypothesis.
 
 Before step 0 (3 Nov), two things the plan relies on had changed in paddock: the gate's NAVSIM subset
 is now 1,018 tokens drawn within groups (#105, merged 23 Oct), and momentum-aware selection is on by
@@ -98,5 +100,7 @@ merged 21 Oct); whether that covers the path the page meant was not checked.
 
 ## How it was decided
 
-Step 0's rule said go; the camera layer was not built by choice (above), and D21 closes H05 as
-negative. Steps 2 and 3, with (b) as the control that separates memory from capacity, were never run.
+Step 0's rule returned GO on one comparison of eight; the control put that gain on the car's own past,
+and camera history beyond 1 s showed no significant improvement, so the camera layer was not built (above).
+D25, correcting D21, closes H05 as negative. Steps 2 and 3, with (b) as the control that separates memory
+from capacity, were never run.
