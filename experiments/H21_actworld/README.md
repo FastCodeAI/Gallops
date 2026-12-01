@@ -69,6 +69,17 @@ Stopped there on 26 Nov (Siddesh's rule: far from 0.916, report before trying th
   (momentum fed on 315), and one neuroNCAP episode, 41 of 41 plans and ego poses (ncap_score 2.101 both).
   The paddock branch is pushed (no PR). Gallops is not.
 
+1 Dec, test 1 and H21.r3:
+
+- **The authors' v2 predictions are not published**, so test 1 could not compare them with ours term by
+  term. On our side, only extended comfort (EC) can close the gap on its own: it would need 0.842 where
+  r1 has 0.487 (check "Test 1").
+- **Sequential evaluation closes most of the gap** (H21.r3). The same model in paddock's streamed mode,
+  momentum fed on 10,040 of 12,146 frames, scores **90.72** against r1's 87.92 and the published 91.59.
+  EC rises from .489 to .792 (+3.02 points), EP falls .890 to .883 (-0.35). 0.87 points remain
+  unexplained. ActWorld's `run_navtest.sh` scores without momentum, so it cannot produce the published
+  figure on these plans; the issue draft now says so.
+
 ## Queue plan for step 1 (all four submitted 1 Dec)
 
 Siddesh's plan of 26 Nov, amended 30 Nov. Each arm is one queue job at `--tier all`, all five jobs at

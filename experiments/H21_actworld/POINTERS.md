@@ -49,5 +49,8 @@ their tracked run.json and metrics.json (valid: false, site overrides) are kept 
 | H21.r2, paddock verify with the legacy critic (fails: the gain selector needs F2's residual logits) | `{data.data8t}/actworld/r2/verify_legacy.log` | 460 | `609a44bd12bc04e865265e6b5827516babc6718a01bfb467bfb2ce0927306b0c` |
 | Momentum-on parity, the comparison (scripts/momentum_parity.py) | `{data.data8t}/actworld/momentum_parity/momentum_parity.json` | 989 | `5383db64b732fe5b5c75d1776297f660f7e49b2427aeabf3a318b7f881152e20` |
 | Test 1 (comfort lead), per-term counterfactuals on H21.r1's upstream CSV (scripts/comfort_lead.py) | `{data.data8t}/actworld/comfort_lead.json` | 2,726 | `d06764a15a759f3a06467fa74021d9a56a94aa203756db67dc5089ec45f2b3fe` |
+| H21.r3, paddock streamed navtest: merged scorer CSV, 12,146 scenes | `{data.data8t}/actworld/paddock-runs/navsim/actworld/20261130T185045-7fb9fa/scores.csv` | 998,244 | `ca8aa668a8eacbe168791868b4d09273e942a846bd1796efd2d01bd0b80d7467` |
+| H21.r3, actworld's pick log (momentum_fed per plan) | `{data.data8t}/actworld/r3/picks_streamed_full.jsonl` | 9,754,078 | `49c73a4c9947a3aa8476518e8332ff6e1b3f060c50e26b524826c912d2759ff4` |
+| H21.r3, paddock run log | `{data.data8t}/actworld/r3/paddock_actworld_streamed_full.log` | 479 | `e38c8f3f3346f4fe68bbd3f5d487a9aee07c91b43b86c115ee4a6e2e94918302` |
 | Momentum-on parity, actworld's pick log (streamed navtest + neuroNCAP) | `{data.data8t}/actworld/momentum_parity/picks_actworld_off.jsonl` | 322,584 | `b919b869f7a6dc2eb133cd0fb53e2f3671a3b68dffa082c8b0c663aeaf7a3a26` |
 | Draft `[models.actworld]` entry for the queue's site config (not applied) | `{data.data8t}/actworld/queue_site_actworld.toml` | 2,026 | `8290a8ba4b847b505427982d615cd2491809f9789e64c315ac6afe03ec5b5f18` |

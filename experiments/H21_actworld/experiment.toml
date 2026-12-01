@@ -131,6 +131,46 @@ notes = "Siddesh's diagnostic of 30 Nov: if legacy landed within ~1 point of 91.
   repo = "ActWorld-JEPA (adept-thu/ActWorld-JEPA), navsim_v2/"
   commit = "19616302"
 
+[[runs]]
+id = "H21.r3"
+label = "Diagnostic: H21.r1's model and settings, full navtest in paddock's streamed mode (PADDOCK_NAVSIM_STREAMED=1, momentum on and fed)"
+started = 2026-12-01
+ended = 2026-12-01
+start_from = "released"
+trained = []
+frozen = ["everything, as H21.r1"]
+notes = "Siddesh's item 2 of 30 Nov: test 1 found that only extended comfort (EC) could close the gap to 91.59 on its own, so this full navtest run uses sequential evaluation. Paddock: model actworld at commit 6d1fbf5d (branch actworld-adapter, pushed), f2 critic, released settings, momentum on as declared; run 20261130T185045-7fb9fa, 34 chunks of up to 4 logs, one node, 19,133 s (the first node start timed out under disk contention; paddock's retry started it). Site override ACTWORLD_PICK_LOG only (pick log), so the run is stored valid: false. Streamed: momentum fed on 10,040 of 12,146 frames, each with a frame of the same log planned 0.45-0.55 s before; 2,106 unfed, the same count as the scenes where EC is undefined. Picks: final pick differs from the base on 1,562 (12.9 %), gain selector accepted 655 (5.4 %). Paired with r1 (same plans' model, standard mode): per-scene EPDMS up on 3,555, down on 1,032, unchanged on 7,559, mean +2.80. EC on its 10,040 scenes: 0 to 1 on 3,155, 1 to 0 on 117, 1 stays 1 on 4,795, 0 stays 0 on 1,973. Moving one term at a time from r1's values to r3's: EC +3.02, EP -0.35, DAC -0.19, NC -0.04, TTC -0.03, the rest within 0.03. Drive-JEPA streamed in paddock's docs (run 20261111T052813-8f96dd, paddock df8e3556, not this commit): CSV score column .870, EC .784, EP .882; r3: CSV score column 87.28, EC .792, EP .883. That run's per-scene CSV is not on this machine, so its human-filtered EPDMS is not recomputed here."
+
+  [runs.code]
+  as_run = ["experiments/H21_actworld/scripts/"]
+
+  [runs.code.upstream]
+  repo = "ActWorld-JEPA (adept-thu/ActWorld-JEPA), navsim_v2/"
+  commit = "19616302"
+
+  [[runs.data]]
+  dataset = "navsim"
+  split = "navtest"
+  role = "eval"
+  n = 12146
+  unit = "scenes"
+  note = "all 136 navtest logs, each streamed in time order to one node"
+
+  [[runs.results]]
+  bench = "navsim"
+  metric = "navtest EPDMS, human filter"
+  subset = "paddock, released settings, streamed (momentum fed)"
+  n = 12146
+  unit = "scene"
+  baseline = "H21.r1, the same model in paddock's standard mode (momentum never fed), paired per scene"
+  baseline_value = "87.92"
+  value = "90.72"
+  better = "higher"
+  strength = "moderate"
+  flags = ["adapted", "selected-on-report", "open-loop"]
+  note = "the authors publish 91.6 (91.59 corrected, over 11,989 valid scenes); streaming closes 2.80 of the 3.67 points between r1 and 91.59 (76 %), and EC alone accounts for +3.02 of the 2.80 (EP gives back 0.35). 0.87 points remain, on 12,146 scenes against the authors' 11,989. Sub-scores NC .987 DAC .983 DDC .991 TLC .998 EP .883 TTC .981 LK .976 HC .980 EC .792. CSV score mean 87.28 (r1 84.57)."
+  source = "paddock run 20261130T185045-7fb9fa scores.csv and pick log picks_streamed_full.jsonl (POINTERS.md), through navtest_table.py"
+
 [[checks]]
 name = "Check 1: is ActWorld's base bit-identical to released Drive-JEPA?"
 date = 2026-11-26
