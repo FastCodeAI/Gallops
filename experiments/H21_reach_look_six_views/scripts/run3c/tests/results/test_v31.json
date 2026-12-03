@@ -1,0 +1,71 @@
+{
+ "V20": {
+  "passed": true,
+  "number": {
+   "loss_c": 8.92882251739502,
+   "matched_slots": [
+    [
+     0,
+     8,
+     27
+    ],
+    [
+     8,
+     20,
+     27
+    ]
+   ],
+   "nonzero_on_every_matched_slot": true,
+   "descent_toward_teacher": true,
+   "max_grad_other_proposals": 0.0,
+   "max_grad_rounds_1_3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max_grad_pool_and_expert_paths": 0.0,
+   "case_far_hinge_off": {
+    "slot": 0,
+    "hinge_value": -1.5352859497070312,
+    "grad": 0.0,
+    "min_grad_other_matched_slots": 0.0416666679084301
+   },
+   "case_bad_between_slot_and_teacher": {
+    "slot": 27,
+    "hinge_value": 4.605923652648926,
+    "grad": 0.0,
+    "min_grad_other_matched_slots": 0.0416666679084301
+   }
+  }
+ },
+ "V21": {
+  "passed": true,
+  "number": {
+   "scenes_with_bad_paths_and_teachers": 30,
+   "max_loss_c": 0.0,
+   "max_grad": 0.0,
+   "alpha": 0.5
+  }
+ },
+ "V22": {
+  "passed": true,
+  "number": {
+   "scenes": 144,
+   "bad_paths": 52,
+   "bad_paths_failing_here": 52,
+   "violations": [],
+   "bad_paths_equal_anchor_paths": "144/144"
+  }
+ },
+ "V23": {
+  "passed": true,
+  "number": {
+   "flag_matches_stored_expert_facts": "1000/1000",
+   "failing_expert_samples": 14,
+   "clean_expert_samples": 130,
+   "no_expert_gradient_where_expert_fails": true,
+   "expert_gradient_where_clean": true,
+   "loss_equals_hand_formula_teacher_weights_0p5_clean_1p0_fail": true
+  }
+ }
+}

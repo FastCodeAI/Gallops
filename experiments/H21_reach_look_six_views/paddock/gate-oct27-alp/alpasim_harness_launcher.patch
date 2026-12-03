@@ -1,0 +1,95 @@
+diff --git a/src/paddock/adapters/benchmarks/alpasim/harness.py b/src/paddock/adapters/benchmarks/alpasim/harness.py
+index 2a29d84..bcf589c 100644
+--- a/src/paddock/adapters/benchmarks/alpasim/harness.py
++++ b/src/paddock/adapters/benchmarks/alpasim/harness.py
+@@ -227,6 +227,77 @@ DRIVER_PROFILES: dict[str, DriverProfile] = {
+ }
+ 
+ 
++#: wajepa_dj / wajepa_dj_run3a (ops adapters, gate of 27 Oct): these read all four views (b0 f0 l0 r0 tokens), so
++#: Drive-JEPA's front-only render with three placeholders would blank most of what they see. They take autoe2e's
++#: six-camera pinhole render and its camera ids (the rear view on the tele camera's id), the four they read renamed;
++#: asked every 0.5 s on a grid (their planning rate), the cached plan re-timed and re-anchored in between, warm-up
++#: frames to /observe. Same scene list, warm-up and control step as drivejepa.
++_WAJEPA_DJ_PROFILE = DriverProfile(
++    driver="paddock_bridge_autoe2e",
++    bridge_args=(
++        "--camera-name",
++        "camera_front_wide_120fov=CAM_FRONT",
++        "--camera-name",
++        "camera_cross_left_120fov=CAM_FRONT_LEFT",
++        "--camera-name",
++        "camera_cross_right_120fov=CAM_FRONT_RIGHT",
++        "--camera-name",
++        "camera_front_tele_30fov=CAM_BACK",
++        "--pinhole-intrinsics",
++        "--replan-every-us",
++        "500000",
++        "--force-gt-us",
++        "3000000",
++        "--frame-interval-us",
++        "50000",
++        # The bridge's default 60 s per plan timed out on the first plan on 27 Oct (GPU at 100 % from other users):
++        # the same allowance these models' Bench2Drive runs need (PADDOCK_INFER_TIMEOUT_S=600).
++        "--infer-timeout-s",
++        "600",
++    ),
++    scenes_csv="public_2601_30scenes_26p01.csv",
++    replan_log=True,
++)
++DRIVER_PROFILES["wajepa_dj"] = _WAJEPA_DJ_PROFILE
++DRIVER_PROFILES["wajepa_dj_run3a"] = _WAJEPA_DJ_PROFILE
++#: Run 3B v2 (ops adapter, 20 Nov): the same feed as run 3A (four views b0 f0 l0 r0 at its 2 Hz), so the same profile.
++DRIVER_PROFILES["run3b_v2"] = _WAJEPA_DJ_PROFILE
++#: Run 3C (ops adapter, 02 Dec): reads all six views (slots B0 F0 L0 R0 L1 R1 <- CAM_BACK, CAM_FRONT, CAM_FRONT_LEFT,
++#: CAM_FRONT_RIGHT, CAM_BACK_LEFT, CAM_BACK_RIGHT), so autoe2e's six-camera pinhole render with all six renamed; asked every
++#: 0.5 s on a grid (its 2 Hz planning rate), warm-up frames to /observe (its four frames and the comfort term's ego history come
++#: from them; no padded history), the 600 s plan allowance of run 3A / 3B.
++DRIVER_PROFILES["run3c"] = DriverProfile(
++    driver="paddock_bridge_autoe2e",
++    bridge_args=(
++        "--camera-name",
++        "camera_front_wide_120fov=CAM_FRONT",
++        "--camera-name",
++        "camera_cross_left_120fov=CAM_FRONT_LEFT",
++        "--camera-name",
++        "camera_cross_right_120fov=CAM_FRONT_RIGHT",
++        "--camera-name",
++        "camera_rear_left_70fov=CAM_BACK_LEFT",
++        "--camera-name",
++        "camera_front_tele_30fov=CAM_BACK",
++        "--camera-name",
++        "camera_rear_right_70fov=CAM_BACK_RIGHT",
++        "--pinhole-intrinsics",
++        "--replan-every-us",
++        "500000",
++        "--force-gt-us",
++        "3000000",
++        "--frame-interval-us",
++        "50000",
++        "--infer-timeout-s",
++        "600",
++    ),
++    scenes_csv="public_2601_30scenes_26p01.csv",
++    replan_log=True,
++)
++#: Phase 2 Drive-JEPA (ops adapter, 06 Nov): front camera only, so it takes the drivejepa profile unchanged.
++DRIVER_PROFILES["drivejepa_p2"] = DRIVER_PROFILES["drivejepa"]
++
++
+ def profile_for(model: str) -> DriverProfile:
+     return DRIVER_PROFILES.get(model, DEFAULT_PROFILE)
+ 
+diff --git a/src/paddock/adapters/benchmarks/alpasim/launcher.py b/src/paddock/adapters/benchmarks/alpasim/launcher.py
+index a194e86..c0ec254 100644
+--- a/src/paddock/adapters/benchmarks/alpasim/launcher.py
++++ b/src/paddock/adapters/benchmarks/alpasim/launcher.py
+@@ -49,7 +49,7 @@ from pathlib import Path
+ DEFAULT_STARTUP_TIMEOUT_S = 900
+ 
+ #: How long to wait for the bridge to accept connections before giving up.
+-BRIDGE_READY_TIMEOUT_S = 60.0
++BRIDGE_READY_TIMEOUT_S = 900.0  # gate of 27 Oct (ops worktree only): AlpaSim's venv took 553 s to import torch from a 99%-full, busy root disk
+ 
+ #: How long the node may take to say which model it serves, once per scene
+ #: before the scene starts. 60 s, not 10: on a box whose disk is saturated a

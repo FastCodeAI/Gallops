@@ -1,0 +1,104 @@
+{
+ "V12": {
+  "passed": true,
+  "number": {
+   "frame_order": true,
+   "tubelet1_is_frames_0_1": true,
+   "dropped_frames_filled_from_nearest": true,
+   "never_black": true,
+   "newest_slice_always_usable": true,
+   "drop_share": 0.0503,
+   "configured": 0.05,
+   "n": 20000
+  }
+ },
+ "V13": {
+  "passed": true,
+  "number": {
+   "images": "{data.paddock_data}/run3c/tests/v13",
+   "saved": {
+    "navsim": 20,
+    "lead": 20
+   },
+   "box_centres_in_a_view": {
+    "navsim": "259/269",
+    "lead": "143/145"
+   }
+  }
+ },
+ "V14": {
+  "passed": true,
+  "number": {
+   "agents": "1312 of 1312 agents seen by a camera (of 1357 within r(4 s) of the expert's 4 s waypoint): a pillar at the agent reads a view that contains the agent",
+   "lights": "396 of 396 LEAD frames whose governing light head at least one camera sees (views360 Part A, stop line within r(4 s) ahead): a pillar at the head's xy (heights (0.5, 1.5, 3.0, 5.5, 8.0, 11.0, 14.0)) lands on the projected head box (+ half a token cell) in a view that sees the head",
+   "lights_unseen": "4 of 400 frames: head seen by no camera (reported apart, not counted; v3.1)"
+  }
+ },
+ "V16": {
+  "passed": true,
+  "number": {
+   "teacher_pairs_at_least_dmin_1m": true,
+   "four_distinct_matches": true,
+   "samples_with_4": 110
+  }
+ },
+ "V18": {
+  "passed": true,
+  "number": {
+   "pairs": 64,
+   "violations": []
+  }
+ },
+ "V19": {
+  "passed": true,
+  "number": {
+   "rule_pairs_per_batch": {
+    "navsim light": 2.0,
+    "navsim stop": 2.0,
+    "lead light": 2.0,
+    "lead stop": 2.0
+   },
+   "every_rule_pair_has_dy_nonzero_on_its_rule_in_the_draw": true,
+   "examples": [
+    [
+     "light",
+     64,
+     3
+    ],
+    [
+     "light",
+     23,
+     6
+    ],
+    [
+     "stop",
+     64,
+     2
+    ],
+    [
+     "stop",
+     64,
+     2
+    ]
+   ],
+   "losses_changed_by_w_rule": [
+    "fact_red",
+    "fact_stop"
+   ],
+   "w_rule_values_in_batches": [
+    0.8628,
+    0.9475,
+    1.0454,
+    1.0477,
+    1.0499,
+    1.1078,
+    1.1215,
+    1.1734,
+    1.2183,
+    1.2482,
+    1.249,
+    1.3333
+   ]
+  }
+ }
+}

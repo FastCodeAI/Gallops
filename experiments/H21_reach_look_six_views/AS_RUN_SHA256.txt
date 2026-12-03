@@ -1,0 +1,98 @@
+# sha256 of each file as it ran, before machine roots became placeholders; then its path at the training
+# site under {runs} (paddock-ops), and where it is in this folder.
+a1146943851c63a288c0627e4d0b93ce486af44bce0a3a1b330ad405a42890ee  run3c/CONTRACT.md  scripts/run3c/CONTRACT.md
+6327b102756e9233d2f04ba2d60e476336a0b7c3740b28f2191ec03493184aed  run3c/train.py  scripts/run3c/train.py
+49dc946b17c043ce6d132e583d3d2e68285a7bc277f059478ed729875fe59a54  run3c/train_opt.py  scripts/run3c/train_opt.py
+10868359a5fda42c22bc415bb906d7a978b8a33c7fbdcadb8ad1e025b6de09ac  run3c/model/aug3c.py  scripts/run3c/model/aug3c.py
+194dffbe34df1cffe14c68605c403a61a6de95ad5c09f2ebcbf57f4844431819  run3c/model/aug3c_opt.py  scripts/run3c/model/aug3c_opt.py
+328284aca0a8c2eda2ba513530b3d00ff16321d3edcb1098599bac7f6c61a467  run3c/model/losses3c.py  scripts/run3c/model/losses3c.py
+fd3523eafe639271fe6a55ad674a56041475c3ce03341dfcb41fc40b43013946  run3c/model/maths.py  scripts/run3c/model/maths.py
+c32ac4e9fd3faa248aae6a6f7aec67945bbc489660c11ac641156a84c8fbaab3  run3c/model/run3c_model.py  scripts/run3c/model/run3c_model.py
+76f4d50ae5a54628b3ed46cc0dae7e0de20c52ce7b62c83eea24a45cf0e99e7e  run3c/model/run3c_model_opt.py  scripts/run3c/model/run3c_model_opt.py
+5f1ea527bb0dd5eeb027f1cc0fddea06bf26c9d7b7cca4d912f55912e217ddc4  run3c/data/build_index.py  scripts/run3c/data/build_index.py
+6197dfd4c258ef9c3d6d6dd3a9d786bb2a08bcac657d80c92fbece313a361938  run3c/data/check_data.py  scripts/run3c/data/check_data.py
+a32470936c539aae96493a07314668d716f0a393a30905a2df207019ccbbfc88  run3c/data/data.py  scripts/run3c/data/data.py
+12aa84c0706c0d7a6898672075085ded0e6caa2e9f954db006ae193b19c5659e  run3c/data/run_index.sh  scripts/run3c/data/run_index.sh
+e4727712ec461dd26be9f7c28bf4f2e0aa8cef3b0e1aa22769f132f1689af025  run3c/part0b/teachers/rebuild.py  scripts/run3c/part0b/teachers/rebuild.py
+a4eaa58cec3fc3ed97c722adc11d84a9725b7d2c8ab6f1a6a7c29ba6059d3bd6  run3c/part0b/lead_target/build_target.py  scripts/run3c/part0b/lead_target/build_target.py
+4e918e5a2f3fc424239e507f8e464eec4b8000a18df35cea0e11f24a90be8c64  run3c/part0b/disc_offsets/disc_offsets.py  scripts/run3c/part0b/disc_offsets/disc_offsets.py
+7e5feeaa4ddfe6aaf37a2f2749587ca43297ebbc7db32ddec326e48840076777  run3c/part0b/lossa/lossa.py  scripts/run3c/part0b/lossa/lossa.py
+d0845275bee399730789dba94b9a4a5835194225302cc18081567be837d98eb1  run3c/part0b/navsim_lr/copy_l1r1.py  scripts/run3c/part0b/navsim_lr/copy_l1r1.py
+f7e741a089bbdd0e4c82a2a9b6f8125ca92414030b77507fa0c380292dda1d72  run3c/part3_v33/teachers/rebuild_v33.py  scripts/run3c/part3_v33/teachers/rebuild_v33.py
+158bf6a983566241af0e1dcda4ee160b91d6cefbdacf4d135b4d850fed11717f  run3c/part3_v33/offsets/offsets_haz.py  scripts/run3c/part3_v33/offsets/offsets_haz.py
+769a0d0fd8c71d6834bc63600c9150f9de29fa1b2ee8bf236736463c965595ec  run3c/part5a/eval_5a.py  scripts/run3c/part5a/eval_5a.py
+8132cf78a7c7c65e40767760220fcd31b8dc626395fdc55f769b998247cdb0f9  run3c/part5a/same_weights.py  scripts/run3c/part5a/same_weights.py
+261d248519d70703eb7f4a236ba08f27595e1762013b7dc37068229cb21e3376  run3c/part5a/watch.sh  scripts/run3c/part5a/watch.sh
+6af7c292db793fec90f07bd10aa9ac14e9d6c9216f7c234f638bde77e0045a48  run3c/part5a/watch_resume.sh  scripts/run3c/part5a/watch_resume.sh
+e884c10ea190802f0587c8e7a48dc0d6120d934f037e5bf310bd7e737c721c38  run3c/part5a/report/build.py  scripts/run3c/part5a/report/build.py
+1fc0d4c4999fae4505bf610f3bc051bbaa3edbbdb2602b8119523bfb663ac5dd  run3c/run4/run_part4_mb32.sh  scripts/run3c/run4/run_part4_mb32.sh
+c8c4d2c897254b8651ad301af3f5272ba3b1f29d1d813050277d2442309cb525  run3c/run4/run_part4_mb32_opt_resume.sh  scripts/run3c/run4/run_part4_mb32_opt_resume.sh
+092ca0e64845efd798ad5af475a166ade7f31e6345fc31e50394afb7420c5fee  run3c/run4/run_part4_mb32_opt_resume_lowmem.sh  scripts/run3c/run4/run_part4_mb32_opt_resume_lowmem.sh
+9d1533a6522263b4895cb53e3ab1acf67ad740ea425f87322c9fe35845450f22  run3c/run4/ram_log.sh  scripts/run3c/run4/ram_log.sh
+e90348d24136ed13d79473742f4edb2a60fb95a62b963f169b08ab81a88a3e35  run3c/infer/run3c_infer.py  scripts/run3c/infer/run3c_infer.py
+69e18bdc952edca851aab31d916df37a5024ee3cddbc2f31fe63f578e69f5adc  run3c/infer/golden_nav.py  scripts/run3c/infer/golden_nav.py
+422b1ad26df216da2ea87a944354b42566375c4844f32d26b6fedf5c541e8e90  run3c/infer/geometry_check.py  scripts/run3c/infer/geometry_check.py
+3dcab11070520b6611a47c293337e6e927205594adac5e7109da189ca7107cf7  run3c/opt_bench/test_opt_resume.py  scripts/run3c/opt_bench/test_opt_resume.py
+b6f7c2986bc322c5b0225f774cd8aa1fc2c17ca77df9ea935c94a611b2763286  run3c/smoke/run_smoke_v33.sh  scripts/run3c/smoke/run_smoke_v33.sh
+c1cd912ef0e361dcdc84e16c9fbe974dc7f751b50574f22d5ce0c8fb9e04ec08  run3c/tests/run3c_reference.py  scripts/run3c/tests/run3c_reference.py
+a558f67e02c9411038be87fac60541c82c2e5cd425547eb75432562879ed0cc4  run3c/tests/_fixtures.py  scripts/run3c/tests/_fixtures.py
+6133237b15bd79a0dbf94bbfc4fe0dc54116d1a68c3107f01d42cfc2b65a20e8  run3c/tests/test_against_reference.py  scripts/run3c/tests/test_against_reference.py
+de4290ff98d9cd6173a13fc02c551ee0ccf7b62950a492df567e197130b20119  run3c/tests/test_wiring_data.py  scripts/run3c/tests/test_wiring_data.py
+7969ea295b9fdd7d8cb643f8ba9fed3332861e29845aef9ad6ffd0bd59eb6337  run3c/tests/test_wiring_model.py  scripts/run3c/tests/test_wiring_model.py
+935854b38d80d053dcecc7baa7d38f9fbb769c6c0e20454070bf30c461e2875a  run3c/tests/test_v31.py  scripts/run3c/tests/test_v31.py
+b02c082541c03b744b2dbd466931be5c4a03c6a59cf085e994f2b83593f0be28  run3c/tests/test_v15_comfort.py  scripts/run3c/tests/test_v15_comfort.py
+ffd68ef32ef0dd9b9464a9c6243c05ca4d3833e4eccd0b307359f33bf592a2fc  run3c/tests/test_lane_abs.py  scripts/run3c/tests/test_lane_abs.py
+90ef6ef4e587919914a12776ed2978cbe538267f0f2d4bcb898ff1470a79004f  run3c/tests/test_lossb_no_offset.py  scripts/run3c/tests/test_lossb_no_offset.py
+f0e59394c4488f92fea20b0afa85db6307a8fd0fafab89226cd581b6454348f4  run3c/tests/test_syncfix_equiv.py  scripts/run3c/tests/test_syncfix_equiv.py
+338849c8b7c51c154245199e3faf106d11cacab80d85fe49baefe4c0c5c81d25  run3c/tests/results/HISTORY.md  scripts/run3c/tests/results/HISTORY.md
+cf7216d5a9b00b4ce82860ddce753c6d75b224e75310eafacb9d3bda9fed6463  run3c/tests/results/test_against_reference.json  scripts/run3c/tests/results/test_against_reference.json
+f853c4d667c109a2d1ad9e5fd369a91cf7112160abe6df6b8d24bbef72ceb078  run3c/tests/results/test_syncfix_equiv.json  scripts/run3c/tests/results/test_syncfix_equiv.json
+bc118834663199e8f5f9418ae2620fb294342d27ff1775a647245d26a1ee407e  run3c/tests/results/test_v15_comfort.json  scripts/run3c/tests/results/test_v15_comfort.json
+0a47ae0870f8d1e7e10388deb83c7b2e16893f54c46e8d800a4d6fdeaf0e5943  run3c/tests/results/test_v31.json  scripts/run3c/tests/results/test_v31.json
+0ab05fa54af455e35b6cb38ebbb1730718f91a0847edd07e6650b31fa3cc9d33  run3c/tests/results/test_wiring_data.json  scripts/run3c/tests/results/test_wiring_data.json
+15b49273f5e367097c53d31ba9d1c0717c7b9b580524ed36ef979093bb1c31f7  run3c/tests/results/test_wiring_model.json  scripts/run3c/tests/results/test_wiring_model.json
+c8a7e53935acba4684a0adedd81910ed2bfa315704839ce8847e19b2bd51e0b2  gate-run3c/run_gate.sh  scripts/gate-run3c/run_gate.sh
+5e9f3b43975ca59b98b745002be767ff469bd1bdcb9f057c7116b3f50b74eeee  gate-run3c/alp_run3c.sh  scripts/gate-run3c/alp_run3c.sh
+73c922afadfe37993482739d8383a4f15634e86e3f780dd8448a3b0a61962a76  gate-run3c/b2d_run3c.sh  scripts/gate-run3c/b2d_run3c.sh
+6ea0d467246e1195c55e0d8314886ca0e1e7ed37b6c2ec57134eed857935c8f2  gate-run3c/chain_all.sh  scripts/gate-run3c/chain_all.sh
+c1e7c0c08a7f0a2af0a8690828a55047b58e97d3b426c8731c7741d552520ae1  gate-run3c/README.md  scripts/gate-run3c/README.md
+dfade181b512badc4784aabda793679ef92617a4d568679322c5ee48aa7f548d  run3c/CLAUDE.md  specs/run3c_v33_spec.md
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  worktrees/gate-oct27/src/paddock/adapters/models/run3c/__init__.py  paddock/gate-oct27/run3c/__init__.py
+96143ac262018f51e2e17e25ccc58b70728b209ec04f6a381e429c8cb3eca411  worktrees/gate-oct27/src/paddock/adapters/models/run3c/model.yaml  paddock/gate-oct27/run3c/model.yaml
+1097aaf71250894c1d9d2ccb88878449a439b1b410e8aa1b5353c238ea0a4b6a  worktrees/gate-oct27/src/paddock/adapters/models/run3c/policy.py  paddock/gate-oct27/run3c/policy.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  worktrees/gate-oct27/src/paddock/adapters/models/run3c_nav/__init__.py  paddock/gate-oct27/run3c_nav/__init__.py
+2dedb0651a10f08f5bd54c2cf34e3bd93511b33bf59f081471b9e2af736a52ce  worktrees/gate-oct27/src/paddock/adapters/models/run3c_nav/model.yaml  paddock/gate-oct27/run3c_nav/model.yaml
+7bb0e50f32ac47974312211962fe6896659c2983ef487dce46c472b73630c992  worktrees/gate-oct27/src/paddock/adapters/models/run3c_nav/policy.py  paddock/gate-oct27/run3c_nav/policy.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  worktrees/gate-oct27-alp/src/paddock/adapters/models/run3c/__init__.py  paddock/gate-oct27-alp/run3c/__init__.py
+96143ac262018f51e2e17e25ccc58b70728b209ec04f6a381e429c8cb3eca411  worktrees/gate-oct27-alp/src/paddock/adapters/models/run3c/model.yaml  paddock/gate-oct27-alp/run3c/model.yaml
+1097aaf71250894c1d9d2ccb88878449a439b1b410e8aa1b5353c238ea0a4b6a  worktrees/gate-oct27-alp/src/paddock/adapters/models/run3c/policy.py  paddock/gate-oct27-alp/run3c/policy.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  worktrees/gate-oct27-alp/src/paddock/adapters/models/run3c_nav/__init__.py  paddock/gate-oct27-alp/run3c_nav/__init__.py
+2dedb0651a10f08f5bd54c2cf34e3bd93511b33bf59f081471b9e2af736a52ce  worktrees/gate-oct27-alp/src/paddock/adapters/models/run3c_nav/model.yaml  paddock/gate-oct27-alp/run3c_nav/model.yaml
+7bb0e50f32ac47974312211962fe6896659c2983ef487dce46c472b73630c992  worktrees/gate-oct27-alp/src/paddock/adapters/models/run3c_nav/policy.py  paddock/gate-oct27-alp/run3c_nav/policy.py
+689af5c5276157e921b660aeba3405318d4ac7da9f7f165b05fec91aba7843d9  run3c/part3c_checks/checks.py  scripts/run3c/part3c_checks/checks.py
+
+# Imported in place by the files above, not copied: sha256 now, mtime, and whether it equals H18's as-run hash (same path).
+60654110715b619540d4e1328810109ce2fe330439cf7ff5461312924e15c399  run3b/v2/model/model2.py  (mtime 2026-11-19 02:58; = H18 as run)
+5a684f65798a78e603d101b5d99db3d979cc44f717bbf75833ffd6a6bb14c3bf  run3b/v2/data/run3b_data2.py  (mtime 2026-11-19 02:18; = H18 as run)
+4b8c376063408a1777bd9e57792ebe88dc1e35c8e16ff7bdbd28a09e62229506  run3b/v2/data/augment2.py  (mtime 2026-11-19 02:30; = H18 as run)
+5923f7704327c310dbfdb1673d67ab285ddf667dc978cb1027e39b9523ddf882  run3b/v2/train3.py  (mtime 2026-11-19 03:11; = H18 as run)
+44aaf804eeb0212552696f481ff5d368e277932c2211d23ecc4bcc7b296e4abc  run3b/r3b/data.py  (mtime 2026-11-18 19:11; = H18 as run)
+efad493b88bd9820fddf1295c670be8c6a18074fe942259734f32ed6b9d6b15e  run3b/r3b/score.py  (mtime 2026-11-18 18:45; = H18 as run)
+16085737d42fdfd2c2ba60f09b4da60482f4e1cafaf8d3de7f522a748e5f840e  run3b/r3b/labeller.py  (mtime 2026-11-18 18:51; = H18 as run)
+f958c564894f2c42b1a24c7c3a787423d483ae2a7d7b57738b0d872f566f0d6b  run3b/r3b/label_carla.py  (mtime 2026-11-18 18:43; = H18 as run)
+7990824fc3c3cb3e1680a693db644dc5b54bdfb2b1a1abc54d9edd211f110edb  run3b/gpulab/service.py  (mtime 2026-11-19 02:15; = H18 as run)
+f4f222cffcef2772bead1532d0adf139d5ffd27c24b3a31361ef39d768a3c2ed  run3b/gpulab/agentfacts/__init__.py  (mtime 2026-11-19 00:07; = H18 as run)
+278ee3f68207d953b8c7f4c432a14c7a72c6e662bdafd4ccf7ad1a1285bf5288  run3b/gpulab/agentfacts/agentfacts.py  (mtime 2026-11-19 01:48; = H18 as run)
+b822435763d6971e0f119a2ad7e054f799b44a2102ce679d8ab2988ee5a219c9  run3b/gpulab/rollout/rollout.py  (mtime 2026-11-19 00:25; = H18 as run)
+37549dfdbad68369753517a7d1a9c96dfa75d7e1452cd39bba80171c09cef534  run3b/gpulab/mapfacts/mapfacts.py  (mtime 2026-11-19 03:06; = H18 as run)
+f484ec0fa0f1c42a7d075e79522c74a7c88528c7e4aa8d724f794871ada69045  run3b/capped_pss.sh  (mtime 2026-11-18 19:00; = H18 as run)
+ba318ee22bb1f6171b50be1c856730ba0505840bb199ee9a22bad7ff196dbaa4  enc6v_check/enc6v.py  (mtime 2026-11-23 12:56; not in H18)
+1ccc4e0ab2ec5ceb0d540d3fde35cf804e4e268d31df8e5addaa96c897aec182  views360/geom.py  (mtime 2026-11-23 01:00; not in H18)
+c2126a7dc596b74218a1cabbbcd602fe3b1a863a773392f8ee0dae2725940ae4  run3a-adapted/phase1/data/dataset.py  (mtime 2026-11-01 23:25; = H18 as run)
+e495f6a7cfba86bed884ca459dca9aa3945348b635f4be455591c5d5ab1ad5ff  run3a-adapted/phase1/model/lora.py  (mtime 2026-11-01 23:14; = H18 as run)
+0772190e8c4006bd2cc53203f7c935e51b8c5fc1d1874f49a504ee50eeeb00bb  {data.drivejepa_tree}/navsim_v2/navsim/agents/drive_jepa_run3a/agent_decoder.py  (mtime 2026-10-24 13:37)
+2ba11bb5936fdcbe9d133929b2e62cb0cac6c0d9abb55cf6e5d9ab30c78e2591  {data.drivejepa_tree}/navsim_v2/navsim/agents/drive_jepa_run3a/bevformer/transformer_decoder.py  (mtime 2026-10-23 19:50)
+f46c429b1ed6965847bf706e071f8b32b020a9d1ffe711179d9a59cef6c082a3  {data.drivejepa_tree}/navsim_v2/navsim/agents/drive_jepa_run3a/drive_jepa_config.py  (mtime 2026-10-25 23:07)
+81b740ef24e0606d7a3df5c0d07616c2f2c513e92ef30dd687057e1c7b9f3ebc  {data.drivejepa_tree}/navsim_v2/navsim/agents/drive_jepa_run3a/score_module/scorer.py  (mtime 2026-10-24 13:37)
+2db984e683862503d98c3e04e4410da8ada5ddd2ec703f84db1f914f011812c7  {data.drivejepa_tree}/navsim_v2/navsim/agents/drive_jepa_perception_based/agent_decoder.py  (mtime 2026-10-22 23:11)
+b4fd5c11bc4d24521351c6758718665e3be3ebcab95eb2d9cc301548328c88e5  git diff of worktrees/gate-oct27-alp harness.py + launcher.py against 9819e36  paddock/gate-oct27-alp/alpasim_harness_launcher.patch
