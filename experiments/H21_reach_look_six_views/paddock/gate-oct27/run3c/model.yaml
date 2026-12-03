@@ -1,0 +1,59 @@
+name: run3c
+description: Run 3C (spec v3.3) - WA-JEPA ViT-L + LoRA (6 views x 4 frames, 512x256, true camera rays), neck + 4-round proposal planner (32 x 8) with per-step facts; pick = v3.3 default formula on round 4
+repo: Drive-JEPA
+
+# Ops adapter (02 Dec 2026, regression gate), not for a PR as it stands: code tree, venv and checkpoint are this site's
+# absolute paths. Model and preprocessing: {runs}/run3c/infer/run3c_infer.py (golden-checked against
+# Part 5a's held-out eval: run3c/infer/golden_nav.py). Camera -> slot: CAM_BACK B0, CAM_FRONT F0, CAM_FRONT_LEFT L0,
+# CAM_FRONT_RIGHT R0, CAM_BACK_LEFT L1, CAM_BACK_RIGHT R1. NAVSIM runs as run3c_nav (four cameras).
+runtime:
+  kind: uv
+  python: "3.9"
+  venv: "{runs}/mmcv-sm120/.venv"
+  pythonpath: ["{data.drivejepa_tree}/navsim_v2", "{runs}/run3c/infer"]
+  cwd: "{data.drivejepa_tree}/navsim_v2"
+  env:
+    NAVSIM_DEVKIT_ROOT: "{data.drivejepa_tree}/navsim_v2"
+    NAVSIM_EXP_ROOT: "{data.paddock_dump}/navsim/exp"
+    NUPLAN_MAP_VERSION: "nuplan-maps-v1.0"
+    # run3c_v33_main_mb32_opt_from20148, step 23,506 (end of schedule), sha256 5b44d9b0...; Part 5a pass 7.
+    RUN3C_CHECKPOINT: "{data.paddock_data}/run3c/runs/run3c_v33_main_mb32_opt_from20148/weights_step23506.pt"
+    RUN3C_CODE: "{runs}/run3c"
+    # navsim: comfort term = NAVSIM history comfort of each path (as NAVSIM training samples); lead (Bench2Drive): 1.
+    RUN3C_SCORE_DOMAIN: "navsim"
+    # none: the benchmark's images are pinhole (K only). navsim: each slot's mean NAVSIM distortion (run3c_nav).
+    RUN3C_DISTORTION: "none"
+    # JPEG re-encode of each 512x256 view: 95 = NAVSIM training's Phase 1 copies (real-camera benchmarks); 0 = LEAD (Bench2Drive).
+    RUN3C_JPEG_Q: "95"
+    # FOLLOW_REFERENCE -> NAVSIM one-hot 'unknown'; Bench2Drive sets 'straight' (LEAD's lane-follow encoding).
+    RUN3C_FOLLOW: "unknown"
+    # Metres from the harness's ego origin back to the rear axle (Run 3C's origin): 0 where the ego frame is the rear axle;
+    # Bench2Drive (CARLA actor origin) sets 1.3886 (Lincoln MKZ, views360.geom.MKZ_REAR_AXLE_X).
+    RUN3C_EGO_X_OFFSET: "0"
+    RUN3C_GPU_MEM_GB: "16"
+    WAJEPA_CODE: "{data.wajepa_code}"
+    WAJEPA_WEIGHTS: "{data.paddock_dump}/weights/WA-JEPA/model_state_dict.pt"
+    CUDA_HOME: "{data.conda}/envs/unidrivevla"
+    OMP_NUM_THREADS: "2"
+
+capabilities:
+  cameras: [CAM_FRONT, CAM_FRONT_LEFT, CAM_FRONT_RIGHT, CAM_BACK, CAM_BACK_LEFT, CAM_BACK_RIGHT]
+  vram_gb: 8
+  startup_timeout_s: 900
+  waypoint_dt: 0.5
+  min_input_hz: 2.0
+  native_input_hz: 2.0
+  planning_hz: 2.0
+  history_s: 1.5
+
+  architecture: "WA-JEPA V-JEPA 2.1 ViT-L/16 + LoRA (6 views x 4 frames, 512x256) + ray-coded neck + proposal planner (32 x 8, 4 rounds, reach looks) with per-step facts (6 hazards, ttc, cut-in brake, lane offset); pick = v3.3 default formula"
+  input_size: [512, 256]
+  history_frames: 4
+  output_kind: waypoints
+  horizon_s: 4.0
+  trained_on:
+    - dataset: navsim
+      split: navtrain minus 51 held-out logs
+    - dataset: lead
+      split: lead_inputs_v2 training side minus 416 held-out routes
+benchmarks: [nuscenes, kitscenes, neuroncap, bench2drive, alpasim]

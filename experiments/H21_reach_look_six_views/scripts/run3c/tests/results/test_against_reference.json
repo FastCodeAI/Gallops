@@ -1,0 +1,58 @@
+{
+ "M1": {
+  "passed": true,
+  "number": "max |diff| 0.00e+00 over 1000 x 8"
+ },
+ "M2": {
+  "passed": true,
+  "number": "survival 0.00e+00, p_first 0.00e+00 over 500 random sets"
+ },
+ "M3": {
+  "passed": true,
+  "number": "R3 scores [2.235, 2.563, 5.126, 0.0]; max |diff| 1.78e-15 (4 + 500 random)"
+ },
+ "M4": {
+  "passed": true,
+  "number": "falls with hazard True, rises with progress True (1000 cases)"
+ },
+ "M5": {
+  "passed": true,
+  "number": "loss max |diff| 3.55e-15, p_true 1.11e-16 (worked example 0.934 / 0.533 + 300 random)"
+ },
+ "M6": {
+  "passed": true,
+  "number": "regret 1.67e-16, loss C 0.00e+00 (500 random)"
+ },
+ "M7": {
+  "passed": true,
+  "number": "max |diff| 8.88e-16 (500 random)"
+ },
+ "M8": {
+  "passed": true,
+  "number": "equal on 300 random; R8 case {0: 1, 1: 0, 2: 2, 3: 3}"
+ },
+ "M9": {
+  "passed": true,
+  "number": "max |diff| 7.82e-14, all inside r(t) True (500 random)"
+ },
+ "M10": {
+  "passed": true,
+  "number": "pinhole equal on 5004 points: True; NAVSIM project_t vs geom.project+in_image: 0 of 120000 (point, camera) flags differ (token 00029eec66d650e1)"
+ },
+ "M11": {
+  "passed": true,
+  "number": "\u0394 0.00e+00, per-step loss 6.66e-16 (500 random); R11 shape-only 1.0000, seeing 0.0625"
+ },
+ "M12": {
+  "passed": true,
+  "number": "max |diff| 3.55e-15 over 500 random sets (alpha in [0, 1], 88 with no bad paths); R12 cases: teacher 0, on bad path 3.3750 (= 1.5 d 3.3750), halfway 1.1250 (= 0.5 d 1.1250)"
+ },
+ "M13": {
+  "passed": true,
+  "number": "ratio max |diff| 0.00e+00, score + step values 1.78e-15 (500 random; 950 waiting steps, 2853 capped); R13 cases: faster [1.0, 1.0]..., stop [0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0], half 0.5"
+ },
+ "M14": {
+  "passed": true,
+  "number": "max |diff| path_metres 7.1e-15, gate_product 0.0e+00, progress_best_safe 0.0e+00, progress_fixed 0.0e+00, pick_scores 0.0e+00 (500 random, both rulers, 155 ruler-A sets all 1); pick equal 5000/5000 (veto off and tau 0, 0.1, 0.3, 0.5); R14 cases: slow clean [0.3, 1.0], red light [1.0, 0.05, 0.05], veto [1, 1]"
+ }
+}

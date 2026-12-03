@@ -1,0 +1,12 @@
+{
+ "V15": {
+  "passed": true,
+  "number": {
+   "note": "computed comfort = the labeller's NAVSIM comfort rule on the path joined to the ego's history (comfort_step, per step), vs the stored labels of the same expert paths (NAVSIM's comfort function in the fact pipeline); flags, not continuous values",
+   "samples": 500,
+   "errors": 0,
+   "cells_equal": "4000/4000",
+   "paths_equal": "500/500"
+  }
+ }
+}

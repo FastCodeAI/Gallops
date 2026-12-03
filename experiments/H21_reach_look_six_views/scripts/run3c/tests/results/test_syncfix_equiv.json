@@ -1,0 +1,18 @@
+{
+ "imitation": {
+  "passed": true,
+  "number": "max |loss diff| 1.91e-06, max |grad diff| 4.66e-10, matches identical True (40 random batches)"
+ },
+ "loss_a": {
+  "passed": true,
+  "number": "max |loss diff| 1.79e-07, max |grad diff| 4.66e-10 (30 random batches)"
+ },
+ "loss_c": {
+  "passed": true,
+  "number": "max |loss diff| 0.00e+00, max |grad diff| 0.00e+00 (40 random batches)"
+ },
+ "loss_b": {
+  "passed": true,
+  "number": "max |loss diff| 0.00e+00 (50 random, incl. rows with < 2 valid)"
+ }
+}
