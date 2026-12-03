@@ -54,7 +54,11 @@ One file, `scripts/run3c/infer/run3c_infer.py`, loads the checkpoint and makes t
 held-out NAVSIM samples fed from the raw images with each log's true distortion it reproduces the trainer's tensors
 exactly (largest difference 0.0); through the adapter's mean distortion it picks the same path on 49 of 50 (median
 0.004 m). `run3c_nav` feeds the gate's NAVSIM copy, which has no L1 and R1: those two views are masked as missing, and
-on the same 50 samples it picks what the six-view feed picks 44 times. Bench2Drive moves paddock's actor origin to the
+on the same 50 samples it picks what the six-view feed picks 44 times. These checks were first run before the last edit of
+`run3c_infer.py`, `golden_nav.py` and the adapters (2 Dec, 22:25 against 22:30–22:36); re-run on 3 Dec on exactly the
+hashed files, they give the same numbers (only the timings differ), and the geometry check the same file (POINTERS.md).
+KITScenes runs with no origin correction: paddock's ego origin there is at the camera pod, about 1.45 m from where a
+rear-axle origin would be for this rig. Bench2Drive moves paddock's actor origin to the
 rear axle LEAD was trained at (1.3886 m) and scores comfort as 1, as in training.
 
 ## What it showed
@@ -74,7 +78,8 @@ The gate, against released Drive-JEPA, run by hand on 2–3 Dec (every pair and 
 | Bench2Drive, closed loop (7 routes) | 59.04 | 66.21 | 0.54 | NEUTRAL |
 | AlpaSim, closed loop (10 scenes) | 0.416 | 0.331 | −0.50 | NEUTRAL |
 
-Measured, held out (1,008 NAVSIM + 1,008 LEAD samples, the same as H18's reports): the default pick's true score is
+Measured, held out (1,008 NAVSIM + 1,008 LEAD samples, the same as H18's reports; the pass-7 report is
+https://claude.ai/artifact/WsnW2W2ULhHjXZ3Krqwoot): the default pick's true score is
 0.725 on NAVSIM and 0.721 on LEAD, against 0.857 and 0.895 for the best of its own 32 proposals. Where the expert stops,
 the pick still moves in 29 of 37 NAVSIM and 128 of 133 LEAD samples. The proposals sit as close to the expert as H18's
 (NAVSIM 0.205 m against 0.207) and spread wider (5.39 m against 3.60). The auxiliary agent decoder finds more agents

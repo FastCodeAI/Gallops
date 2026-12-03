@@ -69,6 +69,7 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  worktrees/gate
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  worktrees/gate-oct27-alp/src/paddock/adapters/models/run3c_nav/__init__.py  paddock/gate-oct27-alp/run3c_nav/__init__.py
 2dedb0651a10f08f5bd54c2cf34e3bd93511b33bf59f081471b9e2af736a52ce  worktrees/gate-oct27-alp/src/paddock/adapters/models/run3c_nav/model.yaml  paddock/gate-oct27-alp/run3c_nav/model.yaml
 7bb0e50f32ac47974312211962fe6896659c2983ef487dce46c472b73630c992  worktrees/gate-oct27-alp/src/paddock/adapters/models/run3c_nav/policy.py  paddock/gate-oct27-alp/run3c_nav/policy.py
+689af5c5276157e921b660aeba3405318d4ac7da9f7f165b05fec91aba7843d9  run3c/part3c_checks/checks.py  scripts/run3c/part3c_checks/checks.py
 
 # Imported in place by the files above, not copied: sha256 now, mtime, and whether it equals H18's as-run hash (same path).
 60654110715b619540d4e1328810109ce2fe330439cf7ff5461312924e15c399  run3b/v2/model/model2.py  (mtime 2026-11-19 02:58; = H18 as run)

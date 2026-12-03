@@ -81,10 +81,29 @@ paddock's `baselines_queue_drivejepa.toml` (the same runs H18's gate paired with
 
 ## Built data it trained on
 
-| Item | Where it sits at the training site | Note |
-|---|---|---|
-| NAVSIM and LEAD inputs, fact labels, pool pack | as H18 (its POINTERS): Phase 1's NAVSIM copies, `lead_inputs_v2`, `{data.paddock_data}/run3b/pack_v2/` | read, never written |
-| NAVSIM L1 and R1 images (the two extra views), local copy | `{data.paddock_data}/navsim-l1r1/` | copied by `scripts/run3c/part0b/navsim_lr/copy_l1r1.py` |
-| Index: matched pairs, rule pairs, expert-clean flags | `{data.paddock_data}/run3c/index/` | built by `scripts/run3c/data/build_index.py` |
-| Teachers re-ranked by the default pick on true facts (d_min 1.0 m), calibration offsets | `{data.paddock_data}/run3c/part3_v33/` | `scripts/run3c/part3_v33/teachers/rebuild_v33.py`, `.../offsets/offsets_haz.py`; the offsets are also in each `setup.json` |
+The NAVSIM and LEAD inputs, fact labels and pool pack are H18's (its POINTERS), read and never written. What this run built
+is pinned by two sha256 manifests written on 3 Dec (`sha256sum` lines, sorted by path). Hashing them after the run still
+pins what it read: no file in them is newer than the run's start (26 Nov 20:10). The index's newest file is from 26 Nov
+16:34, the teachers' 16:35, the LEAD target's 25 Nov 20:00, and 0 of the 268,018 image copies are newer.
 
+| Item | Where it sits at the training site | Bytes | sha256 |
+|---|---|---:|---|
+| Manifest of the run-built inputs, 35 files: `run3c/index/` (matched pairs, rule pairs, calibration, stored EPDMS, expert-clean flags; `scripts/run3c/data/build_index.py`, the expert-clean flags by `scripts/run3c/part3c_checks/checks.py`), `run3c/part3_v33/teachers/` (`.../part3_v33/teachers/rebuild_v33.py`), `run3c/part0b/lead_target/` (`.../part0b/lead_target/build_target.py`). The record's `manifest_sha256` | `{data.paddock_data}/run3c/manifests/run3c_built_inputs_sha256.txt` | 3,548 | `aba6b129905cdf4d4953f19154302c9eedddabdadb0644075c9184216a430623` |
+| Manifest of the NAVSIM L1 and R1 copies, 268,018 JPEGs, 15 GB at `{data.paddock_data}/navsim-l1r1/navsim/` (`scripts/run3c/part0b/navsim_lr/copy_l1r1.py`) | `{data.paddock_data}/run3c/manifests/navsim_l1r1_sha256.txt` | 40,738,736 | `11a567f5960ef8c901914d23e5f2909cf24afb40b3f2c941fc46af52c320abf7` |
+| The copy's report: 103,288 samples; all 8 L1/R1 frames present for 84,802, none for 10,247; 0 errors | `{data.paddock_data}/run3c/part0b/navsim_lr/copy_result.json` | 7,760 | `26003e13aa2389705db792c05c522b4042aad85492845399c41e4db4122dc7f1` |
+
+Files the run did **not** read sit beside these: `index/expert_clean_v33_*.npz` (6 gates; the run reads the 5-gate
+`expert_clean_{ds}.npz`) and `part0b/teachers/` (ranked by T4; the run reads `part3_v33/teachers/{ds}_dmin1.0.npz`).
+The adapter's docstring (`paddock/gate-oct27/run3c/policy.py:13-14`, as it ran) says L1 / R1 were present in 20 % of
+training samples; the copy's report above is the measured share.
+
+## Adapter checks
+
+| Item | Where it sits at the training site | Bytes | sha256 |
+|---|---|---:|---|
+| Golden check, re-run 3 Dec on the hashed files: 50 held-out NAVSIM samples through five feeds (README, How it is fed) | `{data.paddock_data}/run3c/infer_golden/golden_n50_03dec_rerun_b/golden.json` | 17,051 | `7d708fa2318f1aa3abf151867210fdbe423466f08f64a67107f713f5544d9115` |
+| Geometry check per benchmark, re-run 3 Dec (identical to the 2 Dec file) | `{data.paddock_data}/run3c/infer_golden/geometry_03dec_rerun/geometry.json` | 14,605 | `b9cdbecd58fa9944dcca95165e315583f6af64cad4ca6e4a7d2f475a66bf01af` |
+| sha256 of `run3c_infer.py`, `golden_nav.py`, `geometry_check.py` and both adapters' `policy.py` at the re-run (equal to AS_RUN_SHA256.txt) | `{data.paddock_data}/run3c/infer_golden/rerun_03dec_inputs_sha256.txt` | 563 | `c48956231c98d4db67ccd5c982825db87c1651a3382f839d62c1f50a71554bb1` |
+
+The first runs of these checks, 2 Dec (`infer_golden/golden_n50_02dec_b/`, `geometry_02dec/`), predate the last edits of
+`run3c_infer.py`, `golden_nav.py` (22:36) and the adapters (22:30); the re-run gives the same numbers, timings aside.
