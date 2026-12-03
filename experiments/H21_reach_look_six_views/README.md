@@ -64,7 +64,7 @@ The gate, against released Drive-JEPA, run by hand on 2–3 Dec (every pair and 
 
 | Subset | Released | H21 | t | Gate |
 |---|---:|---:|---:|---|
-| KITScenes ADE, m (140 scenes) | 2.521 | 2.441 | 0.43 | NEUTRAL |
+| KITScenes ADE, m (117 scenes, 186 val keyframes) | 2.537 | 2.471 | 0.33 | NEUTRAL |
 | nuScenes L2, m (143 scenes) | 2.431 | 2.774 | −2.20 | REGRESSION |
 | NAVSIM EPDMS (126 logs) | 0.857 | 0.811 | −4.93 | REGRESSION |
 | neuroNCAP, quick (3 pairs) | 3.18 | 1.67 | −1.98 | NEUTRAL |

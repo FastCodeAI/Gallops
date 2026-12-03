@@ -172,16 +172,16 @@ notes = "Spec: Navvrat's v3.3 of 26 Nov, verbatim with its run notes in specs/ru
   baseline = "released Drive-JEPA (the queue's stored runs)"
   paddock_commit = "3daf4b9"  # plus the ops adapters copied in, worktree gate-oct27; AlpaSim from 9819e36, worktree gate-oct27-alp
   manifest = "{data.p3_renesas}/paddock-runs/gate-oct27/gate/smoke/run3c/manifest.toml"
-  note = "Run by hand (the queue only runs adapters on a pushed branch), keep-going, from the worktrees and site config H18's gate ran under, one benchmark lane at a time, 2 Dec 22:38 to 3 Dec 00:36 IST (scripts/gate-run3c/chain_all.sh); manifests run3c (KITScenes, nuScenes, neuroNCAP), run3c_nav (NAVSIM), run3c-alpasim and run3c-b2d under the same gate directory. The checkpoint is the last step with the spec's default pick numbers, before the spec's checkpoint choice and score fit. The gate printed CONFIG DIFFERS wherever the camera keys differ from Drive-JEPA's (this model reads 6 cameras): the KITScenes, nuScenes, neuroNCAP and Bench2Drive pairs below are the same runs re-paired with cameras allowed (KITScenes also cameras_supplied), AlpaSim's with cameras, bridge_args, driver_config and driver_profile allowed (tools.gate compare --allow-config), as for H01, H04 and H18. NAVSIM ran as run3c_nav with 4 cameras (no L1 and R1 in the gate's copy). Bench2Drive ran with RUN3C_SCORE_DOMAIN=lead (comfort 1, as in training), RUN3C_FOLLOW=straight (H18's command fix), RUN3C_JPEG_Q=0 and RUN3C_EGO_X_OFFSET=1.3886 (paddock's actor origin moved to the rear axle LEAD trains on); driving score 100 on 4 of the 7 routes, 50 on 3255, 13.45 on 3717 and 0 on 24258; 3717 scored 16.81 in the crash check, so it does not repeat. AlpaSim's crash-check clip 04749bb9 goes off road at 0.4 s, as it does for H18. Every run.json but NAVSIM's records the checkpoint's sha256 (5b44d9b0...), and the file was last written 2 Dec 21:14, before every evaluation. Quick-tier crash checks are listed before the closed-loop pairs of the same benchmark."
+  note = "Run by hand (the queue only runs adapters on a pushed branch), keep-going, from the worktrees and site config H18's gate ran under, one benchmark lane at a time, 2 Dec 22:38 to 3 Dec 00:36 IST (scripts/gate-run3c/chain_all.sh); manifests run3c (KITScenes, nuScenes, neuroNCAP), run3c_nav (NAVSIM), run3c-alpasim and run3c-b2d under the same gate directory. The checkpoint is the last step with the spec's default pick numbers, before the spec's checkpoint choice and score fit. The gate printed CONFIG DIFFERS wherever the camera keys differ from Drive-JEPA's (this model reads 6 cameras): every pair below is the same runs re-paired by tools.gate check on copies of the gate's own manifests with allow_config added, so each subset's rules apply as in the gate: cameras allowed (KITScenes also cameras_supplied), AlpaSim's cameras, bridge_args, driver_config and driver_profile, checked from gate-oct27-alp, whose AlpaSim subset carries #116's two swapped scenes, as for H01, H04 and H18. KITScenes decides on its 186 val keyframes; its 37 overlap_train_val keyframes alone: better by 0.145, t 0.32. (A first re-pair with tools.gate compare, which takes no subset, gave the same numbers everywhere except KITScenes, where it counted those 37: 2.5212 -> 2.4414 over 140 scenes; superseded.) NAVSIM ran as run3c_nav with 4 cameras (no L1 and R1 in the gate's copy). Bench2Drive ran with RUN3C_SCORE_DOMAIN=lead (comfort 1, as in training), RUN3C_FOLLOW=straight (H18's command fix), RUN3C_JPEG_Q=0 and RUN3C_EGO_X_OFFSET=1.3886 (paddock's actor origin moved to the rear axle LEAD trains on); driving score 100 on 4 of the 7 routes, 50 on 3255, 13.45 on 3717 and 0 on 24258; 3717 scored 16.81 in the crash check, so it does not repeat. AlpaSim's crash-check clip 04749bb9 goes off road at 0.4 s, as it does for H18. Every run.json but NAVSIM's records the checkpoint's sha256 (5b44d9b0...), and the file was last written 2 Dec 21:14, before every evaluation. Quick-tier crash checks are listed before the closed-loop pairs of the same benchmark."
 
     [[runs.gate.pairs]]
     bench = "kitscenes"
     metric = "ADE (3 s), m"
-    baseline = "2.5212"
-    candidate = "2.4414"
-    t = "0.43"
-    mde = "0.519"
-    units = 140
+    baseline = "2.5375"
+    candidate = "2.4707"
+    t = "0.33"
+    mde = "0.571"
+    units = 117
     verdict = "NEUTRAL"
 
     [[runs.gate.pairs]]

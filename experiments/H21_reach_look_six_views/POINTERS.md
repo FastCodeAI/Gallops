@@ -57,18 +57,21 @@ folder's step-16,790 checkpoint to step 20,161, when the process was killed) and
 | Gate verdict: NAVSIM (model run3c_nav) | `{runs}/gate-run3c/verdict_run3c_nav.json` | 9,099 | `294ae1e18e8cde7095fa0dda17a5cca2c028803a0b84b3894788c33097250b4d` |
 | Gate verdict: AlpaSim quick and closed (CONFIG DIFFERS, as printed) | `{runs}/gate-run3c/verdict_run3c_alpasim.json` | 13,373 | `7d8ff82d4cf08a8d8d401bf0e55292eadc412e0979d2c0ad802e31c95b62a19a` |
 | Gate verdict: Bench2Drive quick and closed (CONFIG DIFFERS, as printed) | `{runs}/gate-run3c/verdict_run3c_b2d.json` | 12,242 | `2fad81addd5b3af32a93d97b87e8b5fd92d6dfe899b25f0ca8d5cd628ac906f7` |
-| KITScenes, re-paired with cameras and cameras_supplied allowed | `{runs}/gate-run3c/compare_kitscenes_cameras_allowed.json` | 4,531 | `654c0b024604f6ebb337e628025a87b588d4fe809cd177dd59a824fce1d5da88` |
-| nuScenes, re-paired with cameras allowed | `{runs}/gate-run3c/compare_nuscenes_cameras_allowed.json` | 5,857 | `5b152eed85942c7fba6bc47e508c6868835aa11bd3bdc93263cdd911549ecbd2` |
-| neuroNCAP quick, re-paired with cameras allowed | `{runs}/gate-run3c/compare_neuroncap_quick_cameras_allowed.json` | 8,785 | `caf312724ef172554fbd551c74bcd28dfeb4b44a28616adf0ea61c4ad95e091c` |
-| neuroNCAP 15 pairs, re-paired with cameras allowed | `{runs}/gate-run3c/compare_neuroncap_cameras_allowed.json` | 9,432 | `b588b567c3fc45a8d736e3472cc8708bbf767f3d73d20f4ec05ba995244effb5` |
-| Bench2Drive route 3717, re-paired with cameras allowed | `{runs}/gate-run3c/compare_bench2drive_quick_cameras_allowed.json` | 5,760 | `1139223a947c52adcdd612ed7726f4ece0fb04bcc81c9137ada7a4e45243494a` |
-| Bench2Drive 7 routes, re-paired with cameras allowed | `{runs}/gate-run3c/compare_bench2drive_closed_cameras_allowed.json` | 5,715 | `a54d4205322459bfc121447fd9b8aa536b3cadc804a2c5c4ec8da69cefaf7a27` |
-| AlpaSim clip 04749bb9, re-paired with cameras, bridge_args, driver_config, driver_profile allowed | `{runs}/gate-run3c/compare_alpasim_quick_config_allowed.json` | 6,183 | `b2e45b1666d2afc9c0bd7020558cc6bc686fe26a6d3a27d71614f74c8eb8b514` |
-| AlpaSim 10 scenes, re-paired as above | `{runs}/gate-run3c/compare_alpasim_closed_config_allowed.json` | 5,984 | `63aa92f2c2b6ded3a4a8ce79b951f80dbbdd19808ff33ce67b2c9388153e0056` |
+| The gate's run3c manifest with allow_config added (cameras; KITScenes also cameras_supplied) | `{runs}/gate-run3c/manifest_run3c_allowed.toml` | 1,231 | `203e87823cfd11e26d9da2f8a939f1e71e69aebb2b28f76ff838bed743b0ab43` |
+| Re-pair by `tools.gate check`: KITScenes, nuScenes, neuroNCAP quick and 15 pairs (the record's numbers) | `{runs}/gate-run3c/check_run3c_allowed.json` | 28,645 | `5ec6c94aae8a6dcc4222f123a7e3dcf8bf8b9e0702449ed316999b37e03a612e` |
+| Re-check by `tools.gate check` of the gate's run3c_nav manifest: NAVSIM (nothing to allow) | `{runs}/gate-run3c/check_run3c_nav.json` | 8,930 | `b4de5a787afd8c2083522e2f4554edb847876bf72321477e27ee664f89837439` |
+| The gate's Bench2Drive manifest with cameras allowed | `{runs}/gate-run3c/manifest_b2d_allowed.toml` | 710 | `649dac7e08d3e8c5e3e1a9886493e7146da77a6eef5bd59dc46561e7d21fd015` |
+| Re-pair by `tools.gate check`: Bench2Drive route 3717 and 7 routes | `{runs}/gate-run3c/check_b2d_allowed.json` | 11,436 | `71beb9fad03c1ccd2a9125aa6f3b4eee7aaba937bec7c1f05514519c5e13dbc8` |
+| The gate's AlpaSim manifest with cameras, bridge_args, driver_config, driver_profile allowed | `{runs}/gate-run3c/manifest_alpasim_allowed.toml` | 781 | `fb65a2c8e7723b42be996311ed9ecb3823f1424a30981f1e0225eaaabbb75d44` |
+| Re-pair by `tools.gate check` from gate-oct27-alp: AlpaSim clip 04749bb9 and 10 scenes | `{runs}/gate-run3c/check_alpasim_allowed_alpwt.json` | 12,127 | `dd23777e0a6d2ab429c251659aa1f68ef49ad3c9f914a3111951c1be3475b5c0` |
 | Gate manifest, model run3c | `{data.p3_renesas}/paddock-runs/gate-oct27/gate/smoke/run3c/manifest.toml` | 1,042 | `e8c9d3ccea05df4b8248f4a997cc617d5c0e34744d9dfd4c090bb2d02eb52d3c` |
 | Gate manifest, model run3c_nav | `{data.p3_renesas}/paddock-runs/gate-oct27/gate/smoke/run3c_nav/manifest.toml` | 306 | `ca146174932d647ff1c95f9e15b55136ce1ea4409dfb3a1e2d09c558c993c6b9` |
 | Gate manifest, AlpaSim | `{data.p3_renesas}/paddock-runs/gate-oct27/gate/smoke/run3c-alpasim/manifest.toml` | 566 | `64588c7f42311c40e558cddfb6e63d33d630c129c9adcb88a5ed1382c3d1cee5` |
 | Gate manifest, Bench2Drive | `{data.p3_renesas}/paddock-runs/gate-oct27/gate/smoke/run3c-b2d/manifest.toml` | 595 | `01576601ea58a51e5224f28bfc373803e7035664af5e46b02f3df03f7825c398` |
+
+A first re-pair by `tools.gate compare --allow-config` (the `compare_*_allowed.json` files beside these, kept) gave the same
+numbers everywhere except KITScenes: `compare` takes no subset, so it counted the 37 `overlap_train_val` keyframes the gate
+leaves out (2.5212 -> 2.4414 over 140 scenes). The `check_*.json` files above replace them.
 
 Gate runs (paddock run ids): kitscenes `run3c:20261202T170841-14040c`, nuscenes `run3c:20261202T170814-1cac2f`, navsim
 `run3c_nav:20261202T174205-e425cd`, neuroncap quick `run3c:20261202T170805-ce2a05`, neuroncap `run3c:20261202T171945-3e0596`,
