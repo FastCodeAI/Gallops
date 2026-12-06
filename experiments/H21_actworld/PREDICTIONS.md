@@ -66,3 +66,21 @@ Nothing is selected in H21: the weights, selectors and settings are the authors'
 shipped (`navsim_v2/scripts/release_environment.sh`). The authors chose them against navtest,
 which is why every NAVSIM number is marked; the gate's other benchmarks are untouched by that
 choice and report it.
+
+## Step 2 (written 6 Dec, before any step-2 run): closed loop, add-on against base, momentum on
+
+A+m (actworld) against D+m (drivejepa), both at their model.yaml defaults with momentum on, on
+AlpaSim's 30-scene set (`public_2601_30scenes`, the set of the earlier Drive-JEPA and Alpamayo
+30-scene campaigns; 10 of its scenes are the gate's alpasim subset). Paired by scene, metric
+`scene_score`, standard error clustered on the scene as `tools.gate compare` computes it.
+
+**The add-on is promising if all three hold:**
+
+1. the mean of A+m − D+m is at least **+0.03**;
+2. its **t is at least 1.0**;
+3. on **no scene** is A+m worse than D+m by more than **0.3**.
+
+If either arm lost a scene, the comparison is incomplete and the rule is not applied. Only a
+promising result starts the neuroNCAP stage (paddock's standard full set, D+m then A+m, compared
+the same way). The bar is deliberately low (t ≥ 1.0, not significance): it decides whether to
+spend about a day of closed-loop GPU time on neuroNCAP, not whether to ship.
