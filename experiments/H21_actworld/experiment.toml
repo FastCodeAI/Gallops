@@ -171,6 +171,70 @@ notes = "Siddesh's item 2 of 30 Nov: test 1 found that only extended comfort (EC
   note = "the authors publish 91.6 (91.59 corrected, over 11,989 valid scenes); streaming closes 2.80 of the 3.67 points between r1 and 91.59 (76 %), and EC alone accounts for +3.02 of the 2.80 (EP gives back 0.35). 0.87 points remain, on 12,146 scenes against the authors' 11,989. Sub-scores NC .987 DAC .983 DDC .991 TLC .998 EP .883 TTC .981 LK .976 HC .980 EC .792. CSV score mean 87.28 (r1 84.57)."
   source = "paddock run 20261130T185045-7fb9fa scores.csv and pick log picks_streamed_full.jsonl (POINTERS.md), through navtest_table.py"
 
+[[runs]]
+id = "H21.r6"
+label = "Step 3: D+m (drivejepa, momentum on), neuroNCAP full official set"
+started = 2026-12-07
+ended = 2026-12-07
+start_from = "released"
+trained = []
+frozen = ["everything: drivejepa at its paddock model.yaml defaults (momentum on), as released"]
+notes = "H21 step 3 (D+m, the baseline arm). Paddock: model drivejepa at commit 9ace6b50 (paddock's own clone, step2/paddock at the training site), its model.yaml defaults (momentum on); site config step3/paddock_neuroncap.toml (the queue's live config through tools.gate.smoke_config: renderer port 8812, debug views off; runs root step3/runs). `paddock run --bench neuroncap --scene <the 14 official scenes> --runs 10`, run 20261207T064622-a9117d, finished on attempt 1. Driven unattended by run_step3.sh (step3/status, step3/results.md)."
+
+  [[runs.data]]
+dataset = "neuroncap"
+split = "official"
+role = "eval"
+n = 200
+unit = "samples"
+note = "neuroNCAP official set: 20 scenario-scene pairs over 14 scenes (stationary 10, frontal 5, side 5), 10 runs each"
+
+  [[runs.results]]
+bench = "neuroncap"
+metric = "NCAP score (0-5)"
+subset = "official set, 20 pairs x 10 runs, momentum on"
+n = 200
+unit = "sample"
+value = "4.0635"
+better = "higher"
+strength = "moderate"
+flags = ["adapted"]
+note = "collision rate 0.270; D+m, the baseline of H21.r7"
+source = "paddock run 20261207T064622-a9117d samples.jsonl, through step3/analyze3.py"
+
+[[runs]]
+id = "H21.r7"
+label = "Step 3: A+m (actworld, momentum on), neuroNCAP full official set"
+started = 2026-12-07
+ended = 2026-12-07
+start_from = "released"
+trained = []
+frozen = ["everything: actworld at its paddock model.yaml defaults (momentum on), as released"]
+notes = "H21 step 3 (A+m, the candidate arm). Paddock: model actworld at commit 9ace6b50 (paddock's own clone, step2/paddock at the training site), its model.yaml defaults (momentum on); site config step3/paddock_neuroncap.toml (the queue's live config through tools.gate.smoke_config: renderer port 8812, debug views off; runs root step3/runs; ACTWORLD_PICK_LOG on). `paddock run --bench neuroncap --scene <the 14 official scenes> --runs 10`, run 20261207T122458-b5cf2f, finished on attempt 1. Driven unattended by run_step3.sh (step3/status, step3/results.md)."
+
+  [[runs.data]]
+dataset = "neuroncap"
+split = "official"
+role = "eval"
+n = 200
+unit = "samples"
+note = "neuroNCAP official set: 20 scenario-scene pairs over 14 scenes (stationary 10, frontal 5, side 5), 10 runs each"
+
+  [[runs.results]]
+bench = "neuroncap"
+metric = "NCAP score (0-5)"
+subset = "official set, 20 pairs x 10 runs, momentum on"
+n = 200
+unit = "sample"
+baseline = "H21.r6, D+m (drivejepa, momentum on), paired per sample"
+baseline_value = "4.0635"
+value = "3.9982"
+better = "higher"
+strength = "moderate"
+flags = ["adapted"]
+note = "A+m - D+m -0.0654, t -0.928 on 20 scenario-scene pairs (tools.gate compare), -0.991 on 14 scenes; step-3 rule FAIL. Collision rate D+m 0.270, A+m 0.280. Per type: frontal -0.012 (t -0.08); side -0.331 (t -1.79); stationary +0.040 (t +0.72). Final pick differs from the base pick on 8.1 % of 15214 plans."
+source = "paddock runs 20261207T064622-a9117d and 20261207T122458-b5cf2f, through step3/analyze3.py (analysis_neuroncap.md)"
+
 [[checks]]
 name = "Check 1: is ActWorld's base bit-identical to released Drive-JEPA?"
 date = 2026-11-26
@@ -226,3 +290,10 @@ date = 2026-12-07
 result = "Not yet run. The rule, fixed before the runs: compare A+m (actworld, momentum on) with D+m (drivejepa, momentum on) on neuroNCAP's full official set (20 scenario-scene pairs over 14 scenes, 10 runs each, 200 samples), paired by sample, metric ncap_score (0-5). The reranker improves crash-test driving if the mean of A+m minus D+m is at least +0.15 AND t is at least 1.5. Both must hold. t is tools.gate compare's (cluster-robust standard error over its neuroNCAP unit, the scenario-scene pair, 20 clusters); because the question names the scene as the cluster, t is also computed with the same formula clustered on the 14 scenes, and the rule passes only if both are at least 1.5 (the more conservative reading; the mean is the same under either). If either arm did not finish all 200 samples, the result is INCOMPLETE and the rule is not applied. Reported beside it, not part of the rule: collision rate per arm and its difference, and the result per scenario type (frontal, side, stationary). This follows step 2, whose AlpaSim rule failed (30 scenes, A+m - D+m -0.008, t -0.24, worst scene -0.81), so the bar is set higher than step 2's (t 1.5, not 1.0; a mean of 0.15 is 3 % of the 0-5 scale). Repeatability: existing neuroNCAP runs repeat exactly at the same paddock commit and model settings (8 of 8 repeated samples identical, drivejepa and actworld at 9ace6b50), and D+m's 15-sample subset is also identical across paddock 06870801 and 9ace6b50 (15 of 15), so a difference between arms is not run-to-run noise. Strength: a rule, not a result."
 decided = "run D+m (H21.r6) then A+m (H21.r7) on the full official set, unattended, with paddock at 9ace6b50 and both models at their model.yaml defaults (momentum on); evaluate the rule automatically and record the runs and the verdict here when they finish"
 source = "the driver script run_step3.sh, its status file and results.md (off-repo at the training site, to be listed in POINTERS.md with the runs); neuroNCAP's official set is OFFICIAL_SET in paddock's neuroncap harness at 9ace6b50"
+
+[[checks]]
+name = "Step 3 result: does ActWorld's reranker improve crash-test driving (neuroNCAP) on our Drive-JEPA?"
+date = 2026-12-07
+result = "FAIL. A+m - D+m on neuroNCAP's official set (200 samples paired): mean -0.0654 (D+m 4.0635, A+m 3.9982), t -0.928 clustered on the 20 scenario-scene pairs (tools.gate compare, verdict NEUTRAL), t -0.991 clustered on the 14 scenes; the rule needs mean >= +0.15 and both t >= 1.5: mean -0.0654 < +0.15; t (pair clusters, compare) -0.928 < 1.5; t (scene clusters) -0.991 < 1.5. Reported, not ruled: collision rate D+m 0.270, A+m 0.280; per type frontal -0.012 (t -0.08, collision 0.80 -> 0.80); side -0.331 (t -1.79, collision 0.24 -> 0.30); stationary +0.040 (t +0.72, collision 0.02 -> 0.01). Final pick differs from the base pick on 1228 of 15214 plans (8.1 %). Strength: a pre-registered rule applied to a complete paired run."
+decided = "recorded automatically by the step-3 driver against the rule committed in 33400ab before any step-3 run; next steps are for Siddesh to decide"
+source = "run_step3.sh, analyze3.py and record3.py; step3/results.md, logs/analysis_neuroncap.md and compare_neuroncap.txt (off-repo at the training site, in the step3 folder beside step2)"
