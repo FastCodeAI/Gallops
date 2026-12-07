@@ -84,3 +84,29 @@ If either arm lost a scene, the comparison is incomplete and the rule is not app
 promising result starts the neuroNCAP stage (paddock's standard full set, D+m then A+m, compared
 the same way). The bar is deliberately low (t ≥ 1.0, not significance): it decides whether to
 spend about a day of closed-loop GPU time on neuroNCAP, not whether to ship.
+
+## Step 3 (written 7 Dec, before any step-3 run): neuroNCAP, add-on against base, momentum on
+
+Question: does ActWorld's reranker improve crash-test driving on our Drive-JEPA?
+
+A+m (actworld) against D+m (drivejepa), both at their model.yaml defaults with momentum on, on
+neuroNCAP's full official set: 20 scenario-scene pairs over 14 scenes, 10 runs each, 200 samples.
+Paired by sample, metric `ncap_score` (0 to 5), standard error clustered as `tools.gate compare`
+computes it.
+
+**The reranker improves crash-test driving if both hold:**
+
+1. the mean of A+m − D+m is at least **+0.15**;
+2. its **t is at least 1.5**.
+
+`tools.gate compare` clusters neuroNCAP on the scenario-scene pair (20 clusters). The question
+names the scene, so t is also computed with the same formula clustered on the 14 scenes, and the
+rule passes only if both are at least 1.5. That is the more conservative of the two readings; the
+mean is the same either way. If either arm did not finish all 200 samples, the result is
+incomplete and the rule is not applied.
+
+Reported beside the rule, not part of it: the collision rate of each arm, and the result per
+scenario type (frontal, side, stationary).
+
+This follows step 2, whose AlpaSim rule failed (A+m − D+m −0.008 on 30 scenes, t −0.24), so the
+bar is set higher than step 2's: t 1.5 rather than 1.0, and a mean of 0.15, 3 % of the scale.
