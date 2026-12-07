@@ -41,9 +41,13 @@ case "${1:-}" in
   c|a2)
     common_train_env
     [[ "$1" == c ]] && export POSTTRAJ_FUTURE_ENABLED=False || export POSTTRAJ_FUTURE_ENABLED=True
-    export EXPERIMENT_NAME="h22_small_$1"
+    # JOINT=false drops the counterfactual anchor loss. The released code scores anchors only through the
+    # future predictor (score_external_trajectories raises with the future off), so c cannot train with it:
+    # its first run died at epoch 2, when the loss switched on. c vs a2 is therefore run with JOINT=false.
+    JOINT="${JOINT:-true}"
+    export EXPERIMENT_NAME="h22_small_$1$([[ "$JOINT" == true ]] || echo _nojoint)"
     # Joint30 as released (scripts/training/run_posttraj_future_joint30.sh): counterfactual joint training on
-    export POSTTRAJ_STAGE2_ENABLED=false POSTTRAJ_JOINT_ENABLED=true
+    export POSTTRAJ_STAGE2_ENABLED=false POSTTRAJ_JOINT_ENABLED="$JOINT"
     export POSTTRAJ_JOINT_WARMUP_EPOCHS=2 POSTTRAJ_JOINT_RAMP_EPOCHS=2  # 5 + 5 of 30 epochs, scaled to 10
     export POSTTRAJ_STAGE2_ANCHOR_CACHE_ROOT="$DA_WAM_METRIC_CACHE_ROOT/anchors_scores_v1_full_fp16"
     exec bash "$DAWAM_TREE/navsim_v1/scripts/training/run_posttraj_future_stageA.sh" \

@@ -18,11 +18,18 @@ Same code, data, epochs and seed; only the future switch and the safety round di
 - **A2:** future on (the paper's "action-conditioned future", 93.46).
 - **A3:** A2 + the stage 2 safety round (the paper's 93.68).
 
+**Revised 2026-12-07 (evening), after C crashed, before any navtest score.** The released code can
+run its counterfactual anchor loss only through the future predictor (`score_external_trajectories` raises
+with the future off), so C died at epoch 2, when the loss switched on. C cannot be trained the way A2 is.
+So P1 and P2 now compare **C vs A2-nojoint**: both with the anchor loss off, only the future switch
+differs. A2 (with the anchor loss, the paper's Joint30) keeps running and is the parent of A3 (P3).
+Seen before this revision: training losses, and C's epoch-0 val score in its crash log (0.584); no navtest score.
+
 ## What will be measured
 
 | # | Benchmark / subset | Metric | Baseline | Predicted | Counts as support if | Counts as refuted if |
 |---|---|---|---|---|---|---|
-| P1 | NAVSIM v1 navtest | PDMS | C | A2 − C = +0.1 to +0.4 (paper: +0.15) | A2 > C | A2 ≤ C |
+| P1 | NAVSIM v1 navtest | PDMS | C | A2-nojoint − C = +0.1 to +0.4 (paper: +0.15) | A2 > C | A2 ≤ C |
 | P2 | Same | NC, TTC | C | up (paper: NC +0.4, TTC +0.9); EP down (paper: −0.9) | NC and TTC up | NC or TTC down |
 | P3 | Same | PDMS | A2 | A3 − A2 = +0.1 to +0.3 (paper: +0.22) | A3 > A2 | A3 ≤ A2 |
 | P4 | Full scale (r1 full, if run) | PDMS | C | A2 − C ≥ seed spread, 2 seeds | as P1, on both seeds | within the seed spread |
