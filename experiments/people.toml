@@ -25,3 +25,8 @@ focus = "auxiliary training heads"
 name = "Ruhan Gianchandani"
 git = ["rgianchandani-renesas"]
 focus = "teacher data for neuroNCAP and nuScenes"
+
+[people.Mitish]
+name = "Mitish"
+git = ["mitishraina"]
+focus = "decision-aligned future prediction (DA-WAM) for the scorer"

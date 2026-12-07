@@ -1,0 +1,88 @@
+# H22 -- per-path predicted futures for the scorer (DA-WAM, arXiv 2608.19085) on H04. Owner Mitish.
+# Sources: baselines from experiments/H04_subscore_scorer_navsim/experiment.toml; paper numbers from arXiv 2608.19085 v3.
+# The rules for every field are in docs/experiments.md; src/gallops/experiments.py validates them.
+
+schema = 1
+id = "H22"
+title = "Scoring each path on its own predicted future (DA-WAM) picks safer paths than scoring the scene alone"
+short = "Per-path future latents (DA-WAM)"
+track = "hypothesis"
+owner = "Mitish"
+benchmarks = ["navsim", "bench2drive"]  # kitscenes, nuscenes, neuroncap, navsim, bench2drive, alpasim, hugsim, offline
+started = 2026-12-07
+status = "planned"
+verdict = "none"
+question = """H04's scorer judges all 32 paths from the same scene tokens; it never sees what each \
+path would lead to. DA-WAM (arXiv 2608.19085) predicts a short future latent per path and scores the path on it. \
+Does adding that to H04 pick safer paths, in open loop and in closed loop?"""
+hypothesis = """A 2-layer predictor that turns each of the 32 paths into its own 0.5 s future latent \
+(trained against the frozen WA-JEPA tokens of the real next frame, on the expert-matched path only), read by the \
+scorer, raises navtest EPDMS over a retrained H04 control by at least 0.35 (the smallest change H02 found NAVSIM \
+can detect) and does not lower the Bench2Drive driving score. Refuted if the gain is below the seed spread, or if \
+a shared (not per-path) future does as well."""
+predictions = "experiments/H22_da_wam/PREDICTIONS.md"
+narrative = "experiments/H22_da_wam/README.md"
+parents = ["H04"]  # experiments this builds on, by id
+
+# When the first run starts, uncomment and fill a [[runs]] block. One block per training or
+# evaluation run; ids are H22.r1, H22.r2, ...
+#
+# [[runs]]
+# id = "H22.r1"
+# label = "<what this run is>"
+# started = 2026-12-07
+# start_from = "<a run id, a checkpoint tag, or 'released'>"
+# trained = ["<which parts>"]
+# frozen = ["<which parts>"]
+# train_git_sha = "<the commit that trained it>"
+#
+#   [runs.code]
+#   modules = ["gallops.<the maintained code it ran>"]
+#   recipe = "recipes/<name>.toml#<stage>"
+#   as_run = ["experiments/H22_da_wam/scripts/"]
+#
+#   [[runs.data]]
+#   dataset = "<name>"
+#   split = "<split>"
+#   role = "train"  # train | selection | held-out | eval
+#   n = 0
+#   unit = "samples"
+#   scene_list = "<the list you read, not the tier you read it from>"
+#
+#   [runs.checkpoint]  # `gallops experiments checkpoint <step dir>` prints this block
+#   model = "<paddock adapter name>"
+#   train_run = "h22-r1-<slug>"
+#   step = 0
+#   step_unit = "epoch"  # epoch | pass | optimizer_step
+#   weights_sha256 = "<64 hex digits>"
+#   location = "{weights}/<model>/<train_run>/step_<n, 9 digits>/"
+#   sidecar = true
+#
+#   [[runs.results]]
+#   bench = "navsim"
+#   metric = "EPDMS"
+#   baseline = "<what it is compared with>"
+#   baseline_value = 0.0
+#   value = 0.0
+#   n = 0
+#   unit = "scenario"
+#   better = "higher"
+#   strength = "moderate"  # proof | strong | moderate | argued | unverified
+#   flags = []             # adapted, blind, smoke, selected-on-report, open-loop, no-record
+#   headline = true        # exactly one per experiment
+#   source = "<the file or paddock run id the number is copied from>"
+#
+#   [[runs.gate]]  # paddock's regression gate: copy the job's verdict.json verbatim
+#   date = 2026-12-07
+#   tier = "quick"  # quick | closed | all
+#   verdict = "HOLD"  # SHIP | HOLD | FAIL
+#   manifest = "{paddock_site}/queue/jobs/<job>/smoke/manifest.toml"
+#     [[runs.gate.pairs]]
+#     bench = "navsim"
+#     metric = "EPDMS"
+#     baseline = 0.0
+#     candidate = 0.0
+#     t = 0.0
+#     mde = 0.0
+#     units = 0
+#     verdict = "NEUTRAL"  # GAIN | NEUTRAL | REGRESSION | NO RECORDS | TOO FEW UNITS | NOT RUN
