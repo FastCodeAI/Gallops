@@ -3,7 +3,7 @@
 
 # H22 · Scoring each path on its own predicted future (DA-WAM) picks safer paths than scoring the scene alone
 
-**Mitish** · NAVSIM, Bench2Drive · 📝 planned · 7 Dec 2026 · hypothesis
+**Mitish** · NAVSIM, KITScenes, nuScenes, neuroNCAP, Bench2Drive, AlpaSim · 📝 planned · 7 Dec 2026 · hypothesis
 
 [← all experiments](../../README.md#hypothesis-experiments) · [the account](README.md) · [experiment.toml](experiment.toml)
 

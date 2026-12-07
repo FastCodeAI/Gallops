@@ -30,6 +30,24 @@ Same code, data, epochs and seed; only the future switch and the safety round di
 Small-scale absolute scores will be far below the paper's (10% data, 10 epochs); only the differences count.
 One seed at small scale cannot separate +0.15 from noise; small scale is a filter, the full run decides.
 
+## Benchmarks after training (written 2026-12-07, after the small runs started, before any result)
+
+The same matrix as H21's ActWorld test, through Paddock, against released Drive-JEPA, with and without momentum:
+
+| Kind | Benchmark | Scale | Role |
+|---|---|---|---|
+| Open loop | KITScenes, nuScenes, NAVSIM | as H21 | filter |
+| Closed loop | neuroNCAP | 15 crash tests (200 only if AlpaSim passes) | check |
+| Closed loop | Bench2Drive | 7 routes (220 only if AlpaSim passes) | check |
+| Closed loop | **AlpaSim** | **30 scenes** | **decider** |
+
+| # | Benchmark | Metric | Baseline | Counts as support if | Counts as refuted if |
+|---|---|---|---|---|---|
+| P5 | AlpaSim, 30 scenes | mean score | released Drive-JEPA, same settings | DA-WAM higher, and more scenes better than worse | equal or lower (H21's ActWorld: 0.571 -> 0.562, dropped) |
+| P6 | neuroNCAP 15, Bench2Drive 7 | score, DS | released Drive-JEPA | not lower | lower |
+
+Order: released DA-WAM weights first (the paper's own model, no training), then our full-run checkpoint.
+
 ## Controls
 
 - C: the same model and training with the future off, so a gain is the future's, not the setup's.
