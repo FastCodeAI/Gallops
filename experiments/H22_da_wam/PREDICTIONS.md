@@ -25,6 +25,12 @@ So P1 and P2 now compare **C vs A2-nojoint**: both with the anchor loss off, onl
 differs. A2 (with the anchor loss, the paper's Joint30) keeps running and is the parent of A3 (P3).
 Seen before this revision: training losses, and C's epoch-0 val score in its crash log (0.584); no navtest score.
 
+**Revised again 2026-12-07 (night), before any navtest score: C and A2-nojoint stopped, P1, P2 and P4 dropped.**
+Whether a future helps at all is already answered: by the paper's own ablation (93.31 -> 93.46) and, for an
+imagined future in our setting, by H21 (ActWorld-JEPA, AlpaSim 0.571 -> 0.562). The question left is the one
+H22 asks of the team's base (cameras -> encoder -> 32 plans -> scorer -> drive the best, i.e. Drive-JEPA):
+does DA-WAM (A2, then A3) beat released Drive-JEPA, above all in closed loop. So the test is P3, P5 and P6.
+
 ## What will be measured
 
 | # | Benchmark / subset | Metric | Baseline | Predicted | Counts as support if | Counts as refuted if |
