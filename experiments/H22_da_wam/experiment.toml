@@ -86,3 +86,15 @@ parents = ["H04"]  # experiments this builds on, by id
 #     mde = 0.0
 #     units = 0
 #     verdict = "NEUTRAL"  # GAIN | NEUTRAL | REGRESSION | NO RECORDS | TOO FEW UNITS | NOT RUN
+
+[[runs]]
+id = "H22.r1"
+label = "Small-scale arms C, A1, A2 (10% of batches, 10 epochs, seed 0), to see the effect before full runs"
+started = 2026-12-07
+start_from = "scratch, as H04's run3a-train"
+trained = ["planner", "scorer", "future predictor (A1, A2)"]
+frozen = ["WA-JEPA encoder (cached tokens)", "agent decoder (H04's)"]
+
+  [runs.code]
+  modules = ["gallops.drivejepa_wajepa.next_index", "gallops.drivejepa_wajepa.code", "gallops.drivejepa_wajepa.train"]
+  recipe = "recipes/dawam.toml"

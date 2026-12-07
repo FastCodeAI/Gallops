@@ -20,3 +20,9 @@ A 2-layer predictor that turns each of the 32 paths into its own 0.5 s future la
 ## Predictions
 
 [PREDICTIONS.md](PREDICTIONS.md), written before the run.
+
+## Runs
+
+| Run | Started from | Trained | Data | Code | Checkpoint |
+|---|---|---|---|---|---|
+| **H22.r1**<br>Small-scale arms C, A1, A2 (10% of batches, 10 epochs, seed 0), to see the effect before full runs | scratch, as H04's run3a-train | planner, scorer, future predictor (A1, A2); frozen: WA-JEPA encoder (cached tokens), agent decoder (H04's) | — | [dawam.toml](../../recipes/dawam.toml) | — |

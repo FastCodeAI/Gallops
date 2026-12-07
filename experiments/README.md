@@ -193,16 +193,17 @@ command line serve every experiment and are listed as shared.
 | `gallops.drivejepa_b2d.write_checkpoint` | GC04.split-v4, GC04.final | experiment |
 | `gallops.drivejepa_wajepa.agent_decoder_data` | H04.agent-decoder | experiment |
 | `gallops.drivejepa_wajepa.agent_targets` | H04.agent-decoder | experiment |
-| `gallops.drivejepa_wajepa.code` | H01.four-camera-planner, H04.agent-decoder, H04.subscore-agent-look | experiment |
+| `gallops.drivejepa_wajepa.code` | H01.four-camera-planner, H04.agent-decoder, H04.subscore-agent-look, H22.r1 | experiment |
 | `gallops.drivejepa_wajepa.dump_tokens` | H01.four-camera-planner | experiment |
 | `gallops.drivejepa_wajepa.eval_navtest` | H01.four-camera-planner, H04.subscore-agent-look | experiment |
 | `gallops.drivejepa_wajepa.extract_agents` | H04.agent-decoder | experiment |
 | `gallops.drivejepa_wajepa.lane_centrelines` | H04.subscore-agent-look | experiment |
 | `gallops.drivejepa_wajepa.navtest_score` | H01.four-camera-planner, H04.subscore-agent-look | experiment |
+| `gallops.drivejepa_wajepa.next_index` | H22.r1 | experiment |
 | `gallops.drivejepa_wajepa.pick_tune` | H04.subscore-agent-look | experiment |
 | `gallops.drivejepa_wajepa.run3a_checks` | H04.subscore-agent-look | experiment |
 | `gallops.drivejepa_wajepa.teacher_rearok` | H04.subscore-agent-look | experiment |
-| `gallops.drivejepa_wajepa.train` | H01.four-camera-planner, H04.subscore-agent-look | experiment |
+| `gallops.drivejepa_wajepa.train` | H01.four-camera-planner, H04.subscore-agent-look, H22.r1 | experiment |
 | `gallops.drivejepa_wajepa.train_agent_decoder` | H04.agent-decoder | experiment |
 | `gallops.drivejepa_wajepa.verify_tokens` | H01.four-camera-planner | experiment |
 | `gallops.drivejepa_wajepa.write_checkpoint` | H01.four-camera-planner, H04.subscore-agent-look | experiment |
