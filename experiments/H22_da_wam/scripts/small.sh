@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# H22 small scale: DA-WAM's released code (LeapWM/da-wam 2a97caf) + overlay recipes/dawam_paper/overlay/small,
+# on a seeded 10% of navtrain (98 train + 21 val logs), one GPU. Every path comes from the environment, so this
+# file names no machine root (tests/test_portability.py):
+#
+#   DAWAM_TREE     the built tree: python -m gallops.drivejepa_wajepa.code --drivejepa <da-wam checkout>
+#                  --overlay recipes/dawam_paper/overlay/small --out $DAWAM_TREE
+#   DAWAM_OUT      where caches, checkpoints and logs go (needs ~40 GB for the small cache)
+#   MODEL_ENV      the Python 3.9 environment (torch for this GPU, mmcv-full 1.7.2, navsim's requirements)
+#   OPENSCENE_DATA_ROOT  navsim_logs/trainval, sensor_blobs/trainval, maps
+#   PRETRAIN_PT_PATH     V-JEPA 2.1 ViT-L (DA-WAM's checkpoints/vjepa2_1_vitl.pt)
+#   DA_WAM_METRIC_CACHE_ROOT  train_metric_cache/ (Drive-JEPA's, v1) and anchors_scores_v1_full_fp16/ (DA-WAM's)
+#
+#   small.sh cache          the feature/target cache (images + the 0.5 s future frame), CPU
+#   small.sh c|a2           stage 1, 10 epochs: c = future off (the paper's "no future prediction"), a2 = on
+#   small.sh a3 <a2 ckpt>   stage 2 (safety refinement) from a2's last checkpoint
+#
+# Every arm: batch 8 x 8 accumulated (the paper's 8 GPUs x 8), bf16, seed 0, the same cache and epochs.
+set -euo pipefail
+: "${DAWAM_TREE:?}" "${DAWAM_OUT:?}" "${MODEL_ENV:?}" "${OPENSCENE_DATA_ROOT:?}"
+export MODEL_ENV OPENSCENE_DATA_ROOT
+export NAVSIM_EXP_ROOT="$DAWAM_OUT/exp"
+export CACHE_PATH="$DAWAM_OUT/cache_small"
+mkdir -p "$NAVSIM_EXP_ROOT"
+
+common_train_env() {
+  : "${PRETRAIN_PT_PATH:?}" "${DA_WAM_METRIC_CACHE_ROOT:?}"
+  export PRETRAIN_PT_PATH DA_WAM_METRIC_CACHE_ROOT
+  export NUM_GPUS=1 BATCH_SIZE=8 MAX_EPOCHS="${MAX_EPOCHS:-10}" DATALOADER_NUM_WORKERS=8
+  export TRAINER_STRATEGY=auto CHECKPOINT_SAVE_LAST=true CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
+}
+
+case "${1:-}" in
+  cache)
+    # scripts/cache_navsim_v1.sh as released, restricted to the 10% split; images missing on disk fail that scene
+    exec bash "$DAWAM_TREE/scripts/cache_navsim_v1.sh" train_test_split=navtrain_small
+    ;;
+  c|a2)
+    common_train_env
+    [[ "$1" == c ]] && export POSTTRAJ_FUTURE_ENABLED=False || export POSTTRAJ_FUTURE_ENABLED=True
+    export EXPERIMENT_NAME="h22_small_$1"
+    # Joint30 as released (scripts/training/run_posttraj_future_joint30.sh): counterfactual joint training on
+    export POSTTRAJ_STAGE2_ENABLED=false POSTTRAJ_JOINT_ENABLED=true
+    export POSTTRAJ_JOINT_WARMUP_EPOCHS=2 POSTTRAJ_JOINT_RAMP_EPOCHS=2  # 5 + 5 of 30 epochs, scaled to 10
+    export POSTTRAJ_STAGE2_ANCHOR_CACHE_ROOT="$DA_WAM_METRIC_CACHE_ROOT/anchors_scores_v1_full_fp16"
+    exec bash "$DAWAM_TREE/navsim_v1/scripts/training/run_posttraj_future_stageA.sh" \
+      "trainer.params.accumulate_grad_batches=8" "seed=0"
+    ;;
+  a3)
+    common_train_env
+    : "${2:?a3 needs the a2 checkpoint}"
+    export CHECKPOINT_PATH="$2" EXPERIMENT_NAME=h22_small_a3 MAX_EPOCHS="${MAX_EPOCHS_A3:-2}"
+    export POSTTRAJ_STAGE2_ANCHOR_CACHE_ROOT="$DA_WAM_METRIC_CACHE_ROOT/anchors_scores_v1_full_fp16"
+    exec bash "$DAWAM_TREE/navsim_v1/scripts/training/run_posttraj_joint_e15_safety_final.sh" \
+      "trainer.params.accumulate_grad_batches=8" "seed=0"
+    ;;
+  *) echo "usage: small.sh cache | c | a2 | a3 <a2 checkpoint>" >&2; exit 2 ;;
+esac

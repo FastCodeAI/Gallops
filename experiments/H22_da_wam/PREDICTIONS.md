@@ -3,44 +3,46 @@
 **Commit this file before anything trains.** Its commit date is the evidence that the predictions
 came first; a prediction written after the result is not one.
 
-- **Written:** 2026-12-07, by Mitish
-- **Hypothesis:** scoring each of the 32 paths on its own predicted 0.5 s future latent raises navtest
-  EPDMS over a retrained H04 control by at least 0.35, and does not lower the Bench2Drive driving score.
+- **Written:** 2026-12-07, by Mitish. **Revised 2026-12-07, before any training:** the base moved from H04
+  (WA-JEPA, frozen) to DA-WAM as the paper built it (released Drive-JEPA planner, V-JEPA 2.1 + LoRA r32,
+  EMA target), so the work depends on no one else's data; the H04 version is run r2, later.
+- **Hypothesis:** DA-WAM's per-path future (A2) scores higher on navtest than the same model trained the
+  same way with the future switched off (C).
 
-## Arms
+## Arms (r1, small scale)
 
-All arms use the same data, epochs (20), batch (64) and pick as H04's `run3a-train`. 2 seeds each.
+Same code, data, epochs and seed; only the future switch and the safety round differ.
+10% of navtrain (98 train + 21 val logs, seeded), 10 epochs, batch 8 x 8 accumulated, one GPU, seed 0.
 
-- **C:** H04 retrained (the control).
-- **A1:** + one shared future for all 32 paths.
-- **A2:** + one future per path (the paper's idea).
-- **A3:** A2 + the stage 2 safety round.
+- **C:** future off (the paper's "no future prediction", 93.31).
+- **A2:** future on (the paper's "action-conditioned future", 93.46).
+- **A3:** A2 + the stage 2 safety round (the paper's 93.68).
 
 ## What will be measured
 
 | # | Benchmark / subset | Metric | Baseline | Predicted | Counts as support if | Counts as refuted if |
 |---|---|---|---|---|---|---|
-| P1 | NAVSIM navtest, human filter, locked pick | EPDMS | C (H04 was 87.30) | A2 − C = +0.3 to +0.5 | A2 − C ≥ 0.35 and above the seed spread of C | A2 − C < seed spread |
-| P2 | Same | EPDMS | A1 | A2 − A1 > 0 | A2 > A1 on both seeds | A1 ≥ A2 (then "per path" is not the reason) |
-| P3 | Same | NC, TTC | C | up; EP slightly down (paper: NC +0.4, TTC +0.9, EP −0.9) | NC and TTC up | NC or TTC down |
-| P4 | Bench2Drive, all 220 routes, 2 Hz | driving score | C (H04 was 52.15) | no drop; maybe +1 to +3 | ≥ C | below C by more than the gate's bar |
-| P5 | Paddock gate, `--tier all` | verdict | C | not FAIL | SHIP or HOLD | FAIL |
+| P1 | NAVSIM v1 navtest | PDMS | C | A2 − C = +0.1 to +0.4 (paper: +0.15) | A2 > C | A2 ≤ C |
+| P2 | Same | NC, TTC | C | up (paper: NC +0.4, TTC +0.9); EP down (paper: −0.9) | NC and TTC up | NC or TTC down |
+| P3 | Same | PDMS | A2 | A3 − A2 = +0.1 to +0.3 (paper: +0.22) | A3 > A2 | A3 ≤ A2 |
+| P4 | Full scale (r1 full, if run) | PDMS | C | A2 − C ≥ seed spread, 2 seeds | as P1, on both seeds | within the seed spread |
+
+Small-scale absolute scores will be far below the paper's (10% data, 10 epochs); only the differences count.
+One seed at small scale cannot separate +0.15 from noise; small scale is a filter, the full run decides.
 
 ## Controls
 
-- C: same training without the predictor, so any gain is not from retraining noise.
-- A1: shared future, so any gain is from "per path", not just from extra layers.
-- Predictor switched off at test time (zeros): the score should drop, showing the scorer uses it.
-- 2 seeds per arm; a gain smaller than the seed spread counts as no gain.
+- C: the same model and training with the future off, so a gain is the future's, not the setup's.
+- Same cache, logs, epochs and seed for every arm.
+- At full scale, 2 seeds per arm.
 
 ## Decision rules
 
-- If supported: run A3, then gate the best arm; if SHIP, propose it for the main architecture.
-- If refuted: drop per-path futures; record that judging paths by predicted futures did not help our scorer.
-- If inconclusive: add a seed, or try a longer future (1.0 s), only if the A2 − C gap is positive on
-  both seeds.
+- If A2 > C at small scale: run C and A2 in full (2 seeds), then A3; then gate in Paddock.
+- If A2 ≤ C at small scale: one more seed at small scale; if it repeats, drop and record the negative.
+- Then (r2): the per-path future on H04's WA-JEPA model, the same way, small first.
 
 ## Selection
 
-Epoch and arm are chosen on held-out navtrain logs (not navtest). Results are reported on navtest and
-Bench2Drive, which play no part in the choice.
+Checkpoints are chosen on the 21 held-out val logs (the last epoch unless val says otherwise); results are
+reported on navtest, which plays no part in the choice.
