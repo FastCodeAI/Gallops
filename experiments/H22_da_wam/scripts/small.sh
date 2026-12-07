@@ -10,6 +10,8 @@
 #   OPENSCENE_DATA_ROOT  navsim_logs/trainval, sensor_blobs/trainval, maps
 #   PRETRAIN_PT_PATH     V-JEPA 2.1 ViT-L (DA-WAM's checkpoints/vjepa2_1_vitl.pt)
 #   DA_WAM_METRIC_CACHE_ROOT  train_metric_cache/ (Drive-JEPA's, v1) and anchors_scores_v1_full_fp16/ (DA-WAM's)
+#   VJEPA2_CODE    facebookresearch/vjepa2 at 204698b: DA-WAM's release vendors only src/, and V-JEPA 2.1's model
+#                  (app/vjepa_2_1) is imported from here; it goes after the vendored copy, so src/ stays DA-WAM's
 #
 #   small.sh cache          the feature/target cache (images + the 0.5 s future frame), CPU
 #   small.sh c|a2           stage 1, 10 epochs: c = future off (the paper's "no future prediction"), a2 = on
@@ -24,7 +26,8 @@ export CACHE_PATH="$DAWAM_OUT/cache_small"
 mkdir -p "$NAVSIM_EXP_ROOT"
 
 common_train_env() {
-  : "${PRETRAIN_PT_PATH:?}" "${DA_WAM_METRIC_CACHE_ROOT:?}"
+  : "${PRETRAIN_PT_PATH:?}" "${DA_WAM_METRIC_CACHE_ROOT:?}" "${VJEPA2_CODE:?}"
+  export PYTHONPATH="$VJEPA2_CODE"  # the launcher prepends the tree and its vendored vjepa2
   export PRETRAIN_PT_PATH DA_WAM_METRIC_CACHE_ROOT
   export NUM_GPUS=1 BATCH_SIZE=8 MAX_EPOCHS="${MAX_EPOCHS:-10}" DATALOADER_NUM_WORKERS=8
   export TRAINER_STRATEGY=auto CHECKPOINT_SAVE_LAST=true CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
