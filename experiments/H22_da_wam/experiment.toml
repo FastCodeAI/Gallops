@@ -1,5 +1,5 @@
-# H22 -- per-path predicted futures for the scorer (DA-WAM, arXiv 2608.19085) on H04. Owner Mitish.
-# Sources: baselines from experiments/H04_subscore_scorer_navsim/experiment.toml; paper numbers from arXiv 2608.19085 v3.
+# H22 -- per-path predicted futures for the scorer (DA-WAM, arXiv 2608.19085) on the released Drive-JEPA base. Owner Mitish.
+# Sources: paper numbers from arXiv 2608.19085 v3; the baseline is released Drive-JEPA, as in H21.
 # The rules for every field are in docs/experiments.md; src/gallops/experiments.py validates them.
 
 schema = 1
@@ -14,18 +14,17 @@ status = "planned"
 verdict = "none"
 question = """Drive-JEPA's scorer judges all 32 paths from the same scene features; it never sees what \
 each path would lead to. DA-WAM (arXiv 2608.19085) predicts a short future latent per path and scores the path on \
-it. Reproduced as the paper built it (released Drive-JEPA planner, V-JEPA 2.1 + LoRA r32, EMA target), does the \
-future help, first at small scale and then in full? A later run moves it onto H04's WA-JEPA model."""
-hypothesis = """DA-WAM with its per-path future (A2) scores higher on navtest than the same model and \
-training with the future switched off (C), as in the paper's ablation (PDMS 93.31 -> 93.46, and 93.68 after the \
-safety round, A3). Refuted if A2 - C is within the seed spread, or negative."""
+it. Does DA-WAM drive better than released Drive-JEPA, open and closed loop? First the authors' released weights, \
+as H21 tested ActWorld; then our own training of it (Drive-JEPA planner, V-JEPA 2.1 + LoRA r32, EMA target)."""
+hypothesis = """DA-WAM scores higher than released Drive-JEPA on AlpaSim's 30 scenes, with more scenes better \
+than worse, and is not lower on neuroNCAP 15 and Bench2Drive 7. Refuted if AlpaSim is equal or lower."""
 predictions = "experiments/H22_da_wam/PREDICTIONS.md"
 narrative = "experiments/H22_da_wam/README.md"
-parents = []  # released Drive-JEPA / DA-WAM code; H04 is the later run r2
+parents = []  # released Drive-JEPA / DA-WAM code
 
 [[runs]]
 id = "H22.r1"
-label = "Small scale: DA-WAM as released (Drive-JEPA planner, V-JEPA 2.1 + LoRA), arms C (future off), A2 (on), A3 (A2 + safety round); 10% of navtrain, 10 epochs, seed 0, one GPU"
+label = "Small scale: DA-WAM trained as released (Drive-JEPA planner, V-JEPA 2.1 + LoRA), stage 1 Joint30 (A2) then the safety round (A3); 10% of navtrain, 10 epochs, seed 0, one GPU"
 started = 2026-12-07
 start_from = "V-JEPA 2.1 ViT-L released weights (frozen, fresh LoRA r32 on Q and V); planner, predictor and scorer from scratch"
 trained = ["LoRA r32 on Q and V", "planner (32 proposals)", "future predictor and dense decoder (A2, A3)", "scorer"]
@@ -34,15 +33,3 @@ frozen = ["V-JEPA 2.1 base weights", "EMA target encoder (updated by EMA, not by
   [runs.code]
   modules = ["gallops.drivejepa_wajepa.code"]
   as_run = ["experiments/H22_da_wam/scripts/"]
-
-[[runs]]
-id = "H22.r2"
-label = "Later: the per-path future on H04's frozen WA-JEPA model (overlay dawam on run3a), target = the next sample's cached tokens"
-started = 2026-12-07
-start_from = "scratch, as H04's run3a-train"
-trained = ["planner", "scorer", "future predictor"]
-frozen = ["WA-JEPA encoder (cached tokens)", "agent decoder (H04's)"]
-
-  [runs.code]
-  modules = ["gallops.drivejepa_wajepa.next_index", "gallops.drivejepa_wajepa.code", "gallops.drivejepa_wajepa.train"]
-  recipe = "recipes/dawam.toml"

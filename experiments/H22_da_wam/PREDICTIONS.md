@@ -71,7 +71,7 @@ Order: released DA-WAM weights first (the paper's own model, no training), then 
 
 - If A2 > C at small scale: run C and A2 in full (2 seeds), then A3; then gate in Paddock.
 - If A2 ≤ C at small scale: one more seed at small scale; if it repeats, drop and record the negative.
-- Then (r2): the per-path future on H04's WA-JEPA model, the same way, small first.
+- (The H04 / WA-JEPA version planned as r2 was dropped on 2026-12-07: the team's base is released Drive-JEPA.)
 
 ## Selection
 
