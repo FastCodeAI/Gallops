@@ -20,6 +20,11 @@
       "sha256": "5a2065ba6e36af9543effd6ff8187cd3918d60f5b02ad61fc58b3a05f5971212",
       "as_run_sha256": null,
       "note": "released launcher plus H22 switches: POSTTRAJ_FUTURE_ENABLED (the no-future arm), MODEL_ENV in place of conda, extra Hydra overrides passed through, and the three machine-path defaults (exp root, OpenScene root, V-JEPA weights) made required; not run yet, so no as-run copy"
+    },
+    "navsim_v1/navsim/planning/training/dataset.py": {
+      "as_run_sha256": null,
+      "note": "released file plus H22's skip of a scene whose camera image is missing on this site (counted and logged); not run yet, so no as-run copy",
+      "sha256": "03e5b7591102ae0a4ec76b718a430f81d0176a874a094e65aecafd688c397ab1"
     }
   }
 }
