@@ -287,3 +287,16 @@ follow-up memory designs (H19, H17, H20) also did not justify adoption. Memory l
 by = ["Siddesh"]
 evidence = ["H05.r2"]
 source = "Siddesh, 30 Nov 2026. Corrects D21, whose text said the probe did not pass: probe.json returned GO."
+
+[[decision]]
+id = "D26"
+date = 2026-12-08
+short = "H22 closed, ActWorld reranker not adopted"
+decision = """Closed (inconclusive); ActWorld's reranker is not adopted. On frozen released Drive-JEPA it lowers open-loop \
+path error by about 3 % (KITScenes, nuScenes: gate GAINs), but the gate ended HOLD with no closed-loop gain, and both \
+closed-loop rules written before their runs failed: AlpaSim's 30 scenes -0.008 (t -0.24), neuroNCAP's 200 official \
+samples -0.065 on the 0-5 score (t -0.93), worst on side crashes (-0.33). Nothing follows from it; why the reranker \
+loses on side crashes is a possible follow-up only, not a next step."""
+by = ["Siddesh"]
+evidence = ["H22.step1", "H22.r4", "H22.r5", "H22.r6", "H22.r7"]
+source = "Siddesh, 8 Dec 2026, in H22's results PR"

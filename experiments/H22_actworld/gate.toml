@@ -1,4 +1,4 @@
-# H21's cross-model pairs for paddock's gate: `python -m tools.gate check gate.toml`, from a paddock checkout.
+# H22's cross-model pairs for paddock's gate: `python -m tools.gate check gate.toml`, from a paddock checkout.
 #
 # The queue pairs a candidate only with its own model's baselines, so it scores D->D+m (drivejepa) and
 # A->A+m (actworld) itself. The two pairs that cross models are here, one per gate subset (--tier all):
@@ -6,7 +6,7 @@
 #   D   -> A     drivejepa, DRIVEJEPA_MOMENTUM=off, against actworld, DRIVEJEPA_MOMENTUM=off
 # The interaction (A+m - D+m) - (A - D) is scripts/interaction.py on the same four runs.
 #
-# Not runnable yet: every run id in <angle brackets> is a queue job that has not been submitted (H21's
+# Not runnable yet: every run id in <angle brackets> is a queue job that has not been submitted (H22's
 # record, the queue plan). D+m is a fresh `drivejepa --baseline` job at the A arms' commit (Siddesh,
 # 30 Nov): the queue's 23-27 Oct drivejepa baselines would not reproduce there (paddock 45008a0f changes
 # Drive-JEPA's KITScenes plans and probably AlpaSim's; see the queue plan). One run per subset of that

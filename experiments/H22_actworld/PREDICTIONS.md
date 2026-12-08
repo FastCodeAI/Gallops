@@ -1,7 +1,7 @@
-# H21 — predictions, written before the first run
+# H22 — predictions, written before the first run
 
 **Commit this file before anything trains.** Its commit date is the evidence that the predictions
-came first; a prediction written after the result is not one. Nothing in H21 trains, so here the
+came first; a prediction written after the result is not one. Nothing in H22 trains, so here the
 rule is: committed before the first GPU run (step 0's parity check, check 4).
 
 - **Written:** 2026-11-26, by Siddesh (structure); the predicted values are Siddesh's to fill in
@@ -62,7 +62,7 @@ Every NAVSIM row (P1–P7) carries the A mark: the selectors were calibrated on 
 
 ## Selection
 
-Nothing is selected in H21: the weights, selectors and settings are the authors' release, used as
+Nothing is selected in H22: the weights, selectors and settings are the authors' release, used as
 shipped (`navsim_v2/scripts/release_environment.sh`). The authors chose them against navtest,
 which is why every NAVSIM number is marked; the gate's other benchmarks are untouched by that
 choice and report it.

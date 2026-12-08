@@ -1,4 +1,4 @@
-# H21 check 2 — ActWorld's copy of Drive-JEPA against the Drive-JEPA commit paddock pins
+# H22 check 2 — ActWorld's copy of Drive-JEPA against the Drive-JEPA commit paddock pins
 
 **Date:** 2026-11-26. **Compared:** ActWorld-JEPA `19616302fda4809c1aa11f4cb65920e077743bd9`, `navsim_v2/`, against
 Drive-JEPA `e21f474` (paddock's `repos.yaml` pin), `navsim_v2/`, both clean (no paddock patches). The full diffs are
@@ -29,7 +29,7 @@ No other file in the agent differs.
 
 | File | Change | Effect |
 |---|---|---|
-| `navsim/evaluate/pdm_score.py` | after NAVSIM's human filter sets a sub-score to 1, the aggregate columns (`multiplicative_metrics_prod`, `weighted_metrics`) are recomputed from the filtered sub-scores ("mirrors the upstream NAVSIM fix for Issue #151") | **Changes scores, not plans.** Paddock scores NAVSIM with Drive-JEPA's devkit, without this fix; ActWorld's `run_navtest.sh` scores with it. The same plans can score differently under the two (argued; H21.r1 measures it) |
+| `navsim/evaluate/pdm_score.py` | after NAVSIM's human filter sets a sub-score to 1, the aggregate columns (`multiplicative_metrics_prod`, `weighted_metrics`) are recomputed from the filtered sub-scores ("mirrors the upstream NAVSIM fix for Issue #151") | **Changes scores, not plans.** Paddock scores NAVSIM with Drive-JEPA's devkit, without this fix; ActWorld's `run_navtest.sh` scores with it. The same plans can score differently under the two (argued; H22.r1 measures it) |
 | `navsim/common/dataloader.py` | optional manifest-authenticated loading for training; a sensor-availability filter that drops scenes whose blobs are missing | No for navtest with every blob present (argued) |
 | `navsim/common/dataclasses.py` | an optional blob loader for cameras and lidar | No: unused by evaluation (proof) |
 | `navsim/planning/script/run_pdm_score_sequential.py` | hands the agent the scene token for selector diagnostics when `ACTWORLD_SELECTOR_DIAGNOSTICS_DIR` is set | No (proof) |

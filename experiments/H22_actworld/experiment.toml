@@ -1,10 +1,10 @@
-# H21 -- ActWorld-JEPA's plan-conditioned reranker, put on top of released Drive-JEPA unchanged. Owner Siddesh.
+# H22 -- ActWorld-JEPA's plan-conditioned reranker, put on top of released Drive-JEPA unchanged. Owner Siddesh.
 # Sources: the checks' reports and the runs' outputs are off-repo at the training site, listed with bytes and sha256 in
 # POINTERS.md; the scripts that made them are in scripts/. Numbers are copied, never re-derived.
 # The rules for every field are in docs/experiments.md; src/gallops/experiments.py validates them.
 
 schema = 1
-id = "H21"
+id = "H22"
 title = "ActWorld-JEPA's plan-conditioned reranker on released Drive-JEPA"
 short = "ActWorld reranker on released DJ"
 track = "hypothesis"
@@ -13,8 +13,9 @@ owner = "Siddesh"
 # this record reports beside navtest; the registry has one NAVSIM benchmark.
 benchmarks = ["navsim", "kitscenes", "nuscenes", "neuroncap", "bench2drive", "alpasim"]
 started = 2026-11-26
-status = "running"
-verdict = "none"
+ended = 2026-12-08
+status = "done"
+verdict = "inconclusive"
 question = """Does ActWorld's plan-conditioned future prediction and bounded score correction (R3) improve released \
 Drive-JEPA's pick, with and without momentum, open and closed loop? ActWorld-JEPA (arXiv 2611.16579) keeps Drive-JEPA's \
 encoder, 32 proposals and scorer frozen and adds a small world model that predicts each proposal's future and corrects \
@@ -24,18 +25,19 @@ hypothesis = """On the released Drive-JEPA base, ActWorld's reranker with its th
 than the base's own score (arm D), and keeps that gain when momentum-aware selection is on (A+m against D+m, the queue's \
 existing baselines). The sizes, and what would refute it, are in PREDICTIONS.md; step 0 only proves the adapter is \
 wired correctly."""
-predictions = "experiments/H21_actworld/PREDICTIONS.md"
-narrative = "experiments/H21_actworld/README.md"
+predictions = "experiments/H22_actworld/PREDICTIONS.md"
+narrative = "experiments/H22_actworld/README.md"
+learned = "ActWorld's plan-conditioned reranker on frozen released Drive-JEPA gives about 3 % lower open-loop path error (KITScenes ADE 2.517 to 2.443 m, nuScenes L2 2.431 to 2.352 m, both gate GAINs) but no closed-loop gain: AlpaSim's 30 scenes -0.008 (t -0.24), neuroNCAP's 200 official samples -0.065 on the 0-5 score (t -0.93 on scenario pairs, -0.99 on scenes), worst on side crashes (-0.33), so both rules written before the runs failed; and the paper's NAVSIM v2 91.6 is mostly momentum (its released script scores 88.1 here, paddock with momentum fed 90.7). The closed-loop sets are modest (MDE 0.10 of AlpaSim's scene score, 0.21 of neuroNCAP's), so effects smaller than that are not ruled out, and the gate itself ended HOLD, not FAIL."
 parents = []
 external = [
   "The weights are not trained here: actworld_navsim_v2.ckpt and the three navtest selectors (factor005.pkl, strict_variant_selector.pkl, multicomponent_gate_selector.pkl) are the authors' release on Hugging Face (shengkaizhang/ActWorld-JEPA); POINTERS.md lists them with bytes and sha256. Nothing in step 0 trains.",
   "The selectors were calibrated on navtest by the authors (upstream's loader accepts only selector files that declare navtrain fitting, but the deployment settings were chosen against navtest), so every NAVSIM number in this record carries paddock's A mark, recorded here as the flags adapted and selected-on-report.",
-  "The paddock adapter is on paddock branch actworld-adapter (model actworld); upstream code is ActWorld-JEPA (adept-thu/ActWorld-JEPA) at 19616302, its navsim_v2/ tree.",
+  "The paddock adapter is on paddock branch actworld-adapter (model actworld; pushed, no PR); step 1 ran it at 9ace6b50; upstream code is ActWorld-JEPA (adept-thu/ActWorld-JEPA) at 19616302, its navsim_v2/ tree.",
   "The checks' reports and the runs' outputs sit off-repo at the training site; POINTERS.md lists them with bytes and sha256.",
 ]
 
 [[runs]]
-id = "H21.r1"
+id = "H22.r1"
 label = "Reproduction: full navtest, ActWorld with the released settings (reranker on, momentum off), through paddock and through the authors' own run_navtest.sh"
 started = 2026-11-26
 ended = 2026-11-26
@@ -45,7 +47,7 @@ frozen = ["everything: released Drive-JEPA (sha256 740335c8...) and the authors'
 notes = "Nothing trained. Paddock: model actworld at paddock commit f9f43992 (branch actworld-adapter), ActWorld-JEPA 19616302 + paddock patch 0001, run 20261125T211525-7c6b83, 34 chunks of 4 logs, 4 scorer workers, one node, 16,511 s; momentum off by a site override (DRIVEJEPA_MOMENTUM=off), so the run is stored valid: false; in paddock's standard navtest mode momentum is never fed either way (0 of 12,146 plans fed). Upstream: navsim_v2/run_navtest.sh at 19616302, unchanged, run through scripts/upstream_wrapper/sitecustomize.py (supplies the checkpoint's two missing fields in memory, as the adapter does; the file keeps its sha256; also dumps each plan) with worker=single_machine_thread_pool, 2 workers, on the same checkout (with patch 0001: mmcv's compiled kernel has no code for this card). Replay: upstream's 12,146 plans scored by paddock's scorer (Drive-JEPA's devkit e21f474 + paddock patches, run_pdm_score_sequential.py, agent paddock_replay). EPDMS (human filter) is H18's recombination (experiments/H18_fact_scorer_navsim_lead/scripts/run3a/build/navtest_table.py) on each CSV; the CSV score mean is paddock's own figure (paddock.results.ingest.navsim). Every number is on all 12,146 navtest scenes, none failed."
 
   [runs.code]
-  as_run = ["experiments/H21_actworld/scripts/"]
+  as_run = ["experiments/H22_actworld/scripts/"]
 
   [runs.code.upstream]
   repo = "ActWorld-JEPA (adept-thu/ActWorld-JEPA), navsim_v2/"
@@ -80,7 +82,6 @@ notes = "Nothing trained. Paddock: model actworld at paddock commit f9f43992 (br
   better = "higher"
   strength = "moderate"
   flags = ["adapted", "selected-on-report", "open-loop"]
-  headline = true
   note = "the authors publish 91.6 for this model and split. The baseline is H18's released Drive-JEPA run (another run, another day, the same scorer and recombination), so the +0.14 is not paired. Sub-scores NC .986 DAC .985 DDC .991 TLC .998 EP .890 TTC .981 LK .974 HC .979 EC .489. CSV score mean 84.57. The final pick differs from the base pick on 13.4 % of scenes (gain selector accepted 6.6 %); refinement moves the driven plan by median 3.3 mm, mean 9.7 cm, p95 0.45 m, max 6.29 m."
   source = "paddock run 20261125T211525-7c6b83 scores.csv and the node's pick log (POINTERS.md), through navtest_table.py"
 
@@ -115,34 +116,34 @@ notes = "Nothing trained. Paddock: model actworld at paddock commit f9f43992 (br
   source = "replay CSV 2026.11.26.09.34.21.csv and check5_compare.json from scripts/check5_compare.py (POINTERS.md)"
 
 [[runs]]
-id = "H21.r2"
-label = "Diagnostic: the legacy critic (actworld_critic_variant=legacy, stage actor, everything else as H21.r1), through paddock and run_navtest.sh. Not runnable with the released selectors"
+id = "H22.r2"
+label = "Diagnostic: the legacy critic (actworld_critic_variant=legacy, stage actor, everything else as H22.r1), through paddock and run_navtest.sh. Not runnable with the released selectors"
 started = 2026-11-30
 ended = 2026-11-30
 start_from = "released"
 trained = []
-frozen = ["everything, as H21.r1"]
-notes = "Siddesh's diagnostic of 30 Nov: if legacy landed within ~1 point of 91.6, gate legacy; otherwise keep f2. Result: legacy cannot run as specified, so f2 stays. Paddock: model actworld at commit 6d1fbf5d (adds ACTWORLD_CRITIC_VARIANT; the supplied checkpoint fields follow it). The checkpoint loads under legacy (upstream reads a missing variant as legacy; no stage check for legacy). paddock verify passes the load checks, then fails policy.returns_trajectory on the first sample, inside upstream's ActWorldJEPAAgent.forward: KeyError gain selector missing predictions: ['actworld_residual_logits']. The released gain selector (factor005.pkl) reads the F2 critic's residual logits, which the legacy critic does not produce, so legacy plus the release's selectors fails in upstream's own code before any plan. The full runs (paddock, then upstream run_navtest.sh with agent.config.actworld_critic_variant=legacy appended, which Hydra applies over the script's own f2 override; wrapper with H21_ACTWORLD_VARIANT=legacy) were staged and not started; the 50-scene smoke run was stopped. Legacy without the selectors is another pipeline, which the paper does not report, so it would not answer the question; not run, ~6 GPU hours, Siddesh's call. Also found: the authors' docs use 'legacy' for the human-filter aggregation, not the critic (docs/EVALUATION_PROTOCOLS.md: the frozen predictions scored 88.1771 under the old aggregation and 91.59 after the #151 correction, over 11,989 valid scenes). H21.r1's upstream run already applies that correction (its per-scene scores recompute from its columns to 2e-16), so r1's 88.05 is the corrected figure. Our plans sit ~3.5 points under theirs under both definitions (84.74 under paddock's uncorrected scorer, 88.05 corrected). Aggregation does not explain the gap; nor does the scene count (dropping 157 zero-scoring scenes would add ~1.2). EC (two-frame) is binary per scene, 0 on 5,146 of the 10,040 scenes where it is defined (mean .487; released Drive-JEPA .478); with EC weighted 0 the same plans would score 92.75. The authors publish no sub-scores, so where their plans differ is not known."
+frozen = ["everything, as H22.r1"]
+notes = "Siddesh's diagnostic of 30 Nov: if legacy landed within ~1 point of 91.6, gate legacy; otherwise keep f2. Result: legacy cannot run as specified, so f2 stays. Paddock: model actworld at commit 6d1fbf5d (adds ACTWORLD_CRITIC_VARIANT; the supplied checkpoint fields follow it). The checkpoint loads under legacy (upstream reads a missing variant as legacy; no stage check for legacy). paddock verify passes the load checks, then fails policy.returns_trajectory on the first sample, inside upstream's ActWorldJEPAAgent.forward: KeyError gain selector missing predictions: ['actworld_residual_logits']. The released gain selector (factor005.pkl) reads the F2 critic's residual logits, which the legacy critic does not produce, so legacy plus the release's selectors fails in upstream's own code before any plan. The full runs (paddock, then upstream run_navtest.sh with agent.config.actworld_critic_variant=legacy appended, which Hydra applies over the script's own f2 override; wrapper with H21_ACTWORLD_VARIANT=legacy) were staged and not started; the 50-scene smoke run was stopped. Legacy without the selectors is another pipeline, which the paper does not report, so it would not answer the question; not run, ~6 GPU hours, Siddesh's call. Also found: the authors' docs use 'legacy' for the human-filter aggregation, not the critic (docs/EVALUATION_PROTOCOLS.md: the frozen predictions scored 88.1771 under the old aggregation and 91.59 after the #151 correction, over 11,989 valid scenes). H22.r1's upstream run already applies that correction (its per-scene scores recompute from its columns to 2e-16), so r1's 88.05 is the corrected figure. Our plans sit ~3.5 points under theirs under both definitions (84.74 under paddock's uncorrected scorer, 88.05 corrected). Aggregation does not explain the gap; nor does the scene count (dropping 157 zero-scoring scenes would add ~1.2). EC (two-frame) is binary per scene, 0 on 5,146 of the 10,040 scenes where it is defined (mean .487; released Drive-JEPA .478); with EC weighted 0 the same plans would score 92.75. The authors publish no sub-scores, so where their plans differ is not known."
 
   [runs.code]
-  as_run = ["experiments/H21_actworld/scripts/"]
+  as_run = ["experiments/H22_actworld/scripts/"]
 
   [runs.code.upstream]
   repo = "ActWorld-JEPA (adept-thu/ActWorld-JEPA), navsim_v2/"
   commit = "19616302"
 
 [[runs]]
-id = "H21.r3"
-label = "Diagnostic: H21.r1's model and settings, full navtest in paddock's streamed mode (PADDOCK_NAVSIM_STREAMED=1, momentum on and fed)"
+id = "H22.r3"
+label = "Diagnostic: H22.r1's model and settings, full navtest in paddock's streamed mode (PADDOCK_NAVSIM_STREAMED=1, momentum on and fed)"
 started = 2026-12-01
 ended = 2026-12-01
 start_from = "released"
 trained = []
-frozen = ["everything, as H21.r1"]
+frozen = ["everything, as H22.r1"]
 notes = "Siddesh's item 2 of 30 Nov: test 1 found that only extended comfort (EC) could close the gap to 91.59 on its own, so this full navtest run uses sequential evaluation. Paddock: model actworld at commit 6d1fbf5d (branch actworld-adapter, pushed), f2 critic, released settings, momentum on as declared; run 20261130T185045-7fb9fa, 34 chunks of up to 4 logs, one node, 19,133 s (the first node start timed out under disk contention; paddock's retry started it). Site override ACTWORLD_PICK_LOG only (pick log), so the run is stored valid: false. Streamed: momentum fed on 10,040 of 12,146 frames, each with a frame of the same log planned 0.45-0.55 s before; 2,106 unfed, the same count as the scenes where EC is undefined. Picks: final pick differs from the base on 1,562 (12.9 %), gain selector accepted 655 (5.4 %). Paired with r1 (same plans' model, standard mode): per-scene EPDMS up on 3,555, down on 1,032, unchanged on 7,559, mean +2.80. EC on its 10,040 scenes: 0 to 1 on 3,155, 1 to 0 on 117, 1 stays 1 on 4,795, 0 stays 0 on 1,973. Moving one term at a time from r1's values to r3's: EC +3.02, EP -0.35, DAC -0.19, NC -0.04, TTC -0.03, the rest within 0.03. Drive-JEPA streamed in paddock's docs (run 20261111T052813-8f96dd, paddock df8e3556, not this commit): CSV score column .870, EC .784, EP .882; r3: CSV score column 87.28, EC .792, EP .883. That run's per-scene CSV is not on this machine, so its human-filtered EPDMS is not recomputed here."
 
   [runs.code]
-  as_run = ["experiments/H21_actworld/scripts/"]
+  as_run = ["experiments/H22_actworld/scripts/"]
 
   [runs.code.upstream]
   repo = "ActWorld-JEPA (adept-thu/ActWorld-JEPA), navsim_v2/"
@@ -162,7 +163,7 @@ notes = "Siddesh's item 2 of 30 Nov: test 1 found that only extended comfort (EC
   subset = "paddock, released settings, streamed (momentum fed)"
   n = 12146
   unit = "scene"
-  baseline = "H21.r1, the same model in paddock's standard mode (momentum never fed), paired per scene"
+  baseline = "H22.r1, the same model in paddock's standard mode (momentum never fed), paired per scene"
   baseline_value = "87.92"
   value = "90.72"
   better = "higher"
@@ -172,68 +173,401 @@ notes = "Siddesh's item 2 of 30 Nov: test 1 found that only extended comfort (EC
   source = "paddock run 20261130T185045-7fb9fa scores.csv and pick log picks_streamed_full.jsonl (POINTERS.md), through navtest_table.py"
 
 [[runs]]
-id = "H21.r6"
+id = "H22.step1"
+label = "Step 1: the four arms (D+m, D, A+m, A) through the gate, --tier all, paddock 9ace6b50. The checkpoint judged is A+m, ActWorld at its released settings with momentum on, paired against D+m"
+started = 2026-12-01
+ended = 2026-12-06
+start_from = "released"
+trained = []
+frozen = ["everything: released Drive-JEPA (D arms) and ActWorld's release on it (A arms), at their paddock model.yaml defaults; the D and A arms set DRIVEJEPA_MOMENTUM=off"]
+notes = "Four queue jobs, all --tier all at paddock 9ace6b50 (branch actworld-adapter, pushed): D+m drivejepa --baseline 20261130T202918-siddesh-b4f0; D drivejepa --env DRIVEJEPA_MOMENTUM=off 20261130T202921-siddesh-c6b6; A+m actworld --baseline 20261130T232252-siddesh-9f42; A actworld --env DRIVEJEPA_MOMENTUM=off 20261130T232254-siddesh-4ea5. D+m is a fresh baseline at the A arms' commit (Siddesh, 30 Nov), because paddock 45008a0f changes Drive-JEPA's KITScenes inputs since the queue's October baselines. The queue paired D with D+m and A with A+m itself; the cross-model pairs D+m to A+m and D to A are gate.toml, checked with tools.gate check on 6 Dec (step1/gate_check.txt). Bench2Drive first failed in every arm (the queue's Bench2Drive clone lacked paddock's patch 0003) and was retried once the patch was in; D's AlpaSim run lost one scene to the bridge's 60 s start limit and was rerun as the AlpaSim-only job 20261206T051223-siddesh-55ac (10 of 10). Every subset finished in every arm. Interaction (A+m - D+m) - (A - D), scripts/interaction.py on the four runs: none detected on any benchmark (open loop exactly 0, since momentum is never fed there; neuroNCAP -0.037 t -1.11, AlpaSim +0.101 t +1.44, Bench2Drive +15.3 t +0.54). Unattended stages by scripts/step1/b2d_watcher.sh."
+
+  [runs.code]
+  as_run = ["experiments/H22_actworld/scripts/step1/"]
+
+  [runs.code.upstream]
+  repo = "ActWorld-JEPA (adept-thu/ActWorld-JEPA), navsim_v2/"
+  commit = "19616302"
+
+  [runs.checkpoint]
+  model = "actworld"
+  file = "actworld_navsim_v2.ckpt"
+  weights_sha256 = "10f8652dde2e7b1d8b3899a63d7a4dfb0d96c5dc5afa9cd2a5face3dc065d319"
+  location = "{weights}/actworld/"
+  sidecar = false
+  shipped_as = "the authors' Hugging Face release (shengkaizhang/ActWorld-JEPA), the same file as H22.r1; its three selectors and released Drive-JEPA (the base it loads) are the other members"
+  members = [
+    "10f8652dde2e7b1d8b3899a63d7a4dfb0d96c5dc5afa9cd2a5face3dc065d319  actworld_navsim_v2.ckpt",
+    "c7fc59cce723c466258786b37cef24f9690c6f0d65062dc2b6938d87dbfc55bd  factor005.pkl",
+    "57952fda90142b2ac037318ead0bd0c6a32a2d388ddebdb33e8deae53fa82526  strict_variant_selector.pkl",
+    "4fdb2757bde6b29eb3a893168c4c0d7f14834709d6759ab407332aaf9484fc55  multicomponent_gate_selector.pkl",
+    "740335c800e248598949c2f3c70700da79fe52f5fdc282b887d08fe112d30d05  drive_jepa_perception_based_agent_vitl_v2.ckpt",
+  ]
+
+  [[runs.data]]
+  dataset = "kitscenes"
+  split = "val"
+  role = "eval"
+  n = 186
+  unit = "keyframes"
+  note = "the gate's KITScenes subset, 117 scenes (37 keyframes in places of the training data are left out of the verdict, as the gate does)"
+
+  [[runs.data]]
+  dataset = "nuscenes"
+  split = "val"
+  role = "eval"
+  n = 1000
+  unit = "samples"
+  note = "the gate's nuScenes subset (PADDOCK_NUSCENES_SAMPLES), 143 clusters"
+
+  [[runs.data]]
+  dataset = "navsim"
+  split = "navtest"
+  role = "eval"
+  n = 1018
+  unit = "scenes"
+  note = "the gate's NAVSIM subset, 126 logs"
+
+  [[runs.data]]
+  dataset = "neuroncap"
+  split = "official"
+  role = "eval"
+  n = 15
+  unit = "samples"
+  note = "the gate's neuroNCAP subset, 15 scenario-scene pairs, one run each (neuroncap_quick: 3)"
+
+  [[runs.data]]
+  dataset = "bench2drive"
+  split = "gate"
+  role = "eval"
+  n = 7
+  unit = "routes"
+  note = "the gate's Bench2Drive subset (bench2drive_quick: 1 route)"
+
+  [[runs.data]]
+  dataset = "alpasim"
+  split = "gate"
+  role = "eval"
+  n = 10
+  unit = "scenes"
+  note = "the gate's ten AlpaSim scenes (alpasim_quick: 1)"
+
+  [[runs.results]]
+  bench = "kitscenes"
+  metric = "ADE (m)"
+  subset = "the gate's KITScenes subset, momentum on"
+  n = 186
+  unit = "keyframe"
+  baseline = "D+m, drivejepa:20261201T004858-d4e371, paired per keyframe"
+  baseline_value = "2.517"
+  value = "2.443"
+  better = "lower"
+  strength = "moderate"
+  se = "0.034"
+  t = "2.15"
+  flags = ["open-loop"]
+  note = "gate GAIN, t clustered on 117 scenes, MDE 0.097. D to A is the same to the last digit: momentum is never fed in open loop. PDM terms NEUTRAL."
+  source = "step1/gate_check.txt (tools.gate check on gate.toml), POINTERS.md"
+
+  [[runs.results]]
+  bench = "nuscenes"
+  metric = "L2 avg (m)"
+  subset = "the gate's nuScenes subset, momentum on"
+  n = 1000
+  unit = "sample"
+  baseline = "D+m, drivejepa:20261130T211213-46948f, paired per sample"
+  baseline_value = "2.431"
+  value = "2.352"
+  better = "lower"
+  strength = "moderate"
+  se = "0.018"
+  t = "4.56"
+  flags = ["open-loop"]
+  note = "gate GAIN, t clustered on 143 units, MDE 0.049; collision rate 0.021 to 0.017 (GAIN), PDM EP GAIN. D to A the same."
+  source = "step1/gate_check.txt (tools.gate check on gate.toml), POINTERS.md"
+
+  [[runs.results]]
+  bench = "navsim"
+  metric = "EPDMS"
+  subset = "the gate's NAVSIM subset, momentum on"
+  n = 1018
+  unit = "scene"
+  baseline = "D+m, drivejepa:20261130T203116-f1e39f, paired per scene"
+  baseline_value = "0.857"
+  value = "0.857"
+  better = "higher"
+  strength = "moderate"
+  se = "0.002"
+  t = "-0.34"
+  flags = ["adapted", "selected-on-report", "open-loop"]
+  note = "gate NEUTRAL (-0.0007), t clustered on 126 logs, MDE 0.006; the gate's standard mode never feeds momentum"
+  source = "step1/gate_check.txt (tools.gate check on gate.toml), POINTERS.md"
+
+  [[runs.gate]]
+  date = 2026-12-06
+  tier = "all"
+  baseline = "D+m: drivejepa --baseline job 20261130T202918-siddesh-b4f0, the same paddock commit, through gate.toml (tools.gate check), since the queue pairs a candidate only with its own model's baselines"
+  paddock_commit = "9ace6b507a2bb4ccb72e3808de86e3400b90400f"
+  manifest = "experiments/H22_actworld/gate.toml"
+  verdict = "HOLD"
+  note = "Overall HOLD from tools.gate check on gate.toml (D+m to A+m and D to A, every subset). Nothing regressed; KITScenes and nuScenes GAIN (both cross-model pairs); NAVSIM, neuroNCAP and Bench2Drive NEUTRAL; AlpaSim CONFIG DIFFERS, as every cross-model AlpaSim pair is (the two models' model.yaml env differs), so no closed-loop pair that may ship gained. D to A: neuroNCAP 3.648 to 3.755 (t +0.33), Bench2Drive 49.6 to 55.0 (t +0.28), AlpaSim 0.486 to 0.416 (t -1.58), the open-loop pairs as D+m to A+m. The queue's own verdict for A (against A+m) is also HOLD."
+
+    [[runs.gate.pairs]]
+    bench = "kitscenes"
+    metric = "ade"
+    baseline = "2.517"
+    candidate = "2.443"
+    t = "2.15"
+    mde = "0.097"
+    units = 117
+    verdict = "GAIN"
+
+    [[runs.gate.pairs]]
+    bench = "nuscenes"
+    metric = "l2_avg"
+    baseline = "2.431"
+    candidate = "2.352"
+    t = "4.56"
+    mde = "0.049"
+    units = 143
+    verdict = "GAIN"
+
+    [[runs.gate.pairs]]
+    bench = "navsim"
+    metric = "epdms"
+    baseline = "0.857"
+    candidate = "0.857"
+    t = "-0.34"
+    mde = "0.006"
+    units = 126
+    verdict = "NEUTRAL"
+
+    [[runs.gate.pairs]]
+    bench = "neuroncap"
+    metric = "ncap_score"
+    baseline = "3.679"
+    candidate = "3.750"
+    t = "0.23"
+    mde = "0.917"
+    units = 15
+    verdict = "NEUTRAL"
+
+    [[runs.gate.pairs]]
+    bench = "bench2drive"
+    metric = "driving_score"
+    baseline = "51.76"
+    candidate = "72.53"
+    t = "1.68"
+    mde = "41.53"
+    units = 7
+    verdict = "NEUTRAL"
+
+    [[runs.gate.pairs]]
+    bench = "alpasim"
+    metric = "scene_score"
+    baseline = "0.498"
+    candidate = "0.529"
+    t = "1.13"
+    mde = "0.089"
+    units = 10
+    verdict = "CONFIG DIFFERS"
+
+[[runs]]
+id = "H22.r4"
+label = "Step 2: D+m (drivejepa, momentum on), AlpaSim 30 scenes"
+started = 2026-12-06
+ended = 2026-12-06
+start_from = "released"
+trained = []
+frozen = ["everything: drivejepa at its paddock model.yaml defaults (momentum on), as released"]
+notes = "H22 step 2 (D+m, the baseline arm). Paddock: model drivejepa at commit 9ace6b50 (its own clone, step2/paddock at the training site), its model.yaml defaults (momentum on); site config step2/paddock_alpasim.toml (the queue's live config through tools.gate.smoke_config; runs root step2/runs). `paddock run --bench alpasim` on public_2601_30scenes, run 20261206T180744-538ed6. Attempt 1 ended with exit 1 when the docker compose deployment for scene clipgt-6725df2d failed; attempt 2 resumed the same run and finished all 30 (23:45 UTC). Driven unattended by scripts/step2/run_step2.sh against the rule of 03b9a1f."
+
+  [runs.code]
+  as_run = ["experiments/H22_actworld/scripts/step2/"]
+
+  [runs.checkpoint]
+  model = "drivejepa"
+  file = "drive_jepa_perception_based_agent_vitl_v2.ckpt"
+  weights_sha256 = "740335c800e248598949c2f3c70700da79fe52f5fdc282b887d08fe112d30d05"
+  location = "{data.navsim.exp}/Drive-JEPA-cache/"
+  sidecar = false
+  shipped_as = "released Drive-JEPA (paddock's DRIVEJEPA_CHECKPOINT), the base ActWorld's file carries bit for bit (check 1)"
+  members = ["740335c800e248598949c2f3c70700da79fe52f5fdc282b887d08fe112d30d05  drive_jepa_perception_based_agent_vitl_v2.ckpt"]
+
+  [[runs.data]]
+  dataset = "alpasim"
+  split = "public_2601_30scenes"
+  role = "eval"
+  n = 30
+  unit = "scenes"
+  note = "paddock's src/paddock/adapters/benchmarks/alpasim/scenes/public_2601_30scenes.yaml at 9ace6b50; ten of them are the gate's ten"
+
+  [[runs.results]]
+  bench = "alpasim"
+  metric = "scene_score"
+  subset = "public_2601_30scenes, momentum on"
+  n = 30
+  unit = "scene"
+  value = "0.5707"
+  better = "higher"
+  strength = "moderate"
+  note = "at-fault collision rate 0.100, offroad 0.100, progress 0.550; D+m, the baseline of H22.r5"
+  source = "paddock run 20261206T180744-538ed6 samples.jsonl, through step2/analyze.py (compare_alpasim.txt), POINTERS.md"
+
+[[runs]]
+id = "H22.r5"
+label = "Step 2: A+m (actworld, momentum on), AlpaSim 30 scenes"
+started = 2026-12-06
+ended = 2026-12-07
+start_from = "released"
+trained = []
+frozen = ["everything: actworld at its paddock model.yaml defaults (momentum on), as released"]
+notes = "H22 step 2 (A+m, the candidate arm). Paddock: model actworld at commit 9ace6b50 (its own clone, step2/paddock at the training site), its model.yaml defaults (momentum on); site config step2/paddock_alpasim.toml (runs root step2/runs; ACTWORLD_PICK_LOG on). `paddock run --bench alpasim` on public_2601_30scenes, run 20261206T235045-d81010, finished on attempt 1 (02:01 UTC on 7 Dec). Driven unattended by scripts/step2/run_step2.sh against the rule of 03b9a1f."
+
+  [runs.code]
+  as_run = ["experiments/H22_actworld/scripts/step2/"]
+
+  [runs.code.upstream]
+  repo = "ActWorld-JEPA (adept-thu/ActWorld-JEPA), navsim_v2/"
+  commit = "19616302"
+
+  [runs.checkpoint]
+  model = "actworld"
+  file = "actworld_navsim_v2.ckpt"
+  weights_sha256 = "10f8652dde2e7b1d8b3899a63d7a4dfb0d96c5dc5afa9cd2a5face3dc065d319"
+  location = "{weights}/actworld/"
+  sidecar = false
+  shipped_as = "the authors' Hugging Face release (shengkaizhang/ActWorld-JEPA), the same file as H22.r1; its three selectors and released Drive-JEPA (the base it loads) are the other members"
+  members = [
+    "10f8652dde2e7b1d8b3899a63d7a4dfb0d96c5dc5afa9cd2a5face3dc065d319  actworld_navsim_v2.ckpt",
+    "c7fc59cce723c466258786b37cef24f9690c6f0d65062dc2b6938d87dbfc55bd  factor005.pkl",
+    "57952fda90142b2ac037318ead0bd0c6a32a2d388ddebdb33e8deae53fa82526  strict_variant_selector.pkl",
+    "4fdb2757bde6b29eb3a893168c4c0d7f14834709d6759ab407332aaf9484fc55  multicomponent_gate_selector.pkl",
+    "740335c800e248598949c2f3c70700da79fe52f5fdc282b887d08fe112d30d05  drive_jepa_perception_based_agent_vitl_v2.ckpt",
+  ]
+
+  [[runs.data]]
+  dataset = "alpasim"
+  split = "public_2601_30scenes"
+  role = "eval"
+  n = 30
+  unit = "scenes"
+  note = "paddock's src/paddock/adapters/benchmarks/alpasim/scenes/public_2601_30scenes.yaml at 9ace6b50; ten of them are the gate's ten"
+
+  [[runs.results]]
+  bench = "alpasim"
+  metric = "scene_score"
+  subset = "public_2601_30scenes, momentum on"
+  n = 30
+  unit = "scene"
+  baseline = "H22.r4, D+m (drivejepa, momentum on), paired per scene"
+  baseline_value = "0.5707"
+  value = "0.5624"
+  better = "higher"
+  strength = "moderate"
+  se = "0.035"
+  t = "-0.24"
+  note = "A+m - D+m -0.0082, t -0.235 clustered on 30 scenes (tools.gate compare: CONFIG DIFFERS, the cross-model env note; MDE 0.101); step-2 rule FAIL (needed mean >= +0.03, t >= 1.0, no scene below -0.3; worst scene 5f064b02 -0.81, best 01d503d4 +0.51). At-fault collision and offroad 0.100 both arms. Gate ten +0.032 (t 1.13, the gate's runs exactly), other twenty -0.028 (t -0.56). Final pick differs from the base pick on 77 of 1,170 plans (6.6 %)."
+  source = "paddock runs 20261206T180744-538ed6 and 20261206T235045-d81010, through step2/analyze.py (results.md, compare_alpasim.txt), POINTERS.md"
+
+[[runs]]
+id = "H22.r6"
 label = "Step 3: D+m (drivejepa, momentum on), neuroNCAP full official set"
 started = 2026-12-07
 ended = 2026-12-07
 start_from = "released"
 trained = []
 frozen = ["everything: drivejepa at its paddock model.yaml defaults (momentum on), as released"]
-notes = "H21 step 3 (D+m, the baseline arm). Paddock: model drivejepa at commit 9ace6b50 (paddock's own clone, step2/paddock at the training site), its model.yaml defaults (momentum on); site config step3/paddock_neuroncap.toml (the queue's live config through tools.gate.smoke_config: renderer port 8812, debug views off; runs root step3/runs). `paddock run --bench neuroncap --scene <the 14 official scenes> --runs 10`, run 20261207T064622-a9117d, finished on attempt 1. Driven unattended by run_step3.sh (step3/status, step3/results.md)."
+notes = "H22 step 3 (D+m, the baseline arm). Paddock: model drivejepa at commit 9ace6b50 (its own clone, step2/paddock at the training site), its model.yaml defaults (momentum on); site config step3/paddock_neuroncap.toml (the queue's live config through tools.gate.smoke_config: renderer port 8812, debug views off; runs root step3/runs). `paddock run --bench neuroncap --scene <the 14 official scenes> --runs 10`, run 20261207T064622-a9117d, finished on attempt 1 (06:46 to 12:24 UTC). Driven unattended by scripts/step3/run_step3.sh against the rule of 33400ab."
+
+  [runs.code]
+  as_run = ["experiments/H22_actworld/scripts/step3/"]
+
+  [runs.checkpoint]
+  model = "drivejepa"
+  file = "drive_jepa_perception_based_agent_vitl_v2.ckpt"
+  weights_sha256 = "740335c800e248598949c2f3c70700da79fe52f5fdc282b887d08fe112d30d05"
+  location = "{data.navsim.exp}/Drive-JEPA-cache/"
+  sidecar = false
+  shipped_as = "released Drive-JEPA (paddock's DRIVEJEPA_CHECKPOINT), the base ActWorld's file carries bit for bit (check 1)"
+  members = ["740335c800e248598949c2f3c70700da79fe52f5fdc282b887d08fe112d30d05  drive_jepa_perception_based_agent_vitl_v2.ckpt"]
 
   [[runs.data]]
-dataset = "neuroncap"
-split = "official"
-role = "eval"
-n = 200
-unit = "samples"
-note = "neuroNCAP official set: 20 scenario-scene pairs over 14 scenes (stationary 10, frontal 5, side 5), 10 runs each"
+  dataset = "neuroncap"
+  split = "official"
+  role = "eval"
+  n = 200
+  unit = "samples"
+  note = "neuroNCAP's official set (OFFICIAL_SET in paddock's neuroNCAP harness at 9ace6b50): 20 scenario-scene pairs over 14 scenes (stationary 10, frontal 5, side 5), 10 runs each"
 
   [[runs.results]]
-bench = "neuroncap"
-metric = "NCAP score (0-5)"
-subset = "official set, 20 pairs x 10 runs, momentum on"
-n = 200
-unit = "sample"
-value = "4.0635"
-better = "higher"
-strength = "moderate"
-flags = ["adapted"]
-note = "collision rate 0.270; D+m, the baseline of H21.r7"
-source = "paddock run 20261207T064622-a9117d samples.jsonl, through step3/analyze3.py"
+  bench = "neuroncap"
+  metric = "NCAP score (0-5)"
+  subset = "official set, 20 pairs x 10 runs, momentum on"
+  n = 200
+  unit = "sample"
+  value = "4.0635"
+  better = "higher"
+  strength = "moderate"
+  note = "collision rate 0.270; frontal 2.408, side 3.967, stationary 4.940; D+m, the baseline of H22.r7"
+  source = "paddock run 20261207T064622-a9117d samples.jsonl, through step3/analyze3.py, POINTERS.md"
 
 [[runs]]
-id = "H21.r7"
+id = "H22.r7"
 label = "Step 3: A+m (actworld, momentum on), neuroNCAP full official set"
 started = 2026-12-07
 ended = 2026-12-07
 start_from = "released"
 trained = []
 frozen = ["everything: actworld at its paddock model.yaml defaults (momentum on), as released"]
-notes = "H21 step 3 (A+m, the candidate arm). Paddock: model actworld at commit 9ace6b50 (paddock's own clone, step2/paddock at the training site), its model.yaml defaults (momentum on); site config step3/paddock_neuroncap.toml (the queue's live config through tools.gate.smoke_config: renderer port 8812, debug views off; runs root step3/runs; ACTWORLD_PICK_LOG on). `paddock run --bench neuroncap --scene <the 14 official scenes> --runs 10`, run 20261207T122458-b5cf2f, finished on attempt 1. Driven unattended by run_step3.sh (step3/status, step3/results.md)."
+notes = "H22 step 3 (A+m, the candidate arm). Paddock: model actworld at commit 9ace6b50 (its own clone, step2/paddock at the training site), its model.yaml defaults (momentum on); site config step3/paddock_neuroncap.toml (runs root step3/runs; ACTWORLD_PICK_LOG on). `paddock run --bench neuroncap --scene <the 14 official scenes> --runs 10`, run 20261207T122458-b5cf2f, finished on attempt 1 (12:24 to 17:05 UTC). Driven unattended by scripts/step3/run_step3.sh against the rule of 33400ab. The PDM terms of neuroNCAP were not computed in either arm (no drivable-area rasters under the step-3 runs root); the rule does not use them."
+
+  [runs.code]
+  as_run = ["experiments/H22_actworld/scripts/step3/"]
+
+  [runs.code.upstream]
+  repo = "ActWorld-JEPA (adept-thu/ActWorld-JEPA), navsim_v2/"
+  commit = "19616302"
+
+  [runs.checkpoint]
+  model = "actworld"
+  file = "actworld_navsim_v2.ckpt"
+  weights_sha256 = "10f8652dde2e7b1d8b3899a63d7a4dfb0d96c5dc5afa9cd2a5face3dc065d319"
+  location = "{weights}/actworld/"
+  sidecar = false
+  shipped_as = "the authors' Hugging Face release (shengkaizhang/ActWorld-JEPA), the same file as H22.r1; its three selectors and released Drive-JEPA (the base it loads) are the other members"
+  members = [
+    "10f8652dde2e7b1d8b3899a63d7a4dfb0d96c5dc5afa9cd2a5face3dc065d319  actworld_navsim_v2.ckpt",
+    "c7fc59cce723c466258786b37cef24f9690c6f0d65062dc2b6938d87dbfc55bd  factor005.pkl",
+    "57952fda90142b2ac037318ead0bd0c6a32a2d388ddebdb33e8deae53fa82526  strict_variant_selector.pkl",
+    "4fdb2757bde6b29eb3a893168c4c0d7f14834709d6759ab407332aaf9484fc55  multicomponent_gate_selector.pkl",
+    "740335c800e248598949c2f3c70700da79fe52f5fdc282b887d08fe112d30d05  drive_jepa_perception_based_agent_vitl_v2.ckpt",
+  ]
 
   [[runs.data]]
-dataset = "neuroncap"
-split = "official"
-role = "eval"
-n = 200
-unit = "samples"
-note = "neuroNCAP official set: 20 scenario-scene pairs over 14 scenes (stationary 10, frontal 5, side 5), 10 runs each"
+  dataset = "neuroncap"
+  split = "official"
+  role = "eval"
+  n = 200
+  unit = "samples"
+  note = "neuroNCAP's official set (OFFICIAL_SET in paddock's neuroNCAP harness at 9ace6b50): 20 scenario-scene pairs over 14 scenes (stationary 10, frontal 5, side 5), 10 runs each"
 
   [[runs.results]]
-bench = "neuroncap"
-metric = "NCAP score (0-5)"
-subset = "official set, 20 pairs x 10 runs, momentum on"
-n = 200
-unit = "sample"
-baseline = "H21.r6, D+m (drivejepa, momentum on), paired per sample"
-baseline_value = "4.0635"
-value = "3.9982"
-better = "higher"
-strength = "moderate"
-flags = ["adapted"]
-note = "A+m - D+m -0.0654, t -0.928 on 20 scenario-scene pairs (tools.gate compare), -0.991 on 14 scenes; step-3 rule FAIL. Collision rate D+m 0.270, A+m 0.280. Per type: frontal -0.012 (t -0.08); side -0.331 (t -1.79); stationary +0.040 (t +0.72). Final pick differs from the base pick on 8.1 % of 15214 plans."
-source = "paddock runs 20261207T064622-a9117d and 20261207T122458-b5cf2f, through step3/analyze3.py (analysis_neuroncap.md)"
+  bench = "neuroncap"
+  metric = "NCAP score (0-5)"
+  subset = "official set, 20 pairs x 10 runs, momentum on"
+  n = 200
+  unit = "sample"
+  baseline = "H22.r6, D+m (drivejepa, momentum on), paired per sample"
+  baseline_value = "4.0635"
+  value = "3.9982"
+  better = "higher"
+  strength = "moderate"
+  se = "0.070"
+  t = "-0.93"
+  headline = true
+  note = "A+m - D+m -0.0654, t -0.928 on 20 scenario-scene pairs (tools.gate compare: NEUTRAL, MDE 0.208), -0.991 on 14 scenes; step-3 rule FAIL (needed mean >= +0.15 and both t >= 1.5). Collision rate D+m 0.270, A+m 0.280. Per type: frontal -0.012 (t -0.08); side -0.331 (t -1.79, collisions 0.24 to 0.30; side-0108 5.0 to 4.0); stationary +0.040 (t +0.72). Final pick differs from the base pick on 1,228 of 15,214 plans (8.1 %). The larger of the two closed-loop tests, so the headline."
+  source = "paddock runs 20261207T064622-a9117d and 20261207T122458-b5cf2f, through step3/analyze3.py (analysis_neuroncap.md, compare_neuroncap.txt), POINTERS.md"
 
 [[checks]]
 name = "Check 1: is ActWorld's base bit-identical to released Drive-JEPA?"
@@ -246,14 +580,14 @@ source = "scripts/check1_base_identity.py; its report check1_base_identity.json 
 name = "Check 2: ActWorld's copy of Drive-JEPA against paddock's pin (e21f474)"
 date = 2026-11-26
 result = "No change to a plan at the released settings: calibrate_score's comfort weight is read from ACTWORLD_EC_SELECTION_WEIGHT, default 2.0, the same as upstream Drive-JEPA's hard-coded 2; the other agent changes are training-only, off by default, or kernel chunking. Two findings: ActWorld's devkit recomputes aggregates after NAVSIM's human filter (issue #151), so it scores the same plans differently from paddock's devkit; and its release command scores without momentum (run_pdm_score.py), and drives refined proposals (actor stage). Strength: proof from the code, except that no plan changes, which is argued until check 4."
-decided = "no patch to ActWorld's agent; H21.r1 compares the two scorers on the same plans if the reproductions differ"
+decided = "no patch to ActWorld's agent; H22.r1 compares the two scorers on the same plans if the reproductions differ"
 source = "checks/check2_code_diff.md; full diffs in POINTERS.md"
 
 [[checks]]
 name = "Check 3: adapter built, paddock verify"
 date = 2026-11-26
 result = "First FAIL, on the release: upstream's own restore (ActWorldJEPAAgent.initialize, which run_pdm_score.py calls) refuses actworld_navsim_v2.ckpt under the documented command (critic variant f2_base_residual, stage actor), because the published file holds only its state dict, without the actworld_critic_variant and actworld_training_stage fields training writes, so it reads as legacy. Its tensors load exactly under either variant (0 missing, 0 unexpected), but the variants score differently (F2: base logit + 0.05 tanh(residual); legacy: a gated fusion), and the selectors are F2's. With the two fields supplied in memory (Siddesh's decision of 26 Nov; no tensor changed, the file keeps its sha256): PASS, 9 of 9 contract checks. Strength: proof."
-decided = "the adapter supplies the two absent fields to ACTWORLD_CHECKPOINT at load, logs it and reports it in diagnostics(); upstream's run_navtest.sh gets the same through an in-memory wrapper (scripts/upstream_wrapper/); H21.r1 is the test of the fix; no issue opened with the authors yet"
+decided = "the adapter supplies the two absent fields to ACTWORLD_CHECKPOINT at load, logs it and reports it in diagnostics(); upstream's run_navtest.sh gets the same through an in-memory wrapper (scripts/upstream_wrapper/); H22.r1 is the test of the fix; no issue opened with the authors yet"
 source = "paddock verify logs verify.log (fail) and verify2.log (pass), POINTERS.md; actworld_agent.py:1317-1327, 1380-1400 at 19616302"
 
 [[checks]]
@@ -274,26 +608,40 @@ source = "scripts/momentum_parity.py; its report momentum_parity.json; paddock c
 name = "Test 1 (comfort lead): does two-frame extended comfort carry the gap between r1 (88.05) and the published 91.59?"
 date = 2026-12-01
 result = "The test as set (the authors' published v2 navtest predictions scored term by term against r1) could not be run: those predictions are not published. Hugging Face shengkaizhang/ActWorld-JEPA holds weights, selectors, manifest and the v1 bundle only; the GitHub release (navsim-v1-r383.1) holds the v1 bundle only; RELEASE_VERIFICATION.md says per-scene evaluation CSVs are excluded, and EVALUATION_PROTOCOLS.md gives only the aggregates (88.1771 legacy, 91.5900 corrected, 11,989 valid scenes), no per-term means. So no measured share of the gap per term exists. What was measured, on our side only (r1's upstream CSV, 12,146 scenes, as-scored 0.88054, recomputed from its columns to 2e-16): which single term could close the 3.54-point gap. Only EC can: it needs a mean of 0.842 on its 10,040 defined scenes (ours 0.487). EP alone would need 1.006 (impossible; all of EP at 1 gives 94% of the gap); TTC, LK, HC at 1 give 16%, 8%, 8%; NC, DAC, DDC, TLC at 1 give 13%, 22%, 17%, 3%. Drive-JEPA's own shift from standard to streamed navtest in paddock's docs (EC +0.306, EP -0.007) applied to r1 gives 0.9089, 80% of the gap. Our EC is binary and 0 on 5,146 of 10,040 scenes; ActWorld's run_navtest.sh scores without momentum (run_pdm_score.py), while its devkit has a sequential scorer that it does not call. Strength: argument, not measurement; the authors' per-term means are unknown, and their 157 excluded scenes are not modelled."
-decided = "EC treated as carrying most of the gap, so H21.r3 (full navtest, paddock streamed mode, momentum on) was run as the measurement; the issue draft asks the authors for their per-term means"
+decided = "EC treated as carrying most of the gap, so H22.r3 (full navtest, paddock streamed mode, momentum on) was run as the measurement; the issue draft asks the authors for their per-term means"
 source = "scripts/comfort_lead.py; its report comfort_lead.json (POINTERS.md); r1 upstream CSV (POINTERS.md); upstream docs/EVALUATION_PROTOCOLS.md and docs/RELEASE_VERIFICATION.md:64-65 at 19616302; paddock docs navsim.md, Drive-JEPA runs 20260902T173156-7e208f (standard) and 20261111T052813-8f96dd (streamed)"
+
+[[checks]]
+name = "Step 1 result: the four arms through the gate"
+date = 2026-12-06
+result = "HOLD (H22.step1's gate). Open loop, the reranker helps the path: KITScenes ADE 2.517 to 2.443 (t 2.15) and nuScenes L2 2.431 to 2.352 (t 4.56), GAIN in both cross-model pairs; NAVSIM's EPDMS unchanged (0.857, t -0.34). Closed loop, nothing decided: neuroNCAP's 15-pair subset 3.679 to 3.750 (t 0.23, MDE 0.92), Bench2Drive's 7 routes 51.8 to 72.5 (t 1.68, MDE 41.5), AlpaSim's ten 0.498 to 0.529 (t 1.13, CONFIG DIFFERS). No interaction between momentum and the reranker on any benchmark. Strength: the gate's own statistic on its subsets; the closed-loop subsets are too small to see an effect under their MDE."
+decided = "no rule had been set for step 1 (predictions none for it, Siddesh 30 Nov); step 2 tests the add-on on 30 AlpaSim scenes under a rule written first (03b9a1f)"
+source = "step1/gate_check.txt and interaction_*.json, the queue's verdict.json for the five jobs (POINTERS.md); scripts/interaction.py; gate.toml"
 
 [[checks]]
 name = "Step 2 rule, written before any step-2 run: is the add-on promising in closed loop on 30 AlpaSim scenes?"
 date = 2026-12-06
 result = "Not yet run. The rule, fixed before the runs: compare A+m (actworld, momentum on) with D+m (drivejepa, momentum on) on AlpaSim's 30-scene set (public_2601_30scenes), paired by scene, scene_score, with the scene-clustered standard error tools.gate compare uses. The add-on is promising if the mean of A+m minus D+m is at least +0.03 AND t is at least 1.0 AND no scene has A+m worse than D+m by more than 0.3. All three must hold; if either arm lost a scene, the comparison is incomplete and the rule is not applied. Only if it is promising does stage B run: neuroNCAP's standard full set, D+m then A+m, compared the same way (no rule set for it). Same-commit repeats on the queue's runs at 9ace6b50 scored identically on all 11 scene groups checked (spread 0.0), so a difference between arms here is not run-to-run noise. Strength: a rule, not a result."
-decided = "run D+m (H21.r4) then A+m (H21.r5) on the 30 scenes, unattended, with paddock at 9ace6b50, both models at their model.yaml defaults (momentum on); evaluate the rule automatically; stage B (H21.r6, H21.r7) only if it passes"
-source = "the driver script run_step2.sh, its status file and results.md (off-repo at the training site, to be listed in POINTERS.md with the runs); the scene list is paddock's src/paddock/adapters/benchmarks/alpasim/scenes/public_2601_30scenes.yaml at 9ace6b50"
+decided = "run D+m (H22.r4) then A+m (H22.r5) on the 30 scenes, unattended, with paddock at 9ace6b50, both models at their model.yaml defaults (momentum on); evaluate the rule automatically; stage B (H22.r6, H22.r7) only if it passes"
+source = "the driver script scripts/step2/run_step2.sh, its status file and results.md (POINTERS.md); the scene list is paddock's src/paddock/adapters/benchmarks/alpasim/scenes/public_2601_30scenes.yaml at 9ace6b50"
+
+[[checks]]
+name = "Step 2 result: is the add-on promising in closed loop on 30 AlpaSim scenes?"
+date = 2026-12-07
+result = "FAIL. A+m - D+m on public_2601_30scenes (30 scenes paired): mean -0.0082 (D+m 0.5707, A+m 0.5624), t -0.235 clustered on scenes (tools.gate compare, CONFIG DIFFERS: the cross-model env note), worst scene 5f064b02 -0.81; the rule needs mean >= +0.03, t >= 1.0 and no scene below -0.3, and fails all three. Reported, not ruled: the gate's ten +0.032 (t 1.13, identical to the gate's own runs at the same commit), the other twenty -0.028 (t -0.56); final pick differs from the base pick on 6.6 % of 1,170 plans. Stage B (neuroNCAP) therefore did not run under step 2. Strength: a pre-registered rule applied to a complete paired run."
+decided = "recorded by the step-2 driver against the rule committed in 03b9a1f; Siddesh then set step 3, neuroNCAP's full official set under its own rule (33400ab)"
+source = "scripts/step2/run_step2.sh and analyze.py; step2/results.md (with the correction of 7 Dec: analyze.py first counted 18 non-gate scenes, not 20), compare_alpasim.txt (POINTERS.md)"
 
 [[checks]]
 name = "Step 3 rule, written before any step-3 run: does ActWorld's reranker improve crash-test driving (neuroNCAP) on our Drive-JEPA?"
 date = 2026-12-07
 result = "Not yet run. The rule, fixed before the runs: compare A+m (actworld, momentum on) with D+m (drivejepa, momentum on) on neuroNCAP's full official set (20 scenario-scene pairs over 14 scenes, 10 runs each, 200 samples), paired by sample, metric ncap_score (0-5). The reranker improves crash-test driving if the mean of A+m minus D+m is at least +0.15 AND t is at least 1.5. Both must hold. t is tools.gate compare's (cluster-robust standard error over its neuroNCAP unit, the scenario-scene pair, 20 clusters); because the question names the scene as the cluster, t is also computed with the same formula clustered on the 14 scenes, and the rule passes only if both are at least 1.5 (the more conservative reading; the mean is the same under either). If either arm did not finish all 200 samples, the result is INCOMPLETE and the rule is not applied. Reported beside it, not part of the rule: collision rate per arm and its difference, and the result per scenario type (frontal, side, stationary). This follows step 2, whose AlpaSim rule failed (30 scenes, A+m - D+m -0.008, t -0.24, worst scene -0.81), so the bar is set higher than step 2's (t 1.5, not 1.0; a mean of 0.15 is 3 % of the 0-5 scale). Repeatability: existing neuroNCAP runs repeat exactly at the same paddock commit and model settings (8 of 8 repeated samples identical, drivejepa and actworld at 9ace6b50), and D+m's 15-sample subset is also identical across paddock 06870801 and 9ace6b50 (15 of 15), so a difference between arms is not run-to-run noise. Strength: a rule, not a result."
-decided = "run D+m (H21.r6) then A+m (H21.r7) on the full official set, unattended, with paddock at 9ace6b50 and both models at their model.yaml defaults (momentum on); evaluate the rule automatically and record the runs and the verdict here when they finish"
-source = "the driver script run_step3.sh, its status file and results.md (off-repo at the training site, to be listed in POINTERS.md with the runs); neuroNCAP's official set is OFFICIAL_SET in paddock's neuroncap harness at 9ace6b50"
+decided = "run D+m (H22.r6) then A+m (H22.r7) on the full official set, unattended, with paddock at 9ace6b50 and both models at their model.yaml defaults (momentum on); evaluate the rule automatically and record the runs and the verdict here when they finish"
+source = "the driver script scripts/step3/run_step3.sh, its status file and results.md (POINTERS.md); neuroNCAP's official set is OFFICIAL_SET in paddock's neuroncap harness at 9ace6b50"
 
 [[checks]]
 name = "Step 3 result: does ActWorld's reranker improve crash-test driving (neuroNCAP) on our Drive-JEPA?"
 date = 2026-12-07
 result = "FAIL. A+m - D+m on neuroNCAP's official set (200 samples paired): mean -0.0654 (D+m 4.0635, A+m 3.9982), t -0.928 clustered on the 20 scenario-scene pairs (tools.gate compare, verdict NEUTRAL), t -0.991 clustered on the 14 scenes; the rule needs mean >= +0.15 and both t >= 1.5: mean -0.0654 < +0.15; t (pair clusters, compare) -0.928 < 1.5; t (scene clusters) -0.991 < 1.5. Reported, not ruled: collision rate D+m 0.270, A+m 0.280; per type frontal -0.012 (t -0.08, collision 0.80 -> 0.80); side -0.331 (t -1.79, collision 0.24 -> 0.30); stationary +0.040 (t +0.72, collision 0.02 -> 0.01). Final pick differs from the base pick on 1228 of 15214 plans (8.1 %). Strength: a pre-registered rule applied to a complete paired run."
-decided = "recorded automatically by the step-3 driver against the rule committed in 33400ab before any step-3 run; next steps are for Siddesh to decide"
-source = "run_step3.sh, analyze3.py and record3.py; step3/results.md, logs/analysis_neuroncap.md and compare_neuroncap.txt (off-repo at the training site, in the step3 folder beside step2)"
+decided = "recorded automatically by the step-3 driver against the rule committed in 33400ab before any step-3 run; Siddesh closed H22 on 8 Dec (D26)"
+source = "scripts/step3/run_step3.sh, analyze3.py and record3.py; step3/results.md, analysis_neuroncap.md and compare_neuroncap.txt (POINTERS.md)"

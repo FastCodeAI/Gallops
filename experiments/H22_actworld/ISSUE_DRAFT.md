@@ -1,8 +1,8 @@
 # Draft issue for adept-thu/ActWorld-JEPA (not posted)
 
-Drafted 30 Nov 2026 for Siddesh, rewritten 1 Dec after H21.r3 (Siddesh's item 4: if the streamed run
+Drafted 30 Nov 2026 for Siddesh, rewritten 1 Dec after H22.r3 (Siddesh's item 4: if the streamed run
 explains the gap, the issue becomes "your run script doesn't use sequential evaluation"). Not posted:
-opening it is Siddesh's call. Every number was measured in H21 (step 0, H21.r1-r3) and is copied from
+opening it is Siddesh's call. Every number was measured in H22 (step 0, H22.r1-r3) and is copied from
 experiment.toml and README.md.
 
 ---
