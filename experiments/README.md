@@ -193,7 +193,7 @@ command line serve every experiment and are listed as shared.
 | `gallops.drivejepa_b2d.write_checkpoint` | GC04.split-v4, GC04.final | experiment |
 | `gallops.drivejepa_wajepa.agent_decoder_data` | H04.agent-decoder | experiment |
 | `gallops.drivejepa_wajepa.agent_targets` | H04.agent-decoder | experiment |
-| `gallops.drivejepa_wajepa.code` | H01.four-camera-planner, H04.agent-decoder, H04.subscore-agent-look, H23.r1 | experiment |
+| `gallops.drivejepa_wajepa.code` | H01.four-camera-planner, H04.agent-decoder, H04.subscore-agent-look, H23.r1, H23.r2 | experiment |
 | `gallops.drivejepa_wajepa.dump_tokens` | H01.four-camera-planner | experiment |
 | `gallops.drivejepa_wajepa.eval_navtest` | H01.four-camera-planner, H04.subscore-agent-look | experiment |
 | `gallops.drivejepa_wajepa.extract_agents` | H04.agent-decoder | experiment |

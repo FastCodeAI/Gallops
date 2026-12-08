@@ -23,8 +23,8 @@ def log_names(path: Path) -> list[str]:
     for line in path.read_text().splitlines():
         if line.startswith("log_names:"):
             inside = True
-        elif inside and line.startswith("- "):
-            names.append(line[2:].strip().strip("'\""))
+        elif inside and line.lstrip().startswith("- "):  # navtrain.yaml indents its items, navtrain_small does not
+            names.append(line.lstrip()[2:].strip().strip("'\""))
         elif inside and line and not line.startswith(" "):
             break
     return names

@@ -62,6 +62,31 @@ The same matrix as H22's ActWorld test, through Paddock, against released Drive-
 
 Order: released DA-WAM weights first (the paper's own model, no training), then our full-run checkpoint.
 
+## Run r2: DA-WAM's new parts on a frozen released Drive-JEPA (written 2026-12-08, before r2 trains)
+
+**Seen before this was written:** the released DA-WAM weights against released Drive-JEPA, through Paddock's gate:
+NAVSIM v2 0.857 -> 0.795 (regression); KITScenes, nuScenes, neuroNCAP 15, Bench2Drive 7, AlpaSim 10 neutral;
+AlpaSim 30 0.571 -> 0.488, 9 better / 12 same / 9 worse, so P5 is refuted for the released weights. r1's A3 (10%)
+on NAVSIM v2: 0.741. Those weights differ from Drive-JEPA in more than the future (V-JEPA 2.1 + LoRA, own training),
+so they test the paper's model, not the idea on our base. r2 isolates the idea.
+
+**Setup:** released Drive-JEPA (V-JEPA 2.0 ViT-L, BEV, 32-path planner) loaded whole and frozen (overlay
+`frozen`: 495/495 tensors equal after load, 611 M parameters frozen). Only DA-WAM's future predictor and scorer
+train (13.3 M parameters), stage 1 as released (future on, Joint anchor loss on, warm-up 2 + ramp 2 epochs),
+10 epochs on all of navtrain, batch 8 x 8 accumulated, seed 0, one GPU. No safety round in r2 (its launcher fixes
+the encoder settings); it follows only if r2 passes. The 32 paths are Drive-JEPA's own; only the pick can change.
+Checkpoint: the last epoch. A 1-epoch run on r1's 10% cache comes first, to test the pipeline; its scores are not used.
+
+| # | Benchmark | Metric | Baseline | Counts as support if | Counts as refuted if |
+|---|---|---|---|---|---|
+| P7 | AlpaSim, 30 scenes | mean score | released Drive-JEPA (H22's run, 0.571) | higher, and more scenes better than worse | equal or lower, or no more better than worse |
+| P8 | neuroNCAP 15, Bench2Drive 7 | score, DS | released Drive-JEPA | not lower (gate: no REGRESSION) | a REGRESSION |
+
+Reported, not deciding: KITScenes, nuScenes, NAVSIM v2. Expected: small changes either way (same paths, new pick);
+prior is low, since H22 (ActWorld) and the released DA-WAM both failed this AlpaSim rule.
+
+**Decision:** P7 and P8 supported -> the safety round, then the full recipe. Otherwise H23 closes as refuted.
+
 ## Controls
 
 - C: the same model and training with the future off, so a gain is the future's, not the setup's.

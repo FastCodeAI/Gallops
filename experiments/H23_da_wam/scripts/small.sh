@@ -16,13 +16,17 @@
 #   small.sh cache          the feature/target cache (images + the 0.5 s future frame), CPU
 #   small.sh c|a2           stage 1, 10 epochs: c = future off (the paper's "no future prediction"), a2 = on
 #   small.sh a3 <a2 ckpt>   stage 2 (safety refinement) from a2's last checkpoint
+#   small.sh frozen         H23.r2: released Drive-JEPA loaded and frozen, only the future predictor and scorer
+#                           train (needs the tree built with overlay frozen too). Extra environment:
+#                           DRIVEJEPA_CKPT (released Drive-JEPA weights); PRETRAIN_PT_PATH is then Drive-JEPA's
+#                           V-JEPA 2.0 encoder (vitl_merge_3dataset_e50.pt); CACHE_PATH may name another cache
 #
 # Every arm: batch 8 x 8 accumulated (the paper's 8 GPUs x 8), bf16, seed 0, the same cache and epochs.
 set -euo pipefail
 : "${DAWAM_TREE:?}" "${DAWAM_OUT:?}" "${MODEL_ENV:?}" "${OPENSCENE_DATA_ROOT:?}"
 export MODEL_ENV OPENSCENE_DATA_ROOT
 export NAVSIM_EXP_ROOT="$DAWAM_OUT/exp"
-export CACHE_PATH="$DAWAM_OUT/cache_small"
+export CACHE_PATH="${CACHE_PATH:-$DAWAM_OUT/cache_small}"
 mkdir -p "$NAVSIM_EXP_ROOT"
 
 common_train_env() {
@@ -61,5 +65,18 @@ case "${1:-}" in
     exec bash "$DAWAM_TREE/navsim_v1/scripts/training/run_posttraj_joint_e15_safety_final.sh" \
       "trainer.params.accumulate_grad_batches=8" "seed=0"
     ;;
-  *) echo "usage: small.sh cache | c | a2 | a3 <a2 checkpoint>" >&2; exit 2 ;;
+  frozen)
+    common_train_env
+    : "${DRIVEJEPA_CKPT:?}"
+    # Drive-JEPA's encoder: V-JEPA 2.0 ViT-L, full fine-tune (no LoRA), as released Drive-JEPA was trained
+    export VJEPA_VERSION=2.0 IMAGE_ARCHITECTURE=vit_large USE_LORA=False
+    export POSTTRAJ_FUTURE_ENABLED=True POSTTRAJ_STAGE2_ENABLED=false POSTTRAJ_JOINT_ENABLED=true
+    export POSTTRAJ_JOINT_WARMUP_EPOCHS=2 POSTTRAJ_JOINT_RAMP_EPOCHS=2
+    export POSTTRAJ_STAGE2_ANCHOR_CACHE_ROOT="$DA_WAM_METRIC_CACHE_ROOT/anchors_scores_v1_full_fp16"
+    export EXPERIMENT_NAME="${EXPERIMENT_NAME:-h23_frozen}"
+    exec bash "$DAWAM_TREE/navsim_v1/scripts/training/run_posttraj_future_stageA.sh" \
+      "trainer.params.accumulate_grad_batches=8" "seed=0" \
+      "+agent.config.posttraj_base_checkpoint=$DRIVEJEPA_CKPT" "+agent.config.posttraj_freeze_base=True"
+    ;;
+  *) echo "usage: small.sh cache | c | a2 | a3 <a2 checkpoint> | frozen" >&2; exit 2 ;;
 esac

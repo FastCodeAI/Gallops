@@ -33,3 +33,15 @@ frozen = ["V-JEPA 2.1 base weights", "EMA target encoder (updated by EMA, not by
   [runs.code]
   modules = ["gallops.drivejepa_wajepa.code"]
   as_run = ["experiments/H23_da_wam/scripts/"]
+
+[[runs]]
+id = "H23.r2"
+label = "Frozen base: released Drive-JEPA loaded and frozen; only DA-WAM's future predictor and scorer train, stage 1 as released, all of navtrain, 10 epochs, seed 0, one GPU"
+started = 2026-12-08
+start_from = "released Drive-JEPA checkpoint (drive_jepa_perception_based_agent_vitl_v2.ckpt), V-JEPA 2.0 ViT-L; future predictor and scorer from scratch"
+trained = ["future predictor and dense decoder", "scorer"]
+frozen = ["V-JEPA 2.0 encoder", "BEV features", "planner (32 proposals)", "EMA target encoder (a copy of the frozen encoder)"]
+
+  [runs.code]
+  modules = ["gallops.drivejepa_wajepa.code"]
+  as_run = ["experiments/H23_da_wam/scripts/", "recipes/dawam_paper/overlay/frozen/"]
