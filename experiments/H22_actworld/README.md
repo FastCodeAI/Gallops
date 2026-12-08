@@ -67,7 +67,8 @@ automatically.
 - **Side crashes are where it loses** on neuroNCAP: −0.33 (t −1.79), collisions 0.24 → 0.30;
   side-0108 falls from 5.0 to 4.0. Frontal −0.01, stationary +0.04. The final pick differs from the
   base pick on 8.1 % of plans (6.6 % on AlpaSim).
-- **Momentum and the reranker do not interact** on any benchmark (step 1).
+- **No interaction between momentum and the reranker was detected** on any benchmark (step 1); the
+  closed-loop subsets are small (MDE 0.22 of AlpaSim's scene score, 96 of Bench2Drive's driving score).
 
 ## Decision
 
