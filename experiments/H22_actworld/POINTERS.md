@@ -70,6 +70,7 @@ checkout and written to the step-1 folder.
 | D's AlpaSim rerun (20261206T051223-siddesh-55ac) | `{paddock_site}/queue/jobs/20261206T051223-siddesh-55ac/verdict.json` | 4,852 | `c40a77583af6117ef628444c25dbf43dd3bff611cb5b01a214f1614c98dc95cc` |
 | tools.gate check on gate.toml, text (overall HOLD) | `{data.data8t}/actworld/step1/gate_check.txt` | 55,597 | `aa7a2b4f462c0d56102ba3f1be20c4a86694e91a25ade11bc1a6a34c59052b9b` |
 | tools.gate check on gate.toml, JSON | `{data.data8t}/actworld/step1/gate_check.json` | 151,319 | `41a632ffaa0391ca0e2681724d744ba71a4a93f352a20aea3b57bfd9520d933e` |
+| AlpaSim's gate pair (D+m to A+m) re-paired with `--allow-config driver_profile`: NEUTRAL | `{data.data8t}/actworld/step1/alpasim_allow_driver_profile.txt` | 3,342 | `87129f068d066517a3013cc5bb2c94db395923c23b50ee36782dea8122d8f146` |
 | D against D+m for the subsets the queue could not pair, text | `{data.data8t}/actworld/step1/d_vs_dm.txt` | 6,071 | `4ba6ab65eb795a7fa45966c4c145162ee7458f1c9564e4e7bb2d23350ce98325` |
 | D against D+m, JSON | `{data.data8t}/actworld/step1/d_vs_dm.json` | 21,431 | `27b0ba2c643d33df0ebf3723a08fbdca9bd721f0d8eef5388872ff3d77347a9e` |
 | Interaction, KITScenes | `{data.data8t}/actworld/step1/interaction_kitscenes.json` | 480 | `23baa6bf69c15e9252e77a3c9141226e5764e9093fa18eaf3487b291b296efd7` |
@@ -90,6 +91,7 @@ checkout and written to the step-1 folder.
 | Driver log | `{data.data8t}/actworld/step2/driver.log` | 2,611 | `105f99d2cdc023574d555844154815ad79cb32893980d76a33219d2bfc89a4f9` |
 | tools.gate compare, text | `{data.data8t}/actworld/step2/logs/compare_alpasim.txt` | 3,589 | `a576a2592269dbbd591b50c1930dab6be0d9c3d1b7f6fc2e3858ebea959646fa` |
 | tools.gate compare, JSON | `{data.data8t}/actworld/step2/logs/compare_alpasim.json` | 7,213 | `a4506540a59da4e1dc2c6c644105cf8477c8dcd443f9272eb06128f6e7e0258e` |
+| tools.gate compare re-paired with `--allow-config driver_profile`: NEUTRAL | `{data.data8t}/actworld/step2/logs/compare_alpasim_allow_driver_profile.txt` | 3,387 | `d4b74e9f0c1a313b911d8a77a962f24a29edb76681f738eaf4e6bf8a56022146` |
 | Analysis (per-scene differences, pick rate, rule) | `{data.data8t}/actworld/step2/logs/analysis_alpasim.md` | 3,231 | `3801d827b0d0197bd1ff4a592e197a322e9a06cc9b58508a1ebd505323f09759` |
 | actworld's pick log, 1,170 plans | `{data.data8t}/actworld/step2/picks/actworld_alpasim.jsonl` | 961,150 | `7e1b3ba1c437509f393e6d9543a889a7846c9cceb1b8efeb06ed65aa7955fd83` |
 | H22.r4, per-scene records (run 20261206T180744-538ed6) | `{data.data8t}/actworld/step2/runs/alpasim/drivejepa/20261206T180744-538ed6/samples.jsonl` | 18,854 | `9367805e66d5f42896620be611aca3c37873e0ba2d8007bc53da19abf2f69075` |

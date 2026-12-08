@@ -72,8 +72,9 @@ automatically.
 ## Decision
 
 Closed, verdict inconclusive: D26 in `experiments/decisions.toml` (8 Dec 2026). The reranker is not
-adopted. The gate ended HOLD, not FAIL, so by [docs/experiments.md](../../docs/experiments.md#deciding)
-the record closes as inconclusive, though both closed-loop rules failed. Why the reranker loses on
+adopted. The gate ended HOLD, not FAIL, and with AlpaSim re-paired (Limits) it is the closed-tier HOLD, so by
+[docs/experiments.md](../../docs/experiments.md#deciding) the record closes as inconclusive, though
+both closed-loop rules failed. Why the reranker loses on
 side crashes is a possible follow-up, not a next step.
 
 ## Limits
@@ -82,8 +83,11 @@ side crashes is a possible follow-up, not a next step.
   samples about 0.21 of its 0–5 score (MDE). Smaller effects are not ruled out.
 - One release, one setting; the selectors were calibrated by the authors on navtest, so every NAVSIM
   number is `adapted` and `selected-on-report`.
-- Every cross-model AlpaSim pair reads CONFIG DIFFERS: the two models' `model.yaml` env differs by
-  construction. The scores are paired as usual; the verdict is the gate's note, not a defect.
+- Every cross-model AlpaSim pair prints CONFIG DIFFERS on one key, `driver_profile` (`drivejepa`
+  against `actworld`). ActWorld's `alpasim.yaml` holds Drive-JEPA's settings unchanged, so both AlpaSim
+  pairs were re-paired with that key allowed (`tools.gate compare --allow-config driver_profile`): the
+  gate's ten NEUTRAL (+0.032, t 1.13), the 30 scenes NEUTRAL (−0.008, t −0.24). That makes the gate's
+  HOLD the closed-tier one: every pair decided, nothing regressed, no closed-loop gain.
 - neuroNCAP's PDM terms were not computed in step 3 (no drivable-area rasters under its runs root);
   the rule does not use them.
 - NAVSIM's per-sample records do not carry the pick, so navtest picks come from the node's own log

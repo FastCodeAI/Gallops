@@ -310,7 +310,7 @@ notes = "Four queue jobs, all --tier all at paddock 9ace6b50 (branch actworld-ad
   paddock_commit = "9ace6b507a2bb4ccb72e3808de86e3400b90400f"
   manifest = "experiments/H22_actworld/gate.toml"
   verdict = "HOLD"
-  note = "Overall HOLD from tools.gate check on gate.toml (D+m to A+m and D to A, every subset). Nothing regressed; KITScenes and nuScenes GAIN (both cross-model pairs); NAVSIM, neuroNCAP and Bench2Drive NEUTRAL; AlpaSim CONFIG DIFFERS, as every cross-model AlpaSim pair is (the two models' model.yaml env differs), so no closed-loop pair that may ship gained. D to A: neuroNCAP 3.648 to 3.755 (t +0.33), Bench2Drive 49.6 to 55.0 (t +0.28), AlpaSim 0.486 to 0.416 (t -1.58), the open-loop pairs as D+m to A+m. The queue's own verdict for A (against A+m) is also HOLD."
+  note = "Overall HOLD from tools.gate check on gate.toml (D+m to A+m and D to A, every subset). Nothing regressed; KITScenes and nuScenes GAIN (both cross-model pairs); NAVSIM, neuroNCAP and Bench2Drive NEUTRAL; AlpaSim CONFIG DIFFERS, as printed, on its one config key driver_profile (drivejepa against actworld); actworld/alpasim.yaml holds drivejepa/alpasim.yaml's settings unchanged, so the pair was re-paired with that key allowed (tools.gate compare --allow-config driver_profile, step1/alpasim_allow_driver_profile.txt): NEUTRAL, +0.032, t 1.13, MDE 0.089. With that, every pair is decided, nothing regressed and no closed-loop pair that may ship gained: the closed-tier HOLD. D to A: neuroNCAP 3.648 to 3.755 (t +0.33), Bench2Drive 49.6 to 55.0 (t +0.28), AlpaSim 0.486 to 0.416 (t -1.58), the open-loop pairs as D+m to A+m. The queue's own verdict for A (against A+m) is also HOLD."
 
     [[runs.gate.pairs]]
     bench = "kitscenes"
@@ -467,7 +467,7 @@ notes = "H22 step 2 (A+m, the candidate arm). Paddock: model actworld at commit 
   strength = "moderate"
   se = "0.035"
   t = "-0.24"
-  note = "A+m - D+m -0.0082, t -0.235 clustered on 30 scenes (tools.gate compare: CONFIG DIFFERS, the cross-model env note; MDE 0.101); step-2 rule FAIL (needed mean >= +0.03, t >= 1.0, no scene below -0.3; worst scene 5f064b02 -0.81, best 01d503d4 +0.51). At-fault collision and offroad 0.100 both arms. Gate ten +0.032 (t 1.13, the gate's runs exactly), other twenty -0.028 (t -0.56). Final pick differs from the base pick on 77 of 1,170 plans (6.6 %)."
+  note = "A+m - D+m -0.0082, t -0.235 clustered on 30 scenes (tools.gate compare: CONFIG DIFFERS on driver_profile alone, whose two profiles hold the same settings; re-paired with --allow-config driver_profile, NEUTRAL, the same numbers; MDE 0.101); step-2 rule FAIL (needed mean >= +0.03, t >= 1.0, no scene below -0.3; worst scene 5f064b02 -0.81, best 01d503d4 +0.51). At-fault collision and offroad 0.100 both arms. Gate ten +0.032 (t 1.13, the gate's runs exactly), other twenty -0.028 (t -0.56). Final pick differs from the base pick on 77 of 1,170 plans (6.6 %)."
   source = "paddock runs 20261206T180744-538ed6 and 20261206T235045-d81010, through step2/analyze.py (results.md, compare_alpasim.txt), POINTERS.md"
 
 [[runs]]
@@ -614,7 +614,7 @@ source = "scripts/comfort_lead.py; its report comfort_lead.json (POINTERS.md); r
 [[checks]]
 name = "Step 1 result: the four arms through the gate"
 date = 2026-12-06
-result = "HOLD (H22.step1's gate). Open loop, the reranker helps the path: KITScenes ADE 2.517 to 2.443 (t 2.15) and nuScenes L2 2.431 to 2.352 (t 4.56), GAIN in both cross-model pairs; NAVSIM's EPDMS unchanged (0.857, t -0.34). Closed loop, nothing decided: neuroNCAP's 15-pair subset 3.679 to 3.750 (t 0.23, MDE 0.92), Bench2Drive's 7 routes 51.8 to 72.5 (t 1.68, MDE 41.5), AlpaSim's ten 0.498 to 0.529 (t 1.13, CONFIG DIFFERS). No interaction between momentum and the reranker on any benchmark. Strength: the gate's own statistic on its subsets; the closed-loop subsets are too small to see an effect under their MDE."
+result = "HOLD (H22.step1's gate). Open loop, the reranker helps the path: KITScenes ADE 2.517 to 2.443 (t 2.15) and nuScenes L2 2.431 to 2.352 (t 4.56), GAIN in both cross-model pairs; NAVSIM's EPDMS unchanged (0.857, t -0.34). Closed loop, nothing decided: neuroNCAP's 15-pair subset 3.679 to 3.750 (t 0.23, MDE 0.92), Bench2Drive's 7 routes 51.8 to 72.5 (t 1.68, MDE 41.5), AlpaSim's ten 0.498 to 0.529 (t 1.13, CONFIG DIFFERS on driver_profile alone; NEUTRAL re-paired with it allowed). No interaction between momentum and the reranker on any benchmark. Strength: the gate's own statistic on its subsets; the closed-loop subsets are too small to see an effect under their MDE."
 decided = "no rule had been set for step 1 (predictions none for it, Siddesh 30 Nov); step 2 tests the add-on on 30 AlpaSim scenes under a rule written first (03b9a1f)"
 source = "step1/gate_check.txt and interaction_*.json, the queue's verdict.json for the five jobs (POINTERS.md); scripts/interaction.py; gate.toml"
 
@@ -628,7 +628,7 @@ source = "the driver script scripts/step2/run_step2.sh, its status file and resu
 [[checks]]
 name = "Step 2 result: is the add-on promising in closed loop on 30 AlpaSim scenes?"
 date = 2026-12-07
-result = "FAIL. A+m - D+m on public_2601_30scenes (30 scenes paired): mean -0.0082 (D+m 0.5707, A+m 0.5624), t -0.235 clustered on scenes (tools.gate compare, CONFIG DIFFERS: the cross-model env note), worst scene 5f064b02 -0.81; the rule needs mean >= +0.03, t >= 1.0 and no scene below -0.3, and fails all three. Reported, not ruled: the gate's ten +0.032 (t 1.13, identical to the gate's own runs at the same commit), the other twenty -0.028 (t -0.56); final pick differs from the base pick on 6.6 % of 1,170 plans. Stage B (neuroNCAP) therefore did not run under step 2. Strength: a pre-registered rule applied to a complete paired run."
+result = "FAIL. A+m - D+m on public_2601_30scenes (30 scenes paired): mean -0.0082 (D+m 0.5707, A+m 0.5624), t -0.235 clustered on scenes (tools.gate compare, CONFIG DIFFERS on driver_profile alone; NEUTRAL re-paired with --allow-config driver_profile, step2/logs/compare_alpasim_allow_driver_profile.txt), worst scene 5f064b02 -0.81; the rule needs mean >= +0.03, t >= 1.0 and no scene below -0.3, and fails all three. Reported, not ruled: the gate's ten +0.032 (t 1.13, identical to the gate's own runs at the same commit), the other twenty -0.028 (t -0.56); final pick differs from the base pick on 6.6 % of 1,170 plans. Stage B (neuroNCAP) therefore did not run under step 2. Strength: a pre-registered rule applied to a complete paired run."
 decided = "recorded by the step-2 driver against the rule committed in 03b9a1f; Siddesh then set step 3, neuroNCAP's full official set under its own rule (33400ab)"
 source = "scripts/step2/run_step2.sh and analyze.py; step2/results.md (with the correction of 7 Dec: analyze.py first counted 18 non-gate scenes, not 20), compare_alpasim.txt (POINTERS.md)"
 
