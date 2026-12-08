@@ -9,6 +9,11 @@ rule is: committed before the first GPU run (step 0's parity check, check 4).
 - **Hypothesis:** On the released Drive-JEPA base, ActWorld's reranker with its three selectors picks
   better than the base's own score, with momentum on and off.
 
+> **Added 8 Dec 2026, after every run (the only change since; nothing below it was edited):** step 1's
+> values were never filled in. Siddesh decided on 30 Nov that step 1 would run without predictions, so
+> the P1–P7 table and the decision rules below stay `TODO`, and step 1 is reported as measured. Steps 2
+> and 3 have rules, written before their runs: the sections at the end of this file (03b9a1f, 33400ab).
+
 ## The four arms
 
 Every arm runs the same weights: released Drive-JEPA (sha256 `740335c8…`, paddock's
