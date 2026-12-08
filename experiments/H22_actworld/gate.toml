@@ -6,11 +6,12 @@
 #   D   -> A     drivejepa, DRIVEJEPA_MOMENTUM=off, against actworld, DRIVEJEPA_MOMENTUM=off
 # The interaction (A+m - D+m) - (A - D) is scripts/interaction.py on the same four runs.
 #
-# Not runnable yet: every run id in <angle brackets> is a queue job that has not been submitted (H22's
-# record, the queue plan). D+m is a fresh `drivejepa --baseline` job at the A arms' commit (Siddesh,
-# 30 Nov): the queue's 23-27 Oct drivejepa baselines would not reproduce there (paddock 45008a0f changes
-# Drive-JEPA's KITScenes plans and probably AlpaSim's; see the queue plan). One run per subset of that
-# job; bench2drive_quick and alpasim_quick come from the same job's quick tier.
+# Ran 6 Dec 2026 from the queue checkout at paddock 9ace6b50: overall HOLD, H22.step1's [[runs.gate]]
+# (its output is step1/gate_check.txt, POINTERS.md). The run ids are the four step-1 jobs' runs, D's
+# alpasim from the alpasim-only job 20261206T051223-siddesh-55ac. D+m is a fresh `drivejepa --baseline`
+# job at the A arms' commit (Siddesh, 30 Nov): the queue's 23-27 Oct drivejepa baselines would not
+# reproduce there (paddock 45008a0f changes Drive-JEPA's KITScenes inputs). The AlpaSim pairs print
+# CONFIG DIFFERS on driver_profile alone; see H22.step1's gate note for the re-pair with it allowed.
 #
 # `*_results` name the results store holding each run: the queue checkout of the commit it ran at,
 # under the site's queue root (written {paddock_site}/queue/... here; gallops does not resolve it).
