@@ -44,7 +44,9 @@ Nothing was trained. Every run uses the authors' release on released Drive-JEPA,
 
 Steps 2 and 3 ran unattended from paddock's own clone at 9ace6b50
 ([scripts/step2/](scripts/step2/), [scripts/step3/](scripts/step3/)), and applied their rules
-automatically.
+automatically. Each rule's commit is dated before its first run (03b9a1f 17:41Z, r4 18:07Z on 6 Dec;
+33400ab 06:41Z, r6 06:46Z on 7 Dec), but both were local commits until the branch was first pushed
+on 8 Dec, so that order rests on the commit dates alone (argued, not proof).
 
 ## What it showed
 
