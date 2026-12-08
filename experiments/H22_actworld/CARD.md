@@ -15,7 +15,7 @@ Does ActWorld's plan-conditioned future prediction and bounded score correction 
 
 ## Hypothesis
 
-On the released Drive-JEPA base, ActWorld's reranker with its three selectors (arm A) picks better than the base's own score (arm D), and keeps that gain when momentum-aware selection is on (A+m against D+m, the queue's existing baselines). The sizes, and what would refute it, are in PREDICTIONS.md; step 0 only proves the adapter is wired correctly.
+On the released Drive-JEPA base, ActWorld's reranker with its three selectors (arm A) picks better than the base's own score (arm D), and keeps that gain when momentum-aware selection is on (A+m against D+m, the queue's existing baselines). Step 1 (the gate) set no sizes; the closed-loop rules of steps 2 and 3 are in PREDICTIONS.md, each committed before its runs (03b9a1f, 33400ab); step 0 only proves the adapter is wired correctly.
 
 ## Predictions
 
