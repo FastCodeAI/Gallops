@@ -299,4 +299,4 @@ samples -0.065 on the 0-5 score (t -0.93), worst on side crashes (-0.33). Nothin
 loses on side crashes is a possible follow-up only, not a next step."""
 by = ["Siddesh"]
 evidence = ["H22.step1", "H22.r4", "H22.r5", "H22.r6", "H22.r7"]
-source = "Siddesh, 8 Dec 2026, in H22's results PR"
+source = "Siddesh, 8 Dec 2026, in H22's results PR (#43)"
