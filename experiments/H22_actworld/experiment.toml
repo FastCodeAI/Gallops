@@ -380,7 +380,7 @@ ended = 2026-12-06
 start_from = "released"
 trained = []
 frozen = ["everything: drivejepa at its paddock model.yaml defaults (momentum on), as released"]
-notes = "H22 step 2 (D+m, the baseline arm). Paddock: model drivejepa at commit 9ace6b50 (its own clone, step2/paddock at the training site), its model.yaml defaults (momentum on); site config step2/paddock_alpasim.toml (the queue's live config through tools.gate.smoke_config; runs root step2/runs). `paddock run --bench alpasim` on public_2601_30scenes, run 20261206T180744-538ed6. Attempt 1 ended with exit 1 when the docker compose deployment for scene clipgt-6725df2d failed; attempt 2 resumed the same run and finished all 30 (23:45 UTC). Driven unattended by scripts/step2/run_step2.sh against the rule of 03b9a1f."
+notes = "H22 step 2 (D+m, the baseline arm). Paddock: model drivejepa at commit 9ace6b50 (its own clone, step2/paddock at the training site), its model.yaml defaults (momentum on); site config step2/paddock_alpasim.toml (the queue's live config through tools.gate.smoke_config; runs root step2/runs). `paddock run --bench alpasim` on public_2601_30scenes, run 20261206T180744-538ed6. Attempt 1 ended with exit 1 after 6 scenes failed: 02e075b9, 02eadd92, 032b6f21, 04394343 and 04749bb9 because the bridge did not accept connections within its 60 s start limit, and 6725df2d because its docker compose deployment failed (logs/r4_attempt1.log); attempt 2 resumed the same run and finished all 30 (23:45 UTC). Driven unattended by scripts/step2/run_step2.sh against the rule of 03b9a1f."
 
   [runs.code]
   as_run = ["experiments/H22_actworld/scripts/step2/"]
