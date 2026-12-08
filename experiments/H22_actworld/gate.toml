@@ -1,0 +1,188 @@
+# H22's cross-model pairs for paddock's gate: `python -m tools.gate check gate.toml`, from a paddock checkout.
+#
+# The queue pairs a candidate only with its own model's baselines, so it scores D->D+m (drivejepa) and
+# A->A+m (actworld) itself. The two pairs that cross models are here, one per gate subset (--tier all):
+#   D+m -> A+m   drivejepa with momentum (the queue's baseline) against actworld with momentum (actworld --baseline)
+#   D   -> A     drivejepa, DRIVEJEPA_MOMENTUM=off, against actworld, DRIVEJEPA_MOMENTUM=off
+# The interaction (A+m - D+m) - (A - D) is scripts/interaction.py on the same four runs.
+#
+# Ran 6 Dec 2026 from the queue checkout at paddock 9ace6b50: overall HOLD, H22.step1's [[runs.gate]]
+# (its output is step1/gate_check.txt, POINTERS.md). The run ids are the four step-1 jobs' runs, D's
+# alpasim from the alpasim-only job 20261206T051223-siddesh-55ac. D+m is a fresh `drivejepa --baseline`
+# job at the A arms' commit (Siddesh, 30 Nov): the queue's 23-27 Oct drivejepa baselines would not
+# reproduce there (paddock 45008a0f changes Drive-JEPA's KITScenes inputs). The AlpaSim pairs print
+# CONFIG DIFFERS on driver_profile alone; see H22.step1's gate note for the re-pair with it allowed.
+#
+# `*_results` name the results store holding each run: the queue checkout of the commit it ran at,
+# under the site's queue root (written {paddock_site}/queue/... here; gallops does not resolve it).
+# Subset names as in paddock's tools/gate_smoke/; can_ship as each subset's own file sets it.
+
+# kitscenes: D+m -> A+m
+[[pair]]
+bench = "kitscenes"
+subset = "kitscenes"
+baseline = "drivejepa:20261201T004858-d4e371"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T082125-759388"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+
+# kitscenes: D -> A
+[[pair]]
+bench = "kitscenes"
+subset = "kitscenes"
+baseline = "drivejepa:20261201T014244-f2a77e"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T085240-372825"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+
+# nuscenes: D+m -> A+m
+[[pair]]
+bench = "nuscenes"
+subset = "nuscenes"
+baseline = "drivejepa:20261130T211213-46948f"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T071457-aab2e3"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+
+# nuscenes: D -> A
+[[pair]]
+bench = "nuscenes"
+subset = "nuscenes"
+baseline = "drivejepa:20261201T011111-f134a2"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T083047-db0fa6"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+
+# navsim: D+m -> A+m
+[[pair]]
+bench = "navsim"
+subset = "navsim"
+baseline = "drivejepa:20261130T203116-f1e39f"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T071002-ada3d1"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+
+# navsim: D -> A
+[[pair]]
+bench = "navsim"
+subset = "navsim"
+baseline = "drivejepa:20261201T005644-258ce3"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T082933-1cba26"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+
+# neuroncap_quick: D+m -> A+m
+[[pair]]
+bench = "neuroncap"
+subset = "neuroncap_quick"
+baseline = "drivejepa:20261130T210145-52f521"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T071317-aa0fe0"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+can_ship = false
+
+# neuroncap_quick: D -> A
+[[pair]]
+bench = "neuroncap"
+subset = "neuroncap_quick"
+baseline = "drivejepa:20261201T010926-462693"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T083037-5600de"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+can_ship = false
+
+# neuroncap: D+m -> A+m
+[[pair]]
+bench = "neuroncap"
+subset = "neuroncap"
+baseline = "drivejepa:20261204T061125-46fd4e"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T114058-72096c"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+
+# neuroncap: D -> A
+[[pair]]
+bench = "neuroncap"
+subset = "neuroncap"
+baseline = "drivejepa:20261201T023930-d9c719"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T100848-cc1c6d"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+
+# bench2drive_quick: D+m -> A+m
+[[pair]]
+bench = "bench2drive"
+subset = "bench2drive_quick"
+baseline = "drivejepa:20261204T044602-4a1e15"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T081808-0b1827"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+can_ship = false
+
+# bench2drive_quick: D -> A
+[[pair]]
+bench = "bench2drive"
+subset = "bench2drive_quick"
+baseline = "drivejepa:20261201T012009-a2f77f"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T083527-006b39"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+can_ship = false
+
+# bench2drive: D+m -> A+m
+[[pair]]
+bench = "bench2drive"
+subset = "bench2drive"
+baseline = "drivejepa:20261204T050331-0ebf38"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T114039-5cf868"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+can_ship = false
+
+# bench2drive: D -> A
+[[pair]]
+bench = "bench2drive"
+subset = "bench2drive"
+baseline = "drivejepa:20261201T015337-ff71ab"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T100740-57acc4"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+can_ship = false
+
+# alpasim_quick: D+m -> A+m
+[[pair]]
+bench = "alpasim"
+subset = "alpasim_quick"
+baseline = "drivejepa:20261201T003944-303d00"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T081923-829222"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+can_ship = false
+
+# alpasim_quick: D -> A
+[[pair]]
+bench = "alpasim"
+subset = "alpasim_quick"
+baseline = "drivejepa:20261201T013429-2b6947"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T084240-d38953"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+can_ship = false
+
+# alpasim: D+m -> A+m
+[[pair]]
+bench = "alpasim"
+subset = "alpasim"
+baseline = "drivejepa:20261204T061641-486de8"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T114113-91586a"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+
+# alpasim: D -> A
+[[pair]]
+bench = "alpasim"
+subset = "alpasim"
+baseline = "drivejepa:20261206T051227-1165da"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T100909-5f3f81"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
