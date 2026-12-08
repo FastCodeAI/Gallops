@@ -238,19 +238,19 @@ notes = "Four queue jobs, all --tier all at paddock 9ace6b50 (branch actworld-ad
 
   [[runs.data]]
   dataset = "bench2drive"
-  split = "gate"
+  split = "bench2drive220"
   role = "eval"
   n = 7
   unit = "routes"
-  note = "the gate's Bench2Drive subset (bench2drive_quick: 1 route)"
+  note = "the gate's Bench2Drive subset: 7 of bench2drive220.xml's 220 routes (bench2drive_quick: 1 route)"
 
   [[runs.data]]
   dataset = "alpasim"
-  split = "gate"
+  split = "public_2601"
   role = "eval"
   n = 10
   unit = "scenes"
-  note = "the gate's ten AlpaSim scenes (alpasim_quick: 1)"
+  note = "the gate's ten AlpaSim scenes, drawn from the public_2601 scenes on disk (alpasim_quick: 1)"
 
   [[runs.results]]
   bench = "kitscenes"

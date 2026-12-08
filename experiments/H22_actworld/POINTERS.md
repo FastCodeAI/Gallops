@@ -81,6 +81,10 @@ checkout and written to the step-1 folder.
 | Interaction, Bench2Drive | `{data.data8t}/actworld/step1/interaction_bench2drive.json` | 527 | `2a0e8a29c97af9185366e5434c0a2f09917dd6086f3f01b3436a09980974efcb` |
 | The watcher's log (scripts/step1/b2d_watcher.sh) | `{data.data8t}/actworld/step1/b2d_watcher.log` | 4,473 | `1aacba95093cbd3716b832c252aa3ea6d6231060309a9a383cec6a4feef55178` |
 | The watcher's status | `{data.data8t}/actworld/step1/b2d_watcher.status` | 2,081 | `f53a1339c4f4a5da3f09436d7278a1855362bec01b3443c35c074861e7cbaa39` |
+| The watcher as it ran before 1 Dec, the first version (scripts/step1/b2d_watcher.sh is the last version, run from 6 Dec 05:13Z) | `{data.data8t}/actworld/step1/b2d_watcher.sh.bak-20261201` | 9,425 | `9cfc44a5a26547df9950a0e84d49ed609cdc27e8548280f8b398fed3db886868` |
+| The watcher as it ran before 4 Dec 10:18, before the renderer-port hash guards (scripts/step1/b2d_watcher.sh is the last version, run from 6 Dec 05:13Z) | `{data.data8t}/actworld/step1/b2d_watcher.sh.bak-20261204-port` | 10,189 | `a3470ed8d3dd81913efd54842950bb5d1d0389f4994c93b10d32c66146fde335` |
+| The watcher as it ran before 4 Dec 11:55, before D+m's retry (scripts/step1/b2d_watcher.sh is the last version, run from 6 Dec 05:13Z) | `{data.data8t}/actworld/step1/b2d_watcher.sh.bak-20261204-dretry` | 11,005 | `920b97361cedfa16ea12696270c5e62836448ca8213910d34e5e201913c44f57` |
+| The watcher as it ran before 4 Dec 18:40, before D's AlpaSim came from its own job (scripts/step1/b2d_watcher.sh is the last version, run from 6 Dec 05:13Z) | `{data.data8t}/actworld/step1/b2d_watcher.sh.bak-20261206-dalp` | 11,256 | `70eeadf04f12d6ead068f900e99bcdaecf012d2f6fa38b884344f5910b5e97fd` |
 
 ## Step 2: AlpaSim 30 scenes (H22.r4, H22.r5)
 
