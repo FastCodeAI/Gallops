@@ -32,9 +32,6 @@ pickled code from the authors' repository.
 | Check 4 report | `{data.data8t}/actworld/checks/check4_parity.json` | 1,638 | `7c70725874393f6ac4457b7aaf92776622fd22630d482a27789c1277a2d165e7` |
 | Check 4, the node's pick log, reranker off (50 plans) | `{data.data8t}/actworld/step0/picks_rerank_off.jsonl` | 38,856 | `78c29291bd26d8803e00b0d1fe3720c53d6dfcae7f876aea5c326e8dd14512f5` |
 | Check 4, the node's pick log, reranker on (50 plans) | `{data.data8t}/actworld/step0/picks_rerank_on.jsonl` | 40,390 | `386c8da31aa5c9f7fbf0e338a2827d75b2684a3441f3978f9c578772f3d8e3fd` |
-
-The check 4 runs' per-sample records and plan dumps are under `{data.data8t}/actworld/paddock-runs/navsim/` by run id;
-their tracked run.json and metrics.json (valid: false, site overrides) are kept beside them, not in paddock's results.
 | H22.r1, paddock run 20261125T211525-7c6b83: run.json (valid: false, momentum override) | `{data.data8t}/actworld/check5/results/20261125T211525-7c6b83/run.json` | 2,837 | `393b433429187d1ac4f1d33d2c331821cf7b08dd6012bda5781043cd9c0ba4b5` |
 | H22.r1, paddock run: metrics.json | `{data.data8t}/actworld/check5/results/20261125T211525-7c6b83/metrics.json` | 4,028 | `b487fba2c81353307a0ff7481e122790dbafed67a1d7a2e1960a2efbd55d2c46` |
 | H22.r1, paddock run: merged scorer CSV, 12,146 scenes | `{data.data8t}/actworld/paddock-runs/navsim/actworld/20261125T211525-7c6b83/scores.csv` | 989,892 | `9d18f16ca76bf8de1832d2959d8e40b45a39123e4f40adc381bc437cdfa7a18d` |
@@ -54,6 +51,9 @@ their tracked run.json and metrics.json (valid: false, site overrides) are kept 
 | H22.r3, paddock run log | `{data.data8t}/actworld/r3/paddock_actworld_streamed_full.log` | 479 | `e38c8f3f3346f4fe68bbd3f5d487a9aee07c91b43b86c115ee4a6e2e94918302` |
 | Momentum-on parity, actworld's pick log (streamed navtest + neuroNCAP) | `{data.data8t}/actworld/momentum_parity/picks_actworld_off.jsonl` | 322,584 | `b919b869f7a6dc2eb133cd0fb53e2f3671a3b68dffa082c8b0c663aeaf7a3a26` |
 | Draft `[models.actworld]` entry for the queue's site config (not applied) | `{data.data8t}/actworld/queue_site_actworld.toml` | 2,026 | `8290a8ba4b847b505427982d615cd2491809f9789e64c315ac6afe03ec5b5f18` |
+
+The check 4 runs' per-sample records and plan dumps are under `{data.data8t}/actworld/paddock-runs/navsim/` by run id;
+their tracked run.json and metrics.json (valid: false, site overrides) are kept beside them, not in paddock's results.
 
 ## Step 1: the four-way gate (H22.step1)
 
