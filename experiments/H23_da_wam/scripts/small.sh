@@ -71,7 +71,8 @@ case "${1:-}" in
     # Drive-JEPA's encoder: V-JEPA 2.0 ViT-L, full fine-tune (no LoRA), as released Drive-JEPA was trained
     export VJEPA_VERSION=2.0 IMAGE_ARCHITECTURE=vit_large USE_LORA=False
     export POSTTRAJ_FUTURE_ENABLED=True POSTTRAJ_STAGE2_ENABLED=false POSTTRAJ_JOINT_ENABLED=true
-    export POSTTRAJ_JOINT_WARMUP_EPOCHS=2 POSTTRAJ_JOINT_RAMP_EPOCHS=2
+    # 2 + 2 of 10 epochs, as r1; a 1-epoch pipeline test sets both to 0 so the anchor loss runs at least once
+    export POSTTRAJ_JOINT_WARMUP_EPOCHS="${POSTTRAJ_JOINT_WARMUP_EPOCHS:-2}" POSTTRAJ_JOINT_RAMP_EPOCHS="${POSTTRAJ_JOINT_RAMP_EPOCHS:-2}"
     export POSTTRAJ_STAGE2_ANCHOR_CACHE_ROOT="$DA_WAM_METRIC_CACHE_ROOT/anchors_scores_v1_full_fp16"
     export EXPERIMENT_NAME="${EXPERIMENT_NAME:-h23_frozen}"
     exec bash "$DAWAM_TREE/navsim_v1/scripts/training/run_posttraj_future_stageA.sh" \
