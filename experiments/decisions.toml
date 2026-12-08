@@ -204,7 +204,7 @@ decision = """The encoder + generator + scorer checkpoint trained on KITScenes f
 AlpaSim regress); its checkpoints stay a research record, not for deployment."""
 by = ["Siddesh"]
 evidence = ["H07.exp3"]
-source = "branch train/drivejepa-kitscenes, docs/drivejepa-kitscenes.md"
+source = "experiments/H07_encoder_lora/README.md"
 
 [[decision]]
 id = "D19"
@@ -228,3 +228,62 @@ evidence = ["H02.timing", "H07.exp3"]
 next = ["H01"]
 baseline = "released Drive-JEPA; the 4-camera stack (`H01.four-camera-planner`) went through the gate by hand on 21, 27 and 28 Oct (overall HOLD, no pair regressed) with a paddock adapter not yet committed"
 source = "Naren, 6 Nov 2026"
+
+[[decision]]
+id = "D21"
+date = 2026-11-30
+short = "Camera memory closed (negative); memory lane closed"
+decision = """Closed (negative). Camera-history memory for the scorer did not pass the go/no-go probe. The follow-up \
+memory designs (H19, H17, H20) also did not justify adoption. Memory lane closed 30 Nov."""
+by = ["Siddesh"]
+evidence = ["H05.r2"]
+source = "Siddesh, 30 Nov 2026"
+
+[[decision]]
+id = "D22"
+date = 2026-11-30
+short = "Prediction memory closed (negative)"
+decision = """Closed (negative). The per-path prediction memory (H19) did not justify adoption: offline it beat the \
+same layer wiped every moment by a fifth of the gain set beforehand as useful, and at the gate both arms held with no \
+closed-loop gain, carried against wiped neutral on all six benchmarks. Part of the memory lane closed on 30 Nov (D21)."""
+by = ["Siddesh"]
+evidence = ["H19.r3", "H19.r3-a-s0"]
+source = "Siddesh, 30 Nov 2026"
+
+[[decision]]
+id = "D23"
+date = 2026-11-30
+short = "Generator and scorer memory closed (negative)"
+decision = """Closed (negative). The memory read by both the generator and the scorer (H17) did not justify adoption: \
+over 50 AlpaSim scenes the memory model scored 0.7464 against the starting model's 0.7574, and on the 20 scenes never \
+used before it scored 0.6353 against 0.7644, against it by the rule written beforehand. Part of the memory lane closed \
+on 30 Nov (D21)."""
+by = ["Siddesh"]
+evidence = ["H17.closed-loop"]
+source = "Siddesh, 30 Nov 2026"
+
+[[decision]]
+id = "D24"
+date = 2026-11-30
+short = "Motion history closed (negative)"
+decision = """Closed (negative). The car's own motion history, read by the generator and the scorer (H20), did not \
+justify adoption: with the history shown, the mean over 30 AlpaSim scenes was 0.7771 against the starting model's \
+0.7527 and 0.8431 for the same training with the history hidden; the rule written beforehand needed 0.8194 and a win \
+over the hidden copy, and failed both. Part of the memory lane closed on 30 Nov (D21)."""
+by = ["Siddesh"]
+evidence = ["H20.r1"]
+source = "Siddesh, 30 Nov 2026"
+
+[[decision]]
+id = "D25"
+date = 2026-11-30
+short = "Corrects D21: camera memory not significant"
+decision = """Closed (negative). Camera history beyond 1 s showed no significant improvement; the camera frame from 1 s \
+ago improved speed RMSE by 0.0134 m/s [0.0082, 0.0186], possibly just the extra 128 numbers. The step-0 probe met its \
+pre-written rule on only 1 of 8 comparisons, which is consistent with chance, and the control put even that gain on \
+the car's own past, not the camera: camera history beyond 1 s added −0.0009 m/s [−0.0045, +0.0025], an interval that \
+includes zero. No window predicted braking better than one moment. The camera layer was therefore not built. The \
+follow-up memory designs (H19, H17, H20) also did not justify adoption. Memory lane closed 30 Nov."""
+by = ["Siddesh"]
+evidence = ["H05.r2"]
+source = "Siddesh, 30 Nov 2026. Corrects D21, whose text said the probe did not pass: probe.json returned GO."

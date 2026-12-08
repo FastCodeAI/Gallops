@@ -37,7 +37,7 @@ indexed now, and the record moves into the folder when the branch merges.
 | [H02](H02_smallest_valid_gate/CARD.md) | Smallest valid gate: subset size per benchmark from the spread of past paired runs | enabler | Naren | 20 Oct – 21 Oct 2026 | ☑️ done | [H02_smallest_valid_gate/](H02_smallest_valid_gate/) |
 | [H03](H03_shared_store_and_tags/CARD.md) | One shared folder and group; every checkpoint tagged by weights sha256 with full metadata | enabler | Naren | 21 Oct 2026 | ⏳ running | [H03_shared_store_and_tags/](H03_shared_store_and_tags/) |
 | [H04](H04_subscore_scorer_navsim/CARD.md) | Training the scorer on the sub-scores closes the base's NAVSIM gap | hypothesis | Navvrat, Siddesh | 22 Oct 2026 | ⏳ running | [H04_subscore_scorer_navsim/](H04_subscore_scorer_navsim/) |
-| [H05](H05_ssm_memory/CARD.md) | A state-space memory layer makes plans steadier and reactions earlier | hypothesis | Naren | 21 Oct 2026 | 📝 planned | [H05_ssm_memory/](H05_ssm_memory/) |
+| [H05](H05_ssm_memory/CARD.md) | A state-space memory layer makes plans steadier and reactions earlier | hypothesis | Naren, Siddesh | 21 Oct – 5 Nov 2026 | 🗑 dropped | [H05_ssm_memory/](H05_ssm_memory/) |
 | [H06](H06_global_read/CARD.md) | The global read is what makes a model brake for the crossing car | hypothesis | Navvrat | 19 Oct 2026 | ⏳ running | [H06_global_read/](H06_global_read/) |
 | [H07](H07_encoder_lora/CARD.md) | A LoRA on the encoder closes the domain gap: the KITScenes gain holds in closed loop and on the base's encoder | hypothesis | Siddesh | 16 Oct 2026 | ⏳ running | [H07_encoder_lora/](H07_encoder_lora/) |
 | [H08](H08_sideways_velocity_fov/CARD.md) | Real sideways velocity and a matched camera field of view are free gains | hypothesis | Naren | 21 Oct 2026 | ⏳ running | [H08_sideways_velocity_fov/](H08_sideways_velocity_fov/) |
@@ -45,8 +45,11 @@ indexed now, and the record moves into the folder when the branch merges.
 | [H10](H10_pdm_terms/CARD.md) | One set of PDM-style terms on every benchmark, combined by NAVSIM's formula (paddock #102) | enabler | Naren | 21 Oct – 22 Oct 2026 | ☑️ done | [H10_pdm_terms/](H10_pdm_terms/) |
 | [H11](H11_hugsim/CARD.md) | HUGSIM trial beside neuroNCAP, checked by reproducing WA-JEPA's published 0.4462 | enabler | Navvrat | 21 Oct 2026 | ⏳ running | [H11_hugsim/](H11_hugsim/) |
 | [H14](H14_aux_heads/CARD.md) | Auxiliary prediction heads on Drive-JEPA's refiner, fine-tuned on nuScenes train | hypothesis | Shreedhar | 20 Oct 2026 | ⏳ running | [H14_aux_heads/](H14_aux_heads/) |
+| [H17](H17_generator_scorer_memory/CARD.md) | A memory read by both the generator and the scorer, trained with them, picks better paths | hypothesis | Siddesh | 7 Nov – 20 Nov 2026 | 🗑 dropped | [H17_generator_scorer_memory/](H17_generator_scorer_memory/) |
 | [H18](H18_fact_scorer_navsim_lead/CARD.md) | The sub-score agent-look model's architecture, trained from scratch on NAVSIM + LEAD with a per-waypoint fact scorer | hypothesis | Navvrat | 18 Nov 2026 | ⏳ running | [H18_fact_scorer_navsim_lead/](H18_fact_scorer_navsim_lead/) |
-| [H21](H21_actworld/CARD.md) | ActWorld-JEPA's plan-conditioned reranker on released Drive-JEPA | hypothesis | Siddesh | 26 Nov 2026 | ⏳ running | [H21_actworld/](H21_actworld/) |
+| [H19](H19_prediction_memory/CARD.md) | Carrying the planner's output embeddings across moments makes the picker steadier and earlier | hypothesis | Naren, Siddesh | 5 Nov 2026 | 🗑 dropped | [H19_prediction_memory/](H19_prediction_memory/) |
+| [H20](H20_motion_history/CARD.md) | The car's own motion over the last 4 s, read by the generator and the scorer, makes the driving better | hypothesis | Siddesh | 17 Nov – 20 Nov 2026 | 🗑 dropped | [H20_motion_history/](H20_motion_history/) |
+| [H21](H21_reach_look_six_views/CARD.md) | One planner that proposes and judges, with a reach look over 6 views x 4 frames, trained on NAVSIM + LEAD | hypothesis | Navvrat | 25 Nov 2026 | ⏳ running | [H21_reach_look_six_views/](H21_reach_look_six_views/) |
 <!-- /experiments:index -->
 
 ## Enablers
@@ -77,9 +80,14 @@ tier's 3 neuroNCAP episodes can fail a checkpoint but cannot ship one.
 |---|---|---|---|---|---|---|---|---|---|---|
 | 20 Oct 2026 | [H02.timing](H02_smallest_valid_gate/CARD.md) | `740335c800e2` | all | ⚪ 0.875 → 0.875 | ⚪ 3.222 → 3.222 | ⚪ 2.497 → 2.497 | ⚪ 3.175 → 3.175 | ⚪ | — | ⏸ **HOLD** |
 | 28 Oct 2026 | [H07.exp3](H07_encoder_lora/CARD.md) | `91e13bc38aa7` | all | 🔴 0.8572 → 0.7533 | 🟢 2.5375 → 0.9204 | 🟢 2.4314 → 0.9152 | ⚪ 3.6792 → 2.7265 | 🔴 59.0360 → 0.2686 | 🔴 0.4344 → 0.1158 | ⛔ **FAIL** |
+| 6 Nov 2026 | [H19.r3-a-s0](H19_prediction_memory/CARD.md) | `0679ea453b97` | quick | ⚪ 0.857 → 0.858 | 🟢 2.537 → 2.292 | ⚪ 2.431 → 2.336 | ⚪ 3.179 → 2.533 | ▫️ 37.670 → 28.141 | ▫️ 0.929 → 0.967 | ⏸ **HOLD** |
+| 6 Nov 2026 | [H19.r3-a-s0](H19_prediction_memory/CARD.md) | `0679ea453b97` | closed | — | — | — | ⚪ 3.679 → 3.404 | ⚪ 59.036 → 68.512 | ⚪ 0.434 → 0.394 | ⏸ **HOLD** |
+| 6 Nov 2026 | [H19.r3-b-s0](H19_prediction_memory/CARD.md) | `dfd944c1c3f1` | quick | ⚪ 0.857 → 0.856 | 🟢 2.537 → 2.261 | 🟢 2.431 → 2.288 | ⚪ 3.179 → 4.213 | ▫️ 37.670 → 16.400 | ▫️ 0.929 → 1.000 | ⏸ **HOLD** |
+| 6 Nov 2026 | [H19.r3-b-s0](H19_prediction_memory/CARD.md) | `dfd944c1c3f1` | closed | — | — | — | ⚪ 3.679 → 3.531 | ⚪ 59.036 → 45.964 | ⚪ 0.434 → 0.508 | ⏸ **HOLD** |
 | 20 Nov 2026 | [H01.four-camera-planner](H01_four_camera_base/CARD.md) | `f8ce667cdcd7` | all | ⚪ 0.8572 → 0.8440 | 🟢 2.5375 → 2.0010 | 🟢 2.4314 → 2.0570 | ⚪ 3.6792 → 3.2800 | ⚪ 59.0360 → 80.2351 | ⚪ 0.4162 → 0.4503 | ⏸ **HOLD** |
 | 20 Nov 2026 | [H04.subscore-agent-look](H04_subscore_scorer_navsim/CARD.md) | `92185265cee9` | all | ⚪ 0.8572 → 0.8534 | 🟢 2.5375 → 2.1215 | 🟢 2.4314 → 2.1509 | ⚪ 3.6792 → 3.6915 | ⚪ 59.0360 → 40.8048 | ⚪ 0.4162 → 0.4391 | ⏸ **HOLD** |
 | 20 Nov 2026 | [H18.fact-scorer](H18_fact_scorer_navsim_lead/CARD.md) | `12ab840ef813` | all | 🔴 0.8572 → 0.8067 | ⚪ 2.5375 → 2.8596 | 🟢 2.4314 → 2.1173 | ⚪ 3.6792 → 3.9265 | ⚪ 59.0360 → 87.9614 | ⚪ 0.4162 → 0.1317 | ⛔ **FAIL** |
+| 2 Dec 2026 | [H21.reach-look](H21_reach_look_six_views/CARD.md) | `5b44d9b08cb8` | all | 🔴 0.8572 → 0.8112 | ⚪ 2.5375 → 2.4707 | 🔴 2.4314 → 2.7737 | 🔴 3.6792 → 2.1900 | ⚪ 59.0360 → 66.2067 | ⚪ 0.4162 → 0.3307 | ⛔ **FAIL** |
 <!-- /experiments:gate -->
 
 ## Decision log
@@ -110,6 +118,11 @@ What the team decided, in date order, on what evidence. It is kept in
 | **D18** | 28 Oct 2026 | **KITScenes exp 3 fails the gate.** The encoder + generator + scorer checkpoint trained on KITScenes fails the gate (NAVSIM, Bench2Drive and AlpaSim regress); its checkpoints stay a research record, not for deployment. | Siddesh | [H07.exp3](H07_encoder_lora/CARD.md) | — |
 | **D19** | 6 Nov 2026 | **H12 and H13 removed.** The nuScenes scene selector (H12) and the Alpamayo teacher (H13) are not this repo's work: #19 and #18 closed unmerged, and their records are removed, as they served no experiment here. The two IDs stay retired, never reused; the code is at those PRs' heads. | Naren | — | — |
 | **D20** | 6 Nov 2026 | **Base: released Drive-JEPA.** The base is released Drive-JEPA, not the 4-camera stack D11 named. The queue's baselines are already released Drive-JEPA, so every gate comparison is against the base. Navvrat runs the stack through the gate next. Records from before this decision say `the base` for that stack. | Naren | [H02.timing](H02_smallest_valid_gate/CARD.md), [H07.exp3](H07_encoder_lora/CARD.md) | [H01](H01_four_camera_base/CARD.md) |
+| **D21** | 30 Nov 2026 | **Camera memory closed (negative); memory lane closed.** Closed (negative). Camera-history memory for the scorer did not pass the go/no-go probe. The follow-up memory designs (H19, H17, H20) also did not justify adoption. Memory lane closed 30 Nov. | Siddesh | [H05.r2](H05_ssm_memory/CARD.md) | — |
+| **D22** | 30 Nov 2026 | **Prediction memory closed (negative).** Closed (negative). The per-path prediction memory (H19) did not justify adoption: offline it beat the same layer wiped every moment by a fifth of the gain set beforehand as useful, and at the gate both arms held with no closed-loop gain, carried against wiped neutral on all six benchmarks. Part of the memory lane closed on 30 Nov (D21). | Siddesh | [H19.r3](H19_prediction_memory/CARD.md), [H19.r3-a-s0](H19_prediction_memory/CARD.md) | — |
+| **D23** | 30 Nov 2026 | **Generator and scorer memory closed (negative).** Closed (negative). The memory read by both the generator and the scorer (H17) did not justify adoption: over 50 AlpaSim scenes the memory model scored 0.7464 against the starting model's 0.7574, and on the 20 scenes never used before it scored 0.6353 against 0.7644, against it by the rule written beforehand. Part of the memory lane closed on 30 Nov (D21). | Siddesh | [H17.closed-loop](H17_generator_scorer_memory/CARD.md) | — |
+| **D24** | 30 Nov 2026 | **Motion history closed (negative).** Closed (negative). The car's own motion history, read by the generator and the scorer (H20), did not justify adoption: with the history shown, the mean over 30 AlpaSim scenes was 0.7771 against the starting model's 0.7527 and 0.8431 for the same training with the history hidden; the rule written beforehand needed 0.8194 and a win over the hidden copy, and failed both. Part of the memory lane closed on 30 Nov (D21). | Siddesh | [H20.r1](H20_motion_history/CARD.md) | — |
+| **D25** | 30 Nov 2026 | **Corrects D21: camera memory not significant.** Closed (negative). Camera history beyond 1 s showed no significant improvement; the camera frame from 1 s ago improved speed RMSE by 0.0134 m/s [0.0082, 0.0186], possibly just the extra 128 numbers. The step-0 probe met its pre-written rule on only 1 of 8 comparisons, which is consistent with chance, and the control put even that gain on the car's own past, not the camera: camera history beyond 1 s added −0.0009 m/s [−0.0045, +0.0025], an interval that includes zero. No window predicted braking better than one moment. The camera layer was therefore not built. The follow-up memory designs (H19, H17, H20) also did not justify adoption. Memory lane closed 30 Nov. | Siddesh | [H05.r2](H05_ssm_memory/CARD.md) | — |
 <!-- /experiments:decisions -->
 
 ## How to read the results
@@ -162,6 +175,7 @@ command line serve every experiment and are listed as shared.
 |---|---|---|
 | `gallops.checkpoint` | — | shared |
 | `gallops.cli` | — | shared |
+| `gallops.compat` | H05.r1 | experiment |
 | `gallops.config` | — | shared |
 | `gallops.data.nuscenes_real` | GC06.v3_nusc, GC07.sighted-v1, GC08.v6-r1a-loso0075, GC08.v6-r1b-all | experiment |
 | `gallops.data.rerank` | GC01.kitscenes-train-h128-t1 | experiment |
@@ -203,6 +217,17 @@ command line serve every experiment and are listed as shared.
 | `gallops.expert.rounds` | GC03.s3 | experiment |
 | `gallops.expert.scenarios` | GC03.stageA | experiment |
 | `gallops.expert.teacher` | GC08.v6-r1a-loso0075, GC08.v6-r1b-all, GC08.v6-r2-short | experiment |
+| `gallops.memory.align` | H19.r2 | experiment |
+| `gallops.memory.cache` | H05.r1 | experiment |
+| `gallops.memory.checks` | H05.r1 | experiment |
+| `gallops.memory.evaluate` | H19.r3 | experiment |
+| `gallops.memory.grade` | H19.r1 | experiment |
+| `gallops.memory.inputs` | H05.r1 | experiment |
+| `gallops.memory.model` | H19.r3 | experiment |
+| `gallops.memory.probe` | H05.r2 | experiment |
+| `gallops.memory.probe_control` | H05.r2 | experiment |
+| `gallops.memory.ticks` | H05.r1 | experiment |
+| `gallops.memory.train` | H19.r3 | experiment |
 | `gallops.recipe` | — | shared |
 | `gallops.train.export` | GC03.stageA, GC03.v4, GC03.s1, GC03.s2, GC03.s3 | experiment |
 | `gallops.train.frame_cache` | GC08.v6-r1a-loso0075, GC08.v6-r1b-all, GC08.v6-r2-short | experiment |

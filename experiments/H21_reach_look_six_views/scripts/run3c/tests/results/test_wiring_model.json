@@ -1,0 +1,104 @@
+{
+ "V1": {
+  "passed": true,
+  "number": {
+   "tokens": [
+    6,
+    2,
+    16,
+    32,
+    256
+   ],
+   "poses": [
+    [
+     32,
+     8,
+     3
+    ],
+    [
+     32,
+     8,
+     3
+    ],
+    [
+     32,
+     8,
+     3
+    ],
+    [
+     32,
+     8,
+     3
+    ]
+   ],
+   "facts": [
+    "cutin_raw",
+    "hit",
+    "lane_raw",
+    "left_route",
+    "offroad",
+    "red",
+    "stop",
+    "ttc_raw",
+    "wrong_way"
+   ],
+   "aux_keys": [
+    "pred_agents_states",
+    "pred_area_logit",
+    "pred_map_aux"
+   ]
+  }
+ },
+ "V2": {
+  "passed": true,
+  "number": "max |reach output| 0.0; planner identical with / without: True"
+ },
+ "V3": {
+  "passed": true,
+  "number": "steps 1-5 bitwise equal on all 9 facts: True; steps 6-8 max change 1.095e+00"
+ },
+ "V4": {
+  "passed": true,
+  "number": "waypoint 2's next-round token max change 1.428e-03"
+ },
+ "V5": {
+  "passed": true,
+  "number": "planner poses and facts bitwise equal after pool reads of 129 and 40 paths: True (the planner has no input from pool tokens)"
+ },
+ "V6": {
+  "passed": true,
+  "number": "hit / closeness / cut-in / off road bitwise equal: True; other stream changed (max 1.274e+00, it reads the pose code)"
+ },
+ "V7": {
+  "passed": true,
+  "number": "loss scene+path 0.539136 vs constant 0.539136, max grad diff 4.7e-10; grad on an anchor unlabelled in one scene 0.0; on non-shared pool rows 0.0"
+ },
+ "V8_control": {
+  "passed": true,
+  "number": "copy with a dummy score.w_p: V8 fails, as it must -- score/metres-head names: ['score.w_p']; Score/MonotoneQ modules: []; default-pick outputs require grad: False; pick score requires grad: False; pose-update fact input width 9 (facts_code 9); other-stream head outputs 5; no metres fact: True"
+ },
+ "V8_q_names": {
+  "passed": true,
+  "number": "12 trainable names match '.q.', all agent_decoder sa.q / ca.q: True: ['agent_decoder.d.layers.0.sa.q.weight', 'agent_decoder.d.layers.0.sa.q.bias', 'agent_decoder.d.layers.0.ca.q.weight', 'agent_decoder.d.layers.0.ca.q.bias', 'agent_decoder.d.layers.1.sa.q.weight', 'agent_decoder.d.layers.1.sa.q.bias', 'agent_decoder.d.layers.1.ca.q.weight', 'agent_decoder.d.layers.1.ca.q.bias', 'agent_decoder.d.layers.2.sa.q.weight', 'agent_decoder.d.layers.2.sa.q.bias', 'agent_decoder.d.layers.2.ca.q.weight', 'agent_decoder.d.layers.2.ca.q.bias']"
+ },
+ "V8": {
+  "passed": true,
+  "number": "score/metres-head names: []; Score/MonotoneQ modules: []; default-pick outputs require grad: False; pick score requires grad: False; pose-update fact input width 9 (facts_code 9); other-stream head outputs 5; no metres fact: True"
+ },
+ "V9": {
+  "passed": true,
+  "number": "poses sent to the labeller require grad: False; fact outputs' gradient on each round's poses: [0.0, 0.0, 0.0, 0.0]"
+ },
+ "V10": {
+  "passed": true,
+  "number": "model has no offset parameter/buffer: True; train.py planner fact-loss calls pass offset None: ['fr = L.facts(pl[\"facts_raw\"][r], pl[\"facts\"][r], tg, ok_d, w_rule, None)']"
+ },
+ "V11": {
+  "passed": true,
+  "number": "train-mode and eval-mode planner outputs bitwise equal: True"
+ },
+ "V17": {
+  "passed": true,
+  "number": "equal to Run 3B's planner loss where nearest-per-teacher is already one to one: 25 cases, max |diff| 0.00e+00; 25 cases differ only by the match"
+ }
+}

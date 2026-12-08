@@ -10,8 +10,8 @@
   <a href=".github/workflows/check.yml"><img src="https://img.shields.io/badge/gate-make_check_in_CI-555555.svg" alt="Gate: make check in CI"></a>
 <!-- experiments:badges -->
   <a href="#gap-closing-experiments"><img src="https://img.shields.io/badge/gap_closing-8_experiments-2E8B4E.svg" alt="gap closing: 8 experiments"></a>
-  <a href="#hypothesis-experiments"><img src="https://img.shields.io/badge/hypotheses-9_open_or_tested-1F6FEB.svg" alt="hypotheses: 9 open or tested"></a>
-  <a href="experiments/README.md#regression-gate-log"><img src="https://img.shields.io/badge/gated_checkpoints-5-B4560A.svg" alt="gated checkpoints: 5"></a>
+  <a href="#hypothesis-experiments"><img src="https://img.shields.io/badge/hypotheses-12_open_or_tested-1F6FEB.svg" alt="hypotheses: 12 open or tested"></a>
+  <a href="experiments/README.md#regression-gate-log"><img src="https://img.shields.io/badge/gated_checkpoints-8-B4560A.svg" alt="gated checkpoints: 8"></a>
   <a href="#where-we-are"><img src="https://img.shields.io/badge/gallops_version-none_yet-555555.svg" alt="gallops version: none yet"></a>
 <!-- /experiments:badges -->
 </p>
@@ -27,8 +27,8 @@ with its data, code, checkpoint sha256, results and gate verdicts.
 <!-- experiments:status -->
 - **Base model:** released Drive-JEPA; the 4-camera stack (`H01.four-camera-planner`) went through the gate by hand on 21, 27 and 28 Oct (overall HOLD, no pair regressed) with a paddock adapter not yet committed.
 - **Shipped version:** none yet. A version is earned by a gate SHIP ([how](docs/experiments.md#versions)).
-- **Last gate run:** 20 Nov · [H01.four-camera-planner](experiments/H01_four_camera_base/CARD.md) · ⏸ **HOLD**.
-- **In progress:** 8 hypotheses, 3 enablers. Next by priority: [H05](experiments/H05_ssm_memory/CARD.md) State-space memory.
+- **Last gate run:** 2 Dec · [H21.reach-look](experiments/H21_reach_look_six_views/CARD.md) · ⛔ **FAIL** — regressed on nuScenes, NAVSIM, neuroNCAP.
+- **In progress:** 8 hypotheses, 3 enablers.
 <!-- /experiments:status -->
 
 <a id="training-so-far"></a>
@@ -59,13 +59,16 @@ One structural change each, judged against the base by paddock's regression gate
 |---|---|---|---|---|---|---|
 | [**H01**](experiments/H01_four_camera_base/CARD.md) | 4-camera stack (WA-JEPA + DJ planner) | Navvrat | ⏳ running | NAVSIM navtest EPDMS, human filter 87.78 → **85.27** (n=12,146 scenes) | ●●○○ moderate · adapted, open-loop | ⏸ **HOLD** 20 Nov |
 | [**H04**](experiments/H04_subscore_scorer_navsim/CARD.md) | Sub-score scorer, NAVSIM gap | Navvrat, Siddesh | ⏳ running | NAVSIM navtest EPDMS, human filter, locked pick 87.78 → **87.30** (n=12,146 scenes) | ●●○○ moderate · adapted, open-loop | ⏸ **HOLD** 20 Nov |
-| [**H05**](experiments/H05_ssm_memory/CARD.md) | State-space memory | Naren | 📝 planned | — | — | — |
+| [**H05**](experiments/H05_ssm_memory/CARD.md) | State-space memory | Naren, Siddesh | 🗑 dropped | offline human speed at +2 s, RMSE, events slice: camera history k = 4 vs k = 2 with the car state now only 0.5001 → **0.4992** (n=3,302 moments) | ●●○○ moderate · open-loop | — |
 | [**H06**](experiments/H06_global_read/CARD.md) | Global read and side braking | Navvrat | ⏳ running | NAVSIM score, global read off 0.870 → **0.852** (n=500 scenes) | ●●○○ moderate · no-record, open-loop | — |
 | [**H07**](experiments/H07_encoder_lora/CARD.md) | Encoder LoRA, domain gap | Siddesh | ⏳ running | KITScenes pick ADE (3 s), m 2.372 → **1.879** (n=223 moments) | ●●○○ moderate · adapted, open-loop | ⛔ **FAIL** 28 Oct |
 | [**H08**](experiments/H08_sideways_velocity_fov/CARD.md) | Sideways velocity and camera FOV | Naren | ⏳ running | KITScenes ADE (m), cropped 3.222 → **2.521** (n=223 keyframes) | ●●○○ moderate · open-loop | — |
 | [**H14**](experiments/H14_aux_heads/CARD.md) | Aux heads on the refiner | Shreedhar | ⏳ running | nuScenes picked-plan L2 at 3 s, m 3.760 → **2.934** (n=2,996 keyframes) | ●●○○ moderate · adapted, open-loop | — |
+| [**H17**](experiments/H17_generator_scorer_memory/CARD.md) | Generator and scorer memory | Siddesh | 🗑 dropped | AlpaSim scene_score 0.7574 → **0.7464** (n=50 scenes) | ●●○○ moderate · adapted | — |
 | [**H18**](experiments/H18_fact_scorer_navsim_lead/CARD.md) | Fact scorer, NAVSIM + LEAD | Navvrat | ⏳ running | NAVSIM navtest EPDMS, human filter 87.78 → **86.35** (n=12,146 scenes) | ●●○○ moderate · adapted, open-loop | ⛔ **FAIL** 20 Nov |
-| [**H21**](experiments/H21_actworld/CARD.md) | ActWorld reranker on released DJ | Siddesh | ⏳ running | NAVSIM navtest EPDMS, human filter 87.78 → **87.92** (n=12,146 scenes) | ●●○○ moderate · adapted, selected-on-report, open-loop | — |
+| [**H19**](experiments/H19_prediction_memory/CARD.md) | Prediction memory | Naren, Siddesh | 🗑 dropped | offline P1: mean strict PDM grade of the pick, (a) carried L=4 0.86715 → **0.86827** (n=15,320 samples) | ●●○○ moderate · open-loop | ⏸ **HOLD** 6 Nov |
+| [**H20**](experiments/H20_motion_history/CARD.md) | Car motion history | Siddesh | 🗑 dropped | AlpaSim mean windowed score, 30 scenes, history shown (line written beforehand 0.8194, not met) 0.7527 → **0.7771** (n=30 scenes) | ●●○○ moderate | — |
+| [**H21**](experiments/H21_reach_look_six_views/CARD.md) | Reach look, 6 views x 4 frames | Navvrat | ⏳ running | NAVSIM EPDMS 0.8572 → **0.8112** (n=1,018 tokens) | ●●○○ moderate · adapted, open-loop | ⛔ **FAIL** 2 Dec |
 <!-- /experiments:hypotheses -->
 
 **Strength:** ●●●● proof · ●●●○ strong · ●●○○ moderate · ●○○○ argued · ○○○○ unverified.
