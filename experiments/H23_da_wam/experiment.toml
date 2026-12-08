@@ -1,9 +1,9 @@
-# H22 -- per-path predicted futures for the scorer (DA-WAM, arXiv 2608.19085) on the released Drive-JEPA base. Owner Mitish.
-# Sources: paper numbers from arXiv 2608.19085 v3; the baseline is released Drive-JEPA, as in H21.
+# H23 -- per-path predicted futures for the scorer (DA-WAM, arXiv 2608.19085) on the released Drive-JEPA base. Owner Mitish.
+# Sources: paper numbers from arXiv 2608.19085 v3; the baseline is released Drive-JEPA, as in H22 (ActWorld, Siddesh).
 # The rules for every field are in docs/experiments.md; src/gallops/experiments.py validates them.
 
 schema = 1
-id = "H22"
+id = "H23"
 title = "Scoring each path on its own predicted future (DA-WAM) picks safer paths than scoring the scene alone"
 short = "Per-path future latents (DA-WAM)"
 track = "hypothesis"
@@ -15,15 +15,15 @@ verdict = "none"
 question = """Drive-JEPA's scorer judges all 32 paths from the same scene features; it never sees what \
 each path would lead to. DA-WAM (arXiv 2608.19085) predicts a short future latent per path and scores the path on \
 it. Does DA-WAM drive better than released Drive-JEPA, open and closed loop? First the authors' released weights, \
-as H21 tested ActWorld; then our own training of it (Drive-JEPA planner, V-JEPA 2.1 + LoRA r32, EMA target)."""
+as H22 tested ActWorld; then our own training of it (Drive-JEPA planner, V-JEPA 2.1 + LoRA r32, EMA target)."""
 hypothesis = """DA-WAM scores higher than released Drive-JEPA on AlpaSim's 30 scenes, with more scenes better \
 than worse, and is not lower on neuroNCAP 15 and Bench2Drive 7. Refuted if AlpaSim is equal or lower."""
-predictions = "experiments/H22_da_wam/PREDICTIONS.md"
-narrative = "experiments/H22_da_wam/README.md"
+predictions = "experiments/H23_da_wam/PREDICTIONS.md"
+narrative = "experiments/H23_da_wam/README.md"
 parents = []  # released Drive-JEPA / DA-WAM code
 
 [[runs]]
-id = "H22.r1"
+id = "H23.r1"
 label = "Small scale: DA-WAM trained as released (Drive-JEPA planner, V-JEPA 2.1 + LoRA), stage 1 Joint30 (A2) then the safety round (A3); 10% of navtrain, 10 epochs, seed 0, one GPU"
 started = 2026-12-07
 start_from = "V-JEPA 2.1 ViT-L released weights (frozen, fresh LoRA r32 on Q and V); planner, predictor and scorer from scratch"
@@ -32,4 +32,4 @@ frozen = ["V-JEPA 2.1 base weights", "EMA target encoder (updated by EMA, not by
 
   [runs.code]
   modules = ["gallops.drivejepa_wajepa.code"]
-  as_run = ["experiments/H22_da_wam/scripts/"]
+  as_run = ["experiments/H23_da_wam/scripts/"]

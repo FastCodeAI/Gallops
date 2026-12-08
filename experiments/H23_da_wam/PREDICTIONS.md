@@ -1,8 +1,9 @@
-# H22 — predictions, written before the first run
+# H23 — predictions, written before the first run
 
 **Commit this file before anything trains.** Its commit date is the evidence that the predictions
 came first; a prediction written after the result is not one.
 
+- **Renumbered 2026-12-08 from H22 to H23, before main:** Siddesh's ActWorld record took H22 first (PR #43). Only the id changed; every prediction stands as committed. ActWorld is cited below by its new id, H22.
 - **Written:** 2026-12-07, by Mitish. **Revised 2026-12-07, before any training:** the base moved from H04
   (WA-JEPA, frozen) to DA-WAM as the paper built it (released Drive-JEPA planner, V-JEPA 2.1 + LoRA r32,
   EMA target), so the work depends on no one else's data; the H04 version is run r2, later.
@@ -27,8 +28,8 @@ Seen before this revision: training losses, and C's epoch-0 val score in its cra
 
 **Revised again 2026-12-07 (night), before any navtest score: C and A2-nojoint stopped, P1, P2 and P4 dropped.**
 Whether a future helps at all is already answered: by the paper's own ablation (93.31 -> 93.46) and, for an
-imagined future in our setting, by H21 (ActWorld-JEPA, AlpaSim 0.571 -> 0.562). The question left is the one
-H22 asks of the team's base (cameras -> encoder -> 32 plans -> scorer -> drive the best, i.e. Drive-JEPA):
+imagined future in our setting, by H22 (ActWorld-JEPA, AlpaSim 0.571 -> 0.562). The question left is the one
+H23 asks of the team's base (cameras -> encoder -> 32 plans -> scorer -> drive the best, i.e. Drive-JEPA):
 does DA-WAM (A2, then A3) beat released Drive-JEPA, above all in closed loop. So the test is P3, P5 and P6.
 
 ## What will be measured
@@ -45,18 +46,18 @@ One seed at small scale cannot separate +0.15 from noise; small scale is a filte
 
 ## Benchmarks after training (written 2026-12-07, after the small runs started, before any result)
 
-The same matrix as H21's ActWorld test, through Paddock, against released Drive-JEPA, with and without momentum:
+The same matrix as H22's ActWorld test, through Paddock, against released Drive-JEPA, with and without momentum:
 
 | Kind | Benchmark | Scale | Role |
 |---|---|---|---|
-| Open loop | KITScenes, nuScenes, NAVSIM | as H21 | filter |
+| Open loop | KITScenes, nuScenes, NAVSIM | as H22 (ActWorld) | filter |
 | Closed loop | neuroNCAP | 15 crash tests (200 only if AlpaSim passes) | check |
 | Closed loop | Bench2Drive | 7 routes (220 only if AlpaSim passes) | check |
 | Closed loop | **AlpaSim** | **30 scenes** | **decider** |
 
 | # | Benchmark | Metric | Baseline | Counts as support if | Counts as refuted if |
 |---|---|---|---|---|---|
-| P5 | AlpaSim, 30 scenes | mean score | released Drive-JEPA, same settings | DA-WAM higher, and more scenes better than worse | equal or lower (H21's ActWorld: 0.571 -> 0.562, dropped) |
+| P5 | AlpaSim, 30 scenes | mean score | released Drive-JEPA, same settings | DA-WAM higher, and more scenes better than worse | equal or lower (H22's ActWorld: 0.571 -> 0.562, dropped) |
 | P6 | neuroNCAP 15, Bench2Drive 7 | score, DS | released Drive-JEPA | not lower | lower |
 
 Order: released DA-WAM weights first (the paper's own model, no training), then our full-run checkpoint.

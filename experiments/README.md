@@ -50,7 +50,7 @@ indexed now, and the record moves into the folder when the branch merges.
 | [H19](H19_prediction_memory/CARD.md) | Carrying the planner's output embeddings across moments makes the picker steadier and earlier | hypothesis | Naren, Siddesh | 5 Nov 2026 | 🗑 dropped | [H19_prediction_memory/](H19_prediction_memory/) |
 | [H20](H20_motion_history/CARD.md) | The car's own motion over the last 4 s, read by the generator and the scorer, makes the driving better | hypothesis | Siddesh | 17 Nov – 20 Nov 2026 | 🗑 dropped | [H20_motion_history/](H20_motion_history/) |
 | [H21](H21_reach_look_six_views/CARD.md) | One planner that proposes and judges, with a reach look over 6 views x 4 frames, trained on NAVSIM + LEAD | hypothesis | Navvrat | 25 Nov 2026 | ⏳ running | [H21_reach_look_six_views/](H21_reach_look_six_views/) |
-| [H22](H22_da_wam/CARD.md) | Scoring each path on its own predicted future (DA-WAM) picks safer paths than scoring the scene alone | hypothesis | Mitish | 7 Dec 2026 | 📝 planned | [H22_da_wam/](H22_da_wam/) |
+| [H23](H23_da_wam/CARD.md) | Scoring each path on its own predicted future (DA-WAM) picks safer paths than scoring the scene alone | hypothesis | Mitish | 7 Dec 2026 | 📝 planned | [H23_da_wam/](H23_da_wam/) |
 <!-- /experiments:index -->
 
 ## Enablers
@@ -193,7 +193,7 @@ command line serve every experiment and are listed as shared.
 | `gallops.drivejepa_b2d.write_checkpoint` | GC04.split-v4, GC04.final | experiment |
 | `gallops.drivejepa_wajepa.agent_decoder_data` | H04.agent-decoder | experiment |
 | `gallops.drivejepa_wajepa.agent_targets` | H04.agent-decoder | experiment |
-| `gallops.drivejepa_wajepa.code` | H01.four-camera-planner, H04.agent-decoder, H04.subscore-agent-look, H22.r1 | experiment |
+| `gallops.drivejepa_wajepa.code` | H01.four-camera-planner, H04.agent-decoder, H04.subscore-agent-look, H23.r1 | experiment |
 | `gallops.drivejepa_wajepa.dump_tokens` | H01.four-camera-planner | experiment |
 | `gallops.drivejepa_wajepa.eval_navtest` | H01.four-camera-planner, H04.subscore-agent-look | experiment |
 | `gallops.drivejepa_wajepa.extract_agents` | H04.agent-decoder | experiment |

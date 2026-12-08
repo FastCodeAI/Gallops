@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# H22 small scale: DA-WAM's released code (LeapWM/da-wam 2a97caf) + overlay recipes/dawam_paper/overlay/small,
+# H23 small scale: DA-WAM's released code (LeapWM/da-wam 2a97caf) + overlay recipes/dawam_paper/overlay/small,
 # on a seeded 10% of navtrain (98 train + 21 val logs), one GPU. Every path comes from the environment, so this
 # file names no machine root (tests/test_portability.py):
 #

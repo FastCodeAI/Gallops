@@ -1,4 +1,4 @@
-# H22 — Per-path future latents for the scorer (DA-WAM)
+# H23 — Per-path future latents for the scorer (DA-WAM)
 
 **Owner:** Mitish · **Started:** 2026-12-07 · **Status:** planned
 

@@ -1,4 +1,4 @@
-"""H22: one OpenScene sensor_blobs tree, as links, over several partial copies.
+"""H23: one OpenScene sensor_blobs tree, as links, over several partial copies.
 
 This site's copies of navtrain's camera images are partial: navtrain ships only the frames it reads, and two
 downloads hold different parts (checked 7 Dec on the 10% split: 82% of scenes have t - 0.5 s, t and t + 0.5 s
