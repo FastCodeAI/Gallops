@@ -20,168 +20,168 @@
 [[pair]]
 bench = "kitscenes"
 subset = "kitscenes"
-baseline = "drivejepa:<D+m run id, fresh drivejepa --baseline>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
-candidate = "actworld:<A+m run id, actworld --baseline>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261201T004858-d4e371"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T082125-759388"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 
 # kitscenes: D -> A
 [[pair]]
 bench = "kitscenes"
 subset = "kitscenes"
-baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
-candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261201T014244-f2a77e"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T085240-372825"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 
 # nuscenes: D+m -> A+m
 [[pair]]
 bench = "nuscenes"
 subset = "nuscenes"
-baseline = "drivejepa:<D+m run id, fresh drivejepa --baseline>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
-candidate = "actworld:<A+m run id, actworld --baseline>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261130T211213-46948f"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T071457-aab2e3"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 
 # nuscenes: D -> A
 [[pair]]
 bench = "nuscenes"
 subset = "nuscenes"
-baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
-candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261201T011111-f134a2"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T083047-db0fa6"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 
 # navsim: D+m -> A+m
 [[pair]]
 bench = "navsim"
 subset = "navsim"
-baseline = "drivejepa:<D+m run id, fresh drivejepa --baseline>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
-candidate = "actworld:<A+m run id, actworld --baseline>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261130T203116-f1e39f"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T071002-ada3d1"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 
 # navsim: D -> A
 [[pair]]
 bench = "navsim"
 subset = "navsim"
-baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
-candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261201T005644-258ce3"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T082933-1cba26"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 
 # neuroncap_quick: D+m -> A+m
 [[pair]]
 bench = "neuroncap"
 subset = "neuroncap_quick"
-baseline = "drivejepa:<D+m run id, fresh drivejepa --baseline>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
-candidate = "actworld:<A+m run id, actworld --baseline>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261130T210145-52f521"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T071317-aa0fe0"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 can_ship = false
 
 # neuroncap_quick: D -> A
 [[pair]]
 bench = "neuroncap"
 subset = "neuroncap_quick"
-baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
-candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261201T010926-462693"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T083037-5600de"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 can_ship = false
 
 # neuroncap: D+m -> A+m
 [[pair]]
 bench = "neuroncap"
 subset = "neuroncap"
-baseline = "drivejepa:<D+m run id, fresh drivejepa --baseline>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
-candidate = "actworld:<A+m run id, actworld --baseline>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261204T061125-46fd4e"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T114058-72096c"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 
 # neuroncap: D -> A
 [[pair]]
 bench = "neuroncap"
 subset = "neuroncap"
-baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
-candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261201T023930-d9c719"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T100848-cc1c6d"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 
 # bench2drive_quick: D+m -> A+m
 [[pair]]
 bench = "bench2drive"
 subset = "bench2drive_quick"
-baseline = "drivejepa:<D+m run id, fresh drivejepa --baseline>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
-candidate = "actworld:<A+m run id, actworld --baseline>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261204T044602-4a1e15"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T081808-0b1827"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 can_ship = false
 
 # bench2drive_quick: D -> A
 [[pair]]
 bench = "bench2drive"
 subset = "bench2drive_quick"
-baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
-candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261201T012009-a2f77f"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T083527-006b39"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 can_ship = false
 
 # bench2drive: D+m -> A+m
 [[pair]]
 bench = "bench2drive"
 subset = "bench2drive"
-baseline = "drivejepa:<D+m run id, fresh drivejepa --baseline>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
-candidate = "actworld:<A+m run id, actworld --baseline>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261204T050331-0ebf38"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T114039-5cf868"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 can_ship = false
 
 # bench2drive: D -> A
 [[pair]]
 bench = "bench2drive"
 subset = "bench2drive"
-baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
-candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261201T015337-ff71ab"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T100740-57acc4"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 can_ship = false
 
 # alpasim_quick: D+m -> A+m
 [[pair]]
 bench = "alpasim"
 subset = "alpasim_quick"
-baseline = "drivejepa:<D+m run id, fresh drivejepa --baseline>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
-candidate = "actworld:<A+m run id, actworld --baseline>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261201T003944-303d00"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T081923-829222"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 can_ship = false
 
 # alpasim_quick: D -> A
 [[pair]]
 bench = "alpasim"
 subset = "alpasim_quick"
-baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
-candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261201T013429-2b6947"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T084240-d38953"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 can_ship = false
 
 # alpasim: D+m -> A+m
 [[pair]]
 bench = "alpasim"
 subset = "alpasim"
-baseline = "drivejepa:<D+m run id, fresh drivejepa --baseline>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
-candidate = "actworld:<A+m run id, actworld --baseline>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261204T061641-486de8"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T114113-91586a"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
 
 # alpasim: D -> A
 [[pair]]
 bench = "alpasim"
 subset = "alpasim"
-baseline = "drivejepa:<D run id, --env DRIVEJEPA_MOMENTUM=off>"
-baseline_results = "{paddock_site}/queue/checkouts/<commit of the D job>/results"
-candidate = "actworld:<A run id, --env DRIVEJEPA_MOMENTUM=off>"
-candidate_results = "{paddock_site}/queue/checkouts/<commit of the A jobs>/results"
+baseline = "drivejepa:20261206T051227-1165da"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "actworld:20261204T100909-5f3f81"
+candidate_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
