@@ -87,6 +87,29 @@ prior is low, since H22 (ActWorld) and the released DA-WAM both failed this Alpa
 
 **Decision:** P7 and P8 supported -> the safety round, then the full recipe. Otherwise H23 closes as refuted.
 
+## Released weights, Bench2Drive 30 routes (written 2026-12-10, before the run)
+
+**Seen before this was written:** Bench2Drive 7 (the gate's subset) 51.8 -> 65.4, NEUTRAL (MDE 63.8); an earlier
+run of the same DA-WAM weights on those 7 scored 76.3, Drive-JEPA's three runs 59.0 / 49.6 / 51.8. Then,
+exploratory: 13 more routes (the gate's seeded draw at n = 20, less the 7), each model once. Over the 20:
+44.9 -> 55.3, 10 better / 4 same / 6 worse, paired t 1.17 (MDE 26.2). Not a result: the routes were added
+after the first 7 were seen.
+
+**Setup:** the gate's seeded draw at n = 30 (`tools/gate_subsets.py`, `balanced_pick`, seed 20261022), which holds
+the 20 above and 10 routes neither model has driven:
+14194, 17598, 17655, 18356, 1956, 2373, 24211, 24258, 24294, 24785, 2539, 26406, 26458, 2668, 26944, 27506, 27529,
+28111, 2844, 2847, 2989, 3074, 3255, 3482, 3520, 3676, 3712, 3717, 3800, 4183.
+Both models run fresh on all 30, once each, one after the other, through the same Paddock config: released
+DA-WAM (`dawam`) and released Drive-JEPA (`drivejepa`). No earlier route result is reused. Paired by route.
+
+| # | Benchmark | Metric | Baseline | Counts as support if | Counts as refuted if |
+|---|---|---|---|---|---|
+| P9 | Bench2Drive, 30 routes | driving score | released Drive-JEPA, run alongside | mean higher, more routes better than worse, and paired t >= 2.045 (df 29, 5 %, two-sided) | mean equal or lower, or no more routes better than worse |
+
+Between the two (higher, but t < 2.045) is a tie, as the gate would read it. A route counts as the same if the
+scores are within 1 point. Prior: a tie that leans to DA-WAM, from the 20 routes; this run decides whether that
+lean holds on routes not chosen after seeing results.
+
 ## Controls
 
 - C: the same model and training with the future off, so a gain is the future's, not the setup's.
