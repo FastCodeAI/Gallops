@@ -50,7 +50,7 @@ indexed now, and the record moves into the folder when the branch merges.
 | [H19](H19_prediction_memory/CARD.md) | Carrying the planner's output embeddings across moments makes the picker steadier and earlier | hypothesis | Naren, Siddesh | 5 Nov 2026 | 🗑 dropped | [H19_prediction_memory/](H19_prediction_memory/) |
 | [H20](H20_motion_history/CARD.md) | The car's own motion over the last 4 s, read by the generator and the scorer, makes the driving better | hypothesis | Siddesh | 17 Nov – 20 Nov 2026 | 🗑 dropped | [H20_motion_history/](H20_motion_history/) |
 | [H21](H21_reach_look_six_views/CARD.md) | One planner that proposes and judges, with a reach look over 6 views x 4 frames, trained on NAVSIM + LEAD | hypothesis | Navvrat | 25 Nov 2026 | ⏳ running | [H21_reach_look_six_views/](H21_reach_look_six_views/) |
-| [H23](H23_da_wam/CARD.md) | Scoring each path on its own predicted future (DA-WAM) picks safer paths than scoring the scene alone | hypothesis | Mitish | 7 Dec 2026 | 📝 planned | [H23_da_wam/](H23_da_wam/) |
+| [H23](H23_da_wam/CARD.md) | Scoring each path on its own predicted future (DA-WAM) picks safer paths than scoring the scene alone | hypothesis | Mitish | 7 Dec 2026 | ⏳ running | [H23_da_wam/](H23_da_wam/) |
 <!-- /experiments:index -->
 
 ## Enablers
@@ -89,6 +89,7 @@ tier's 3 neuroNCAP episodes can fail a checkpoint but cannot ship one.
 | 20 Nov 2026 | [H04.subscore-agent-look](H04_subscore_scorer_navsim/CARD.md) | `92185265cee9` | all | ⚪ 0.8572 → 0.8534 | 🟢 2.5375 → 2.1215 | 🟢 2.4314 → 2.1509 | ⚪ 3.6792 → 3.6915 | ⚪ 59.0360 → 40.8048 | ⚪ 0.4162 → 0.4391 | ⏸ **HOLD** |
 | 20 Nov 2026 | [H18.fact-scorer](H18_fact_scorer_navsim_lead/CARD.md) | `12ab840ef813` | all | 🔴 0.8572 → 0.8067 | ⚪ 2.5375 → 2.8596 | 🟢 2.4314 → 2.1173 | ⚪ 3.6792 → 3.9265 | ⚪ 59.0360 → 87.9614 | ⚪ 0.4162 → 0.1317 | ⛔ **FAIL** |
 | 2 Dec 2026 | [H21.reach-look](H21_reach_look_six_views/CARD.md) | `5b44d9b08cb8` | all | 🔴 0.8572 → 0.8112 | ⚪ 2.5375 → 2.4707 | 🔴 2.4314 → 2.7737 | 🔴 3.6792 → 2.1900 | ⚪ 59.0360 → 66.2067 | ⚪ 0.4162 → 0.3307 | ⛔ **FAIL** |
+| 8 Dec 2026 | [H23.released](H23_da_wam/CARD.md) | `7aa1d473c2a6` | all | 🔴 0.857 → 0.795 | ⚪ 2.517 → 2.120 | ⚪ 2.431 → 2.382 | ⚪ 3.679 → 2.997 | ⚪ 51.76 → 65.43 | ▫️ 0.498 → 0.444 | ⛔ **FAIL** |
 <!-- /experiments:gate -->
 
 ## Decision log
