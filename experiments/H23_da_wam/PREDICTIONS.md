@@ -110,6 +110,26 @@ Between the two (higher, but t < 2.045) is a tie, as the gate would read it. A r
 scores are within 1 point. Prior: a tie that leans to DA-WAM, from the 20 routes; this run decides whether that
 lean holds on routes not chosen after seeing results.
 
+## r2, two larger closed-loop sets (written 2026-12-13, before any r2 benchmark finished)
+
+**Seen before this was written:** everything above, the released weights' Bench2Drive 30 (P9: 40.9 -> 56.2, t 2.20,
+16 better / 7 same / 7 worse, GAIN), and r2's training log (10 epochs, val score 0.918 at the last). No benchmark
+result of r2: its gate had started on KITScenes. Mitish asked for both, because P8's 15 pairs and 7 routes are too
+few to show anything but a large change.
+
+**Setup:** r2's last epoch, after the gate and AlpaSim 30 end, one run at a time (scripts/bench_frozen_extra.sh).
+neuroNCAP has 20 official scenario-scene pairs (25 were asked for; 20 is all there are): all 20, 2 runs each, paired
+with the same runs of H22's Drive-JEPA (20261207T064622-a9117d, 10 runs each). Bench2Drive: P9's 30 routes, once
+each, paired with P9's Drive-JEPA run (20261211T042406-8d2206).
+
+| # | Benchmark | Metric | Baseline | Counts as support if | Counts as refuted if |
+|---|---|---|---|---|---|
+| P10 | neuroNCAP, 20 pairs x 2 runs | NCAP score | released Drive-JEPA (H22's run) | not lower (no REGRESSION) | a REGRESSION |
+| P11 | Bench2Drive, 30 routes | driving score | released Drive-JEPA (P9's run) | as P9: higher, more routes better than worse, t >= 2.045 | equal or lower, or no more routes better than worse |
+
+P7 and P8 still decide H23. P11 also says where the released weights' Bench2Drive gain came from: if r2 repeats it,
+the per-path future is a likely cause; if not, it more likely came from DA-WAM's encoder and training.
+
 ## Controls
 
 - C: the same model and training with the future off, so a gain is the future's, not the setup's.
