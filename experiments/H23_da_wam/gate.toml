@@ -4,8 +4,8 @@
 # Written by `python -m tools.gate smoke --model dawam --baseline <drivejepa's queue runs> --tier all` on 8 Dec 2026
 # (manifest.toml of the gate folder dawam-released-fix; scripts/bench_queue2.sh); overall FAIL, H23.released's
 # [[runs.gate]]. The baselines are released Drive-JEPA's runs in the queue checkout at paddock 9ace6b50 (H22's D+m and
-# the queue's own), named by results store; the candidate runs are in the mitish/dawam checkout's results/
-# (untracked there). {paddock_site} is the queue's site root; gallops does not resolve it.
+# the queue's own), named by results store; the candidate runs are in the mitish/dawam checkout's results/,
+# except the three quick pairs, whose run.json and metrics.json are in the archive POINTERS.md names. {paddock_site} is the queue's site root; gallops does not resolve it.
 # The AlpaSim pair prints CONFIG DIFFERS on driver_profile alone; see the gate note for the re-pair with it allowed.
 
 

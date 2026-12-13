@@ -90,6 +90,7 @@ tier's 3 neuroNCAP episodes can fail a checkpoint but cannot ship one.
 | 20 Nov 2026 | [H18.fact-scorer](H18_fact_scorer_navsim_lead/CARD.md) | `12ab840ef813` | all | 🔴 0.8572 → 0.8067 | ⚪ 2.5375 → 2.8596 | 🟢 2.4314 → 2.1173 | ⚪ 3.6792 → 3.9265 | ⚪ 59.0360 → 87.9614 | ⚪ 0.4162 → 0.1317 | ⛔ **FAIL** |
 | 2 Dec 2026 | [H21.reach-look](H21_reach_look_six_views/CARD.md) | `5b44d9b08cb8` | all | 🔴 0.8572 → 0.8112 | ⚪ 2.5375 → 2.4707 | 🔴 2.4314 → 2.7737 | 🔴 3.6792 → 2.1900 | ⚪ 59.0360 → 66.2067 | ⚪ 0.4162 → 0.3307 | ⛔ **FAIL** |
 | 8 Dec 2026 | [H23.released](H23_da_wam/CARD.md) | `7aa1d473c2a6` | all | 🔴 0.857 → 0.795 | ⚪ 2.517 → 2.120 | ⚪ 2.431 → 2.382 | ⚪ 3.679 → 2.997 | ⚪ 51.76 → 65.43 | ▫️ 0.498 → 0.444 | ⛔ **FAIL** |
+| 13 Dec 2026 | [H23.r2](H23_da_wam/CARD.md) | `2be2f7c9c948` | all | 🔴 0.857 → 0.833 | 🟢 2.517 → 1.619 | 🟢 2.431 → 2.157 | ⚪ 3.679 → 3.391 | ⚪ 51.76 → 61.87 | ▫️ 0.498 → 0.580 | ⛔ **FAIL** |
 <!-- /experiments:gate -->
 
 ## Decision log

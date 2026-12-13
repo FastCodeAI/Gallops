@@ -1,0 +1,74 @@
+# H23.r2's gate pairs (DA-WAM's parts on a frozen released Drive-JEPA): `python -m tools.gate check gate_frozen.toml`,
+# from a paddock checkout at branch mitish/dawam (be04b39: the adapter with the DAWAM_ENCODER switch).
+#
+# Written by `python -m tools.gate smoke --model dawam --tier all` on 13 Dec 2026 (manifest.toml of the gate folder
+# dawam-frozen; scripts/bench_frozen.sh); overall FAIL, H23.r2's [[runs.gate]]. Same baselines as gate.toml.
+# The three quick pairs' run.json and metrics.json are in the archive POINTERS.md names, not in paddock's results/.
+# The AlpaSim pairs print CONFIG DIFFERS.
+
+[[pair]]
+bench = "kitscenes"
+baseline = "drivejepa:20261201T004858-d4e371"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "dawam:20261213T052847-987c7e"
+subset = "kitscenes"
+
+[[pair]]
+bench = "nuscenes"
+baseline = "drivejepa:20261130T211213-46948f"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "dawam:20261213T053252-752ad4"
+subset = "nuscenes"
+
+[[pair]]
+bench = "navsim"
+baseline = "drivejepa:20261130T203116-f1e39f"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "dawam:20261213T053848-772cd7"
+subset = "navsim"
+
+[[pair]]
+bench = "neuroncap"
+baseline = "drivejepa:20261130T210145-52f521"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "dawam:20261213T054534-bc2fbd"
+subset = "neuroncap_quick"
+can_ship = false
+
+[[pair]]
+bench = "bench2drive"
+baseline = "drivejepa:20261204T044602-4a1e15"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "dawam:20261213T055219-b4fcf4"
+subset = "bench2drive_quick"
+can_ship = false
+
+[[pair]]
+bench = "alpasim"
+baseline = "drivejepa:20261201T003944-303d00"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "dawam:20261213T060019-477dda"
+subset = "alpasim_quick"
+can_ship = false
+
+[[pair]]
+bench = "neuroncap"
+baseline = "drivejepa:20261204T061125-46fd4e"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "dawam:20261213T060512-343d90"
+subset = "neuroncap"
+
+[[pair]]
+bench = "bench2drive"
+baseline = "drivejepa:20261204T050331-0ebf38"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "dawam:20261213T064219-156fa8"
+subset = "bench2drive"
+can_ship = false
+
+[[pair]]
+bench = "alpasim"
+baseline = "drivejepa:20261204T061641-486de8"
+baseline_results = "{paddock_site}/queue/checkouts/9ace6b507a2bb4ccb72e3808de86e3400b90400f/results"
+candidate = "dawam:20261213T070349-bd33e7"
+subset = "alpasim"

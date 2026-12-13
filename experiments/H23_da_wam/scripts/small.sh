@@ -5,6 +5,7 @@
 #
 #   DAWAM_TREE     the built tree: python -m gallops.drivejepa_wajepa.code --drivejepa <da-wam checkout>
 #                  --overlay recipes/dawam_paper/overlay/small --out $DAWAM_TREE
+#                  then python scripts/navtrain_small.py $DAWAM_TREE (the 10% split's scene list)
 #   DAWAM_OUT      where caches, checkpoints and logs go (needs ~40 GB for the small cache)
 #   MODEL_ENV      the Python 3.9 environment (torch for this GPU, mmcv-full 1.7.2, navsim's requirements)
 #   OPENSCENE_DATA_ROOT  navsim_logs/trainval, sensor_blobs/trainval, maps

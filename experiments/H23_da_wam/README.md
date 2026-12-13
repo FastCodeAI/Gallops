@@ -26,40 +26,62 @@ above all in closed loop.
   dataloader on 40 of 40 NAVSIM scenes.
 - **H23.r1:** the paper's recipe trained by us on 10 % of navtrain (A2, then the safety round A3), as a cheap
   filter. Its control arm was stopped when the team's base became released Drive-JEPA.
-- **H23.r2:** the idea alone. Released Drive-JEPA is loaded and frozen, and only DA-WAM's two new parts
-  (future predictor and scorer, 13.3 M parameters) train on all of navtrain. The 32 paths stay Drive-JEPA's own,
-  so any change comes from the pick. The training cache is built; training waits for the shared GPU.
-- **Bench2Drive beyond 7 routes:** the 7-route gate pair is too small to see anything (MDE 63.8). An
-  exploratory 20-route comparison led to a fresh 30-route run of both models, its rule (P9) written first.
+- **H23.r2, the frozen model:** released Drive-JEPA is loaded and frozen, and only DA-WAM's two new parts (future
+  predictor and scorer, 13.3 M parameters) train, on all of navtrain for 10 epochs. The paths come from
+  Drive-JEPA's own frozen planner; training can change only which one is picked.
+- **More closed-loop routes:** the gate's 7 Bench2Drive routes are too few to see anything (MDE 63.8). 13 more
+  routes gave a tie (20 routes, exploratory), so both models drove a fresh set of 30 with the rule written first
+  (P9). r2 later drove the same 30 (P11) and neuroNCAP's 20 pairs (P10).
 
 ## What it showed
 
-Measured, released weights against released Drive-JEPA (paired; t clustered on the independent unit):
+Measured, against released Drive-JEPA (paired; t clustered on the independent unit):
 
-| Benchmark | Drive-JEPA | DA-WAM | t | MDE | Gate |
-|---|---:|---:|---:|---:|---|
-| NAVSIM v2 EPDMS (126 logs) | 0.857 | 0.795 | −5.47 | 0.032 | REGRESSION |
-| KITScenes ADE, m (117 scenes) | 2.517 | 2.120 | 1.83 | 0.612 | NEUTRAL |
-| nuScenes L2, m (143 units) | 2.431 | 2.382 | 0.42 | 0.335 | NEUTRAL |
-| neuroNCAP 15 (0–5) | 3.68 | 3.00 | −1.04 | 1.97 | NEUTRAL |
-| Bench2Drive 7 (driving score) | 51.8 | 65.4 | 0.72 | 63.8 | NEUTRAL |
-| AlpaSim 10 | 0.498 | 0.444 | −0.66 | 0.258 | NEUTRAL (driver_profile allowed) |
-| **AlpaSim 30** (the prediction's test) | 0.571 | 0.488 | −1.24 | 0.194 | not a gate pair |
+| Benchmark | Drive-JEPA | Released DA-WAM | t | Frozen model (r2) | t | r2's verdict |
+|---|---:|---:|---:|---:|---:|---|
+| **AlpaSim 30** (decides H23) | 0.571 | 0.488 | −1.24 | **0.683** | 2.04 | NEUTRAL, just short |
+| **Bench2Drive 30** | 40.9 | 56.2 | 2.20 | **55.1** | 2.49 | GAIN |
+| neuroNCAP 20 (0–5) | 4.01 | not run | | 3.79 | −0.63 | NEUTRAL |
+| NAVSIM v2 EPDMS | 0.857 | 0.795 | −5.47 | 0.833 | −3.60 | **REGRESSION** |
+| KITScenes ADE, m | 2.517 | 2.120 | 1.83 | 1.619 | 4.67 | GAIN |
+| nuScenes L2, m | 2.431 | 2.382 | 0.42 | 2.157 | 2.42 | GAIN |
+| neuroNCAP 15 (0–5) | 3.68 | 3.00 | −1.04 | 3.39 | −0.63 | NEUTRAL |
+| Bench2Drive 7 | 51.8 | 65.4 | 0.72 | 61.9 | 0.51 | NEUTRAL |
+| AlpaSim 10 | 0.498 | 0.444 | −0.66 | 0.580 | 0.57 | CONFIG DIFFERS |
 
-- **The gate FAILs** on NAVSIM. The loss is mostly lane keeping (0.960 to 0.903) and driving direction
-  (0.986 to 0.928). It is far beyond the MDE, so it is not chance.
-- **The prediction is refuted for the released weights:** on AlpaSim 30 it is lower, with 9 scenes better and
-  9 worse. Off-road rose from 10 % to 17 % of scenes, and at-fault crashes from 10 % to 13 %.
-- **Bench2Drive is the one closed-loop test that leans to DA-WAM:** 20 routes 44.9 to 55.3 (t 1.17, not
-  significant, exploratory). The 30-route run decides whether that lean holds.
+The small sets (7, 10, 15) are the gate's; each sits inside the larger set, which is the one to read.
+
+- **The frozen model passed all four of its rules.** AlpaSim 30 (P7): 12 scenes better, 14 the same, 4 worse.
+  neuroNCAP 15 and Bench2Drive 7 (P8) and neuroNCAP 20 (P10): no regression. Bench2Drive 30 (P11): 17 better,
+  7 the same, 6 worse.
+- **The gate still FAILs it, on NAVSIM v2 alone.** Time to collision and comfort are worse beyond chance, and
+  progress is better: it drives a little more boldly. nuScenes comfort is worse too.
+- **The closed-loop gains are mostly progress.** On AlpaSim 30 and Bench2Drive 30, progress rose beyond chance;
+  crashes and off-road did not change beyond chance.
+- **The released weights** fail the gate on NAVSIM and their AlpaSim rule (P5: 9 scenes better, 9 worse), but gain
+  on Bench2Drive 30 (P9: 16 better, 7 the same, 7 worse).
 - **Our small model (r1, A3)** loses on NAVSIM (0.741) and ties on KITScenes and nuScenes, as expected from a
   tenth of the data.
 
-Argued, not measured: the released weights differ from Drive-JEPA in more than the future (V-JEPA 2.1 with LoRA,
-their own training), so these runs test the paper's model, not the idea on our base. r2 tests the idea.
+## What this does not show
+
+- **That predicting the future causes the gain.** The same training with the future off (control C) was not run, so
+  a better-trained scorer could explain it.
+- **That the gain is DA-WAM's parts alone.** Paddock's two adapters differ: DA-WAM's keeps the car's sideways
+  velocity and acceleration in the input, as NAVSIM's own data does, where Drive-JEPA's sets both to zero; and
+  Drive-JEPA runs with its momentum-aware selection on, which DA-WAM does not have. Either could move the scores.
+  PREDICTIONS.md's "only the pick can change" holds for training, not for this comparison.
+- **How stable it is.** One training run (seed 0) and one drive per route. Both Bench2Drive 30 gains share one
+  Drive-JEPA run, so if that run was unlucky, both look better than they are.
 
 ## Decision
 
-None yet. The gate FAILs the released weights, so they are not adopted. Still running: Bench2Drive 30 (P9) and
-r2's training (P7, P8). If r2 is flat or worse, H23 closes as negative; if it passes, the safety round, then the
-full recipe.
+**Promising, not proven. H23 stays open.** The released weights are not adopted. The frozen model is kept as a
+candidate for the final architecture: closed loop improved on Bench2Drive and regressed nowhere (Mitish,
+13 Dec 2026). It cannot close as positive while the gate FAILs.
+
+Next, in order:
+
+1. Drive-JEPA with the same inputs as the frozen model, on AlpaSim 30 and Bench2Drive 30: no training needed.
+2. The frozen model trained with the future off (control C), on the same sets.
+3. The safety round, which P7 and P8 passing calls for, aimed at the NAVSIM loss; then the gate again.

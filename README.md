@@ -11,7 +11,7 @@
 <!-- experiments:badges -->
   <a href="#gap-closing-experiments"><img src="https://img.shields.io/badge/gap_closing-8_experiments-2E8B4E.svg" alt="gap closing: 8 experiments"></a>
   <a href="#hypothesis-experiments"><img src="https://img.shields.io/badge/hypotheses-13_open_or_tested-1F6FEB.svg" alt="hypotheses: 13 open or tested"></a>
-  <a href="experiments/README.md#regression-gate-log"><img src="https://img.shields.io/badge/gated_checkpoints-9-B4560A.svg" alt="gated checkpoints: 9"></a>
+  <a href="experiments/README.md#regression-gate-log"><img src="https://img.shields.io/badge/gated_checkpoints-10-B4560A.svg" alt="gated checkpoints: 10"></a>
   <a href="#where-we-are"><img src="https://img.shields.io/badge/gallops_version-none_yet-555555.svg" alt="gallops version: none yet"></a>
 <!-- /experiments:badges -->
 </p>
@@ -27,7 +27,7 @@ with its data, code, checkpoint sha256, results and gate verdicts.
 <!-- experiments:status -->
 - **Base model:** released Drive-JEPA; the 4-camera stack (`H01.four-camera-planner`) went through the gate by hand on 21, 27 and 28 Oct (overall HOLD, no pair regressed) with a paddock adapter not yet committed.
 - **Shipped version:** none yet. A version is earned by a gate SHIP ([how](docs/experiments.md#versions)).
-- **Last gate run:** 8 Dec · [H23.released](experiments/H23_da_wam/CARD.md) · ⛔ **FAIL** — regressed on NAVSIM.
+- **Last gate run:** 13 Dec · [H23.r2](experiments/H23_da_wam/CARD.md) · ⛔ **FAIL** — regressed on NAVSIM.
 - **In progress:** 9 hypotheses, 3 enablers.
 <!-- /experiments:status -->
 
@@ -69,7 +69,7 @@ One structural change each, judged against the base by paddock's regression gate
 | [**H19**](experiments/H19_prediction_memory/CARD.md) | Prediction memory | Naren, Siddesh | 🗑 dropped | offline P1: mean strict PDM grade of the pick, (a) carried L=4 0.86715 → **0.86827** (n=15,320 samples) | ●●○○ moderate · open-loop | ⏸ **HOLD** 6 Nov |
 | [**H20**](experiments/H20_motion_history/CARD.md) | Car motion history | Siddesh | 🗑 dropped | AlpaSim mean windowed score, 30 scenes, history shown (line written beforehand 0.8194, not met) 0.7527 → **0.7771** (n=30 scenes) | ●●○○ moderate | — |
 | [**H21**](experiments/H21_reach_look_six_views/CARD.md) | Reach look, 6 views x 4 frames | Navvrat | ⏳ running | NAVSIM EPDMS 0.8572 → **0.8112** (n=1,018 tokens) | ●●○○ moderate · adapted, open-loop | ⛔ **FAIL** 2 Dec |
-| [**H23**](experiments/H23_da_wam/CARD.md) | Per-path future latents (DA-WAM) | Mitish | ⏳ running | AlpaSim scene_score 0.571 → **0.488** (n=30 scenes) | ●●○○ moderate | ⛔ **FAIL** 8 Dec |
+| [**H23**](experiments/H23_da_wam/CARD.md) | Per-path future latents (DA-WAM) | Mitish | ⏳ running | AlpaSim scene_score 0.571 → **0.683** (n=30 scenes) | ●●○○ moderate | ⛔ **FAIL** 13 Dec |
 <!-- /experiments:hypotheses -->
 
 **Strength:** ●●●● proof · ●●●○ strong · ●●○○ moderate · ●○○○ argued · ○○○○ unverified.
