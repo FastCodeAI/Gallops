@@ -32,6 +32,8 @@ mkdir -p "$NAVSIM_EXP_ROOT"
 common_train_env() {
   : "${PRETRAIN_PT_PATH:?}" "${DA_WAM_METRIC_CACHE_ROOT:?}" "${VJEPA2_CODE:?}"
   export PYTHONPATH="$VJEPA2_CODE"  # the launcher prepends the tree and its vendored vjepa2
+  # Optional: hold DAWAM_GPU_RESERVE_GB of the shared card from start-up (scripts/gpu_reserve/sitecustomize.py)
+  [[ -n "${DAWAM_GPU_RESERVE_GB:-}" ]] && export DAWAM_GPU_RESERVE_GB PYTHONPATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/gpu_reserve:$PYTHONPATH"
   export PRETRAIN_PT_PATH DA_WAM_METRIC_CACHE_ROOT
   export NUM_GPUS=1 BATCH_SIZE=8 MAX_EPOCHS="${MAX_EPOCHS:-10}" DATALOADER_NUM_WORKERS=8
   export TRAINER_STRATEGY=auto CHECKPOINT_SAVE_LAST=true CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"

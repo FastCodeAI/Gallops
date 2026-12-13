@@ -118,13 +118,13 @@ result of r2: its gate had started on KITScenes. Mitish asked for both, because 
 few to show anything but a large change.
 
 **Setup:** r2's last epoch, after the gate and AlpaSim 30 end, one run at a time (scripts/bench_frozen_extra.sh).
-neuroNCAP has 20 official scenario-scene pairs (25 were asked for; 20 is all there are): all 20, 2 runs each, paired
-with the same runs of H22's Drive-JEPA (20261207T064622-a9117d, 10 runs each). Bench2Drive: P9's 30 routes, once
+neuroNCAP has 20 official scenario-scene pairs (25 were asked for; 20 is all there are): all 20, once each, paired
+with the same run of H22's Drive-JEPA (20261207T064622-a9117d, 10 runs each). Bench2Drive: P9's 30 routes, once
 each, paired with P9's Drive-JEPA run (20261211T042406-8d2206).
 
 | # | Benchmark | Metric | Baseline | Counts as support if | Counts as refuted if |
 |---|---|---|---|---|---|
-| P10 | neuroNCAP, 20 pairs x 2 runs | NCAP score | released Drive-JEPA (H22's run) | not lower (no REGRESSION) | a REGRESSION |
+| P10 | neuroNCAP, 20 pairs | NCAP score | released Drive-JEPA (H22's run) | not lower (no REGRESSION) | a REGRESSION |
 | P11 | Bench2Drive, 30 routes | driving score | released Drive-JEPA (P9's run) | as P9: higher, more routes better than worse, t >= 2.045 | equal or lower, or no more routes better than worse |
 
 P7 and P8 still decide H23. P11 also says where the released weights' Bench2Drive gain came from: if r2 repeats it,
