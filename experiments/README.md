@@ -50,6 +50,7 @@ indexed now, and the record moves into the folder when the branch merges.
 | [H19](H19_prediction_memory/CARD.md) | Carrying the planner's output embeddings across moments makes the picker steadier and earlier | hypothesis | Naren, Siddesh | 5 Nov 2026 | 🗑 dropped | [H19_prediction_memory/](H19_prediction_memory/) |
 | [H20](H20_motion_history/CARD.md) | The car's own motion over the last 4 s, read by the generator and the scorer, makes the driving better | hypothesis | Siddesh | 17 Nov – 20 Nov 2026 | 🗑 dropped | [H20_motion_history/](H20_motion_history/) |
 | [H21](H21_reach_look_six_views/CARD.md) | One planner that proposes and judges, with a reach look over 6 views x 4 frames, trained on NAVSIM + LEAD | hypothesis | Navvrat | 25 Nov 2026 | ⏳ running | [H21_reach_look_six_views/](H21_reach_look_six_views/) |
+| [H23](H23_da_wam/CARD.md) | Scoring each path on its own predicted future (DA-WAM) picks safer paths than scoring the scene alone | hypothesis | Mitish | 7 Dec – 13 Dec 2026 | ❔ inconclusive | [H23_da_wam/](H23_da_wam/) |
 <!-- /experiments:index -->
 
 ## Enablers
@@ -88,6 +89,8 @@ tier's 3 neuroNCAP episodes can fail a checkpoint but cannot ship one.
 | 20 Nov 2026 | [H04.subscore-agent-look](H04_subscore_scorer_navsim/CARD.md) | `92185265cee9` | all | ⚪ 0.8572 → 0.8534 | 🟢 2.5375 → 2.1215 | 🟢 2.4314 → 2.1509 | ⚪ 3.6792 → 3.6915 | ⚪ 59.0360 → 40.8048 | ⚪ 0.4162 → 0.4391 | ⏸ **HOLD** |
 | 20 Nov 2026 | [H18.fact-scorer](H18_fact_scorer_navsim_lead/CARD.md) | `12ab840ef813` | all | 🔴 0.8572 → 0.8067 | ⚪ 2.5375 → 2.8596 | 🟢 2.4314 → 2.1173 | ⚪ 3.6792 → 3.9265 | ⚪ 59.0360 → 87.9614 | ⚪ 0.4162 → 0.1317 | ⛔ **FAIL** |
 | 2 Dec 2026 | [H21.reach-look](H21_reach_look_six_views/CARD.md) | `5b44d9b08cb8` | all | 🔴 0.8572 → 0.8112 | ⚪ 2.5375 → 2.4707 | 🔴 2.4314 → 2.7737 | 🔴 3.6792 → 2.1900 | ⚪ 59.0360 → 66.2067 | ⚪ 0.4162 → 0.3307 | ⛔ **FAIL** |
+| 8 Dec 2026 | [H23.released](H23_da_wam/CARD.md) | `7aa1d473c2a6` | all | 🔴 0.857 → 0.795 | ⚪ 2.517 → 2.120 | ⚪ 2.431 → 2.382 | ⚪ 3.679 → 2.997 | ⚪ 51.76 → 65.43 | ▫️ 0.498 → 0.444 | ⛔ **FAIL** |
+| 13 Dec 2026 | [H23.r2](H23_da_wam/CARD.md) | `2be2f7c9c948` | all | 🔴 0.857 → 0.833 | 🟢 2.517 → 1.619 | 🟢 2.431 → 2.157 | ⚪ 3.679 → 3.391 | ⚪ 51.76 → 61.87 | ▫️ 0.498 → 0.580 | ⛔ **FAIL** |
 <!-- /experiments:gate -->
 
 ## Decision log
@@ -123,6 +126,7 @@ What the team decided, in date order, on what evidence. It is kept in
 | **D23** | 30 Nov 2026 | **Generator and scorer memory closed (negative).** Closed (negative). The memory read by both the generator and the scorer (H17) did not justify adoption: over 50 AlpaSim scenes the memory model scored 0.7464 against the starting model's 0.7574, and on the 20 scenes never used before it scored 0.6353 against 0.7644, against it by the rule written beforehand. Part of the memory lane closed on 30 Nov (D21). | Siddesh | [H17.closed-loop](H17_generator_scorer_memory/CARD.md) | — |
 | **D24** | 30 Nov 2026 | **Motion history closed (negative).** Closed (negative). The car's own motion history, read by the generator and the scorer (H20), did not justify adoption: with the history shown, the mean over 30 AlpaSim scenes was 0.7771 against the starting model's 0.7527 and 0.8431 for the same training with the history hidden; the rule written beforehand needed 0.8194 and a win over the hidden copy, and failed both. Part of the memory lane closed on 30 Nov (D21). | Siddesh | [H20.r1](H20_motion_history/CARD.md) | — |
 | **D25** | 30 Nov 2026 | **Corrects D21: camera memory not significant.** Closed (negative). Camera history beyond 1 s showed no significant improvement; the camera frame from 1 s ago improved speed RMSE by 0.0134 m/s [0.0082, 0.0186], possibly just the extra 128 numbers. The step-0 probe met its pre-written rule on only 1 of 8 comparisons, which is consistent with chance, and the control put even that gain on the car's own past, not the camera: camera history beyond 1 s added −0.0009 m/s [−0.0045, +0.0025], an interval that includes zero. No window predicted braking better than one moment. The camera layer was therefore not built. The follow-up memory designs (H19, H17, H20) also did not justify adoption. Memory lane closed 30 Nov. | Siddesh | [H05.r2](H05_ssm_memory/CARD.md) | — |
+| **D26** | 13 Dec 2026 | **H23 closed: DA-WAM can be used in the future final architecture.** DA-WAM on a frozen released Drive-JEPA (H23.r2) can be used in the future final architecture. The base does not change now, and the registry's verdict is inconclusive, because the gate did not SHIP it. Against released Drive-JEPA it gained on Bench2Drive's 30 routes (40.9 to 55.1, t 2.49), was higher on AlpaSim's 30 scenes (0.571 to 0.683, t 2.04, just short of a GAIN) and regressed on no closed-loop set, but the gate FAILs it on NAVSIM v2 (0.857 to 0.833, t -3.60). The two adapters feed different inputs and no future-off control was run, so the gain is not shown to come from predicting the future. The authors' released weights are rejected: gate FAIL on NAVSIM (0.795), AlpaSim 30 lower (0.488). Follow-ups, not started: Drive-JEPA on the same inputs, the future-off control, the safety round. | Mitish | [H23.released](H23_da_wam/CARD.md), [H23.r2](H23_da_wam/CARD.md) | — |
 <!-- /experiments:decisions -->
 
 ## How to read the results
@@ -192,7 +196,7 @@ command line serve every experiment and are listed as shared.
 | `gallops.drivejepa_b2d.write_checkpoint` | GC04.split-v4, GC04.final | experiment |
 | `gallops.drivejepa_wajepa.agent_decoder_data` | H04.agent-decoder | experiment |
 | `gallops.drivejepa_wajepa.agent_targets` | H04.agent-decoder | experiment |
-| `gallops.drivejepa_wajepa.code` | H01.four-camera-planner, H04.agent-decoder, H04.subscore-agent-look | experiment |
+| `gallops.drivejepa_wajepa.code` | H01.four-camera-planner, H04.agent-decoder, H04.subscore-agent-look, H23.r1, H23.r2 | experiment |
 | `gallops.drivejepa_wajepa.dump_tokens` | H01.four-camera-planner | experiment |
 | `gallops.drivejepa_wajepa.eval_navtest` | H01.four-camera-planner, H04.subscore-agent-look | experiment |
 | `gallops.drivejepa_wajepa.extract_agents` | H04.agent-decoder | experiment |

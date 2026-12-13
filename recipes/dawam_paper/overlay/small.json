@@ -1,0 +1,25 @@
+{
+  "run": "small",
+  "description": "H23 small scale: DA-WAM's released code with a seeded 10% navtrain split (98 train + 21 val logs). The overlay files say H22, the id the experiment had when they ran; they are kept as run. The split's scene list (scene_filter/navtrain_small.yaml, 103,419 lines) is rebuilt into the built tree by experiments/H23_da_wam/scripts/navtrain_small.py, not kept here.",
+  "upstream": {
+    "repo": "https://github.com/LeapWM/da-wam",
+    "sha": "2a97cafde7d75f9d2e7642dc027e1432f3600cc1"
+  },
+  "files": {
+    "navsim_v1/navsim/planning/script/config/common/train_test_split/navtrain_small.yaml": {
+      "sha256": "9eea38b2fb065fbd872e00920c5e04c80e48c8b8b0867ffdd9c9b7a8541829f4",
+      "as_run_sha256": "9eea38b2fb065fbd872e00920c5e04c80e48c8b8b0867ffdd9c9b7a8541829f4",
+      "note": "new in H23: the small-scale 10% navtrain split"
+    },
+    "navsim_v1/scripts/training/run_posttraj_future_stageA.sh": {
+      "sha256": "5a2065ba6e36af9543effd6ff8187cd3918d60f5b02ad61fc58b3a05f5971212",
+      "as_run_sha256": "5a2065ba6e36af9543effd6ff8187cd3918d60f5b02ad61fc58b3a05f5971212",
+      "note": "released launcher plus H22 switches: POSTTRAJ_FUTURE_ENABLED (the no-future arm), MODEL_ENV in place of conda, extra Hydra overrides passed through, and the three machine-path defaults (exp root, OpenScene root, V-JEPA weights) made required"
+    },
+    "navsim_v1/navsim/planning/training/dataset.py": {
+      "as_run_sha256": "03e5b7591102ae0a4ec76b718a430f81d0176a874a094e65aecafd688c397ab1",
+      "note": "released file plus H22's skip of a scene whose camera image is missing on this site (counted and logged)",
+      "sha256": "03e5b7591102ae0a4ec76b718a430f81d0176a874a094e65aecafd688c397ab1"
+    }
+  }
+}

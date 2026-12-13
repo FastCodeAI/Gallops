@@ -1,0 +1,5 @@
+# H22 small scale: navtrain's split with the 10% scene filter
+defaults:
+  - scene_filter: navtrain_small
+
+data_split: trainval
