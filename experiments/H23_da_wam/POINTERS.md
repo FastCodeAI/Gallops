@@ -39,6 +39,7 @@ Siddesh's ActWorld record (see README). A2's checkpoint, which A3 started from, 
 | r1 (A3) against Drive-JEPA, nuScenes | `{data.dawam}/bench/ours_nuscenes.json` | 5,707 | `d31b0963aa14e43e224c5ee38fc55296b056873a49378870e351e2b6ebd6e0ab` |
 | r2's gate manifest (`gate_frozen.toml` here is this file with the queue's root as a template) | `{runs}/gate/smoke/dawam-frozen/manifest.toml` | 2,301 | `0ab691b8d82992153767ab0a9f8d2670fe3c165fe9c992c5f2eb776b5da5eb97` |
 | `tools.gate check` on it, as JSON (overall FAIL) | `{data.dawam}/bench/frozen_all.json` | 48,050 | `53f698f83f413475ffadc73af3becd97d944ff1d633c50a3445b027fc863b473` |
+| r2, the gate's AlpaSim 10, re-paired with `--allow-config driver_profile` (NEUTRAL) | `{data.dawam}/bench/frozen_alpasim10_allow_driver_profile.json` | 5,603 | `a1e68077088b10fd6b5d156072ab2621189ceb6d341cf57c7e13b1bad7c6cf45` |
 | r2, AlpaSim 30 against H22's Drive-JEPA run | `{data.dawam}/bench/frozen_alpasim30_compare.json` | 5,727 | `6d7fc5b3988e43921673e2757e5133ab69ab757f81203655c81dd65272363ba6` |
 | r2, AlpaSim 30, per-scene records (run 20261213T072701-6703a2) | `{runs}/alpasim/dawam/20261213T072701-6703a2/samples.jsonl` | 19,065 | `437ff3ff3328099ed0e6f6a6893430b50d4e40d95fd2670c817b8a4c3870c57a` |
 | r2, neuroNCAP 20 against H22's Drive-JEPA run | `{data.dawam}/bench/frozen_ncap20_compare.json` | 2,425 | `01c5c15189080bd9257390f1208e6f3ec02888f575caf16f47c6cefacfa45d81` |

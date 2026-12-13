@@ -1,6 +1,6 @@
 # H23 — Per-path future latents for the scorer (DA-WAM)
 
-**Owner:** Mitish · **Started:** 2026-12-07 · **Status:** running
+**Owner:** Mitish · **Started:** 2026-12-07 · **Status:** done, verdict inconclusive, closed 13 Dec 2026 (D26)
 
 The facts — runs, data, checkpoints, results, gate verdicts — live in
 [experiment.toml](experiment.toml) and are rendered into the repository README. This page is the
@@ -47,7 +47,7 @@ Measured, against released Drive-JEPA (paired; t clustered on the independent un
 | nuScenes L2, m | 2.431 | 2.382 | 0.42 | 2.157 | 2.42 | GAIN |
 | neuroNCAP 15 (0–5) | 3.68 | 3.00 | −1.04 | 3.39 | −0.63 | NEUTRAL |
 | Bench2Drive 7 | 51.8 | 65.4 | 0.72 | 61.9 | 0.51 | NEUTRAL |
-| AlpaSim 10 | 0.498 | 0.444 | −0.66 | 0.580 | 0.57 | CONFIG DIFFERS |
+| AlpaSim 10 | 0.498 | 0.444 | −0.66 | 0.580 | 0.57 | NEUTRAL (driver_profile allowed) |
 
 The small sets (7, 10, 15) are the gate's; each sits inside the larger set, which is the one to read.
 
@@ -71,17 +71,28 @@ The small sets (7, 10, 15) are the gate's; each sits inside the larger set, whic
   velocity and acceleration in the input, as NAVSIM's own data does, where Drive-JEPA's sets both to zero; and
   Drive-JEPA runs with its momentum-aware selection on, which DA-WAM does not have. Either could move the scores.
   PREDICTIONS.md's "only the pick can change" holds for training, not for this comparison.
+- **That each prediction came first, to an outsider.** Each was committed before its runs (P7 and P8 in 0ac1314, P9 in
+  f82fc76, P10 and P11 in 3e4965b and 64f45a5), but the branch was not pushed until this record's PR, so the order
+  rests on local commit dates.
 - **How stable it is.** One training run (seed 0) and one drive per route. Both Bench2Drive 30 gains share one
   Drive-JEPA run, so if that run was unlucky, both look better than they are.
 
 ## Decision
 
-**Promising, not proven. H23 stays open.** The released weights are not adopted. The frozen model is kept as a
-candidate for the final architecture: closed loop improved on Bench2Drive and regressed nowhere (Mitish,
-13 Dec 2026). It cannot close as positive while the gate FAILs.
+Closed, verdict inconclusive: D26 in `experiments/decisions.toml` (13 Dec 2026). **Promising, not proven.**
 
-Next, in order:
+- The released weights are not adopted.
+- The frozen model is not adopted either, because the gate FAILs it. It is kept as a candidate for the final
+  architecture: closed loop improved on Bench2Drive and regressed nowhere.
+- **Why not negative,** which [docs/experiments.md](../../docs/experiments.md#deciding) gives for a FAIL that stands:
+  the hypothesis is about closed loop, and all its rules passed there. The FAIL is one open-loop benchmark.
+- **Why not positive:** that needs a SHIP.
 
-1. Drive-JEPA with the same inputs as the frozen model, on AlpaSim 30 and Bench2Drive 30: no training needed.
+PREDICTIONS.md planned the safety round if P7 and P8 passed. It was not run; H23 closes first, and it is a follow-up.
+
+Possible follow-ups, each its own run or hypothesis:
+
+1. Drive-JEPA with the same inputs as the frozen model, on AlpaSim 30 and Bench2Drive 30: no training needed, and it
+   says whether the gain is DA-WAM's at all.
 2. The frozen model trained with the future off (control C), on the same sets.
-3. The safety round, which P7 and P8 passing calls for, aimed at the NAVSIM loss; then the gate again.
+3. The safety round, aimed at the NAVSIM loss; then the gate again.

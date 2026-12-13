@@ -287,3 +287,18 @@ follow-up memory designs (H19, H17, H20) also did not justify adoption. Memory l
 by = ["Siddesh"]
 evidence = ["H05.r2"]
 source = "Siddesh, 30 Nov 2026. Corrects D21, whose text said the probe did not pass: probe.json returned GO."
+
+[[decision]]
+id = "D26"
+date = 2026-12-13
+short = "H23 closed, DA-WAM a candidate, not adopted"
+decision = """Closed (inconclusive); DA-WAM is not adopted, and its frozen-base model (H23.r2) is kept as a candidate for \
+the final architecture. Against released Drive-JEPA it gained on Bench2Drive's 30 routes (40.9 to 55.1, t 2.49), was \
+higher on AlpaSim's 30 scenes (0.571 to 0.683, t 2.04, just short of a GAIN) and regressed on no closed-loop set, but \
+the gate FAILs it on NAVSIM v2 (0.857 to 0.833, t -3.60). The two adapters feed different inputs and no future-off \
+control was run, so the gain is not shown to come from predicting the future. The authors' released weights are \
+rejected: gate FAIL on NAVSIM (0.795), AlpaSim 30 lower (0.488). Follow-ups, not started: Drive-JEPA on the same \
+inputs, the future-off control, the safety round."""
+by = ["Mitish"]
+evidence = ["H23.released", "H23.r2"]
+source = "Mitish, 13 Dec 2026, in H23's results PR"

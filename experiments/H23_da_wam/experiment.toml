@@ -10,8 +10,9 @@ track = "hypothesis"
 owner = "Mitish"
 benchmarks = ["navsim", "kitscenes", "nuscenes", "neuroncap", "bench2drive", "alpasim"]  # kitscenes, nuscenes, neuroncap, navsim, bench2drive, alpasim, hugsim, offline
 started = 2026-12-07
-status = "running"
-verdict = "none"
+ended = 2026-12-13
+status = "done"
+verdict = "inconclusive"
 question = """Drive-JEPA's scorer judges all 32 paths from the same scene features; it never sees what \
 each path would lead to. DA-WAM (arXiv 2608.19085) predicts a short future latent per path and scores the path on \
 it. Does DA-WAM drive better than released Drive-JEPA, open and closed loop? First the authors' released weights, \
@@ -20,10 +21,18 @@ hypothesis = """DA-WAM scores higher than released Drive-JEPA on AlpaSim's 30 sc
 than worse, and is not lower on neuroNCAP 15 and Bench2Drive 7. Refuted if AlpaSim is equal or lower."""
 predictions = "experiments/H23_da_wam/PREDICTIONS.md"
 narrative = "experiments/H23_da_wam/README.md"
+learned = """DA-WAM's future predictor and scorer, trained on a frozen released Drive-JEPA, look promising in closed loop \
+but are not proven: AlpaSim's 30 scenes 0.571 to 0.683 (t 2.04, just short of a GAIN; 12 scenes better, 4 worse), \
+Bench2Drive's 30 routes 40.9 to 55.1 (t 2.49, GAIN), neuroNCAP's 20 pairs 4.01 to 3.79 (t -0.63, NEUTRAL). Every rule \
+written before its runs passed, yet the gate FAILs on NAVSIM v2 (0.857 to 0.833, t -3.60): less time to collision and \
+comfort, more progress. The gain cannot be put down to predicting the future: the same training with the future off \
+was not run, and the two paddock adapters feed different inputs (lateral velocity and acceleration, momentum). The \
+authors' released weights FAIL the gate on NAVSIM (0.795) and fail the AlpaSim rule (0.488), but gain on the same 30 \
+Bench2Drive routes (56.2)."""
 parents = []  # released Drive-JEPA / DA-WAM code
 external = [
   "The released weights are not trained here: navsim_final.ckpt and vjepa2_1_vitl.pt are the authors' release (Hugging Face Ruiguo1/DA-WAM, linked from LeapWM/da-wam at 2a97caf); POINTERS.md lists them with bytes and sha256.",
-  "The paddock adapter is on paddock branch mitish/dawam (model dawam; not pushed yet, no PR). The released weights' gate ran it at df5dba3 and r2's at be04b39, which adds the DAWAM_ENCODER switch (default unchanged). paddock/ here holds a copy of the adapter at be04b39, the da-wam patch it needs for r2 (0001) and the AlpaSim bridge patch (1675f4f) the 30-scene runs used.",
+  "The paddock adapter is on paddock branch mitish/dawam (model dawam; no PR yet). The released weights' gate ran it at df5dba3 and r2's at be04b39, which adds the DAWAM_ENCODER switch (default unchanged). paddock/ here holds a copy of the adapter at be04b39, the da-wam patch it needs for r2 (0001) and the AlpaSim bridge patch (1675f4f) the 30-scene runs used.",
   "The gate's records, the AlpaSim 30 and Bench2Drive runs, r1's and r2's checkpoints and r2's training cache sit off-repo at the training site; POINTERS.md lists them with bytes and sha256.",
   "Registered as H22 on 2026-12-07 and renumbered to H23 the same week (be5f649): Siddesh's ActWorld record (PR #43) reached H22 first. r1's run folders keep the old name (h22_small_a2, h22_small_a3).",
 ]
@@ -399,8 +408,11 @@ ended = 2026-12-13
 start_from = "released Drive-JEPA checkpoint (drive_jepa_perception_based_agent_vitl_v2.ckpt), V-JEPA 2.0 ViT-L; future predictor and scorer from scratch"
 trained = ["future predictor and dense decoder", "scorer"]
 frozen = ["V-JEPA 2.0 encoder", "BEV features", "planner (32 proposals)", "EMA target encoder (a copy of the frozen encoder)"]
+train_git_sha = "37bfab4"
+params_trained_m = 13.3
+gpu_hours = 32.7
 
-notes = "Prediction P7/P8 committed before training (0ac1314), P10/P11 before any r2 benchmark finished (3e4965b, 64f45a5). Pipeline test first: 1 epoch on r1's 10 % cache (not a result). Trained 12-13 Dec 2026 on the shared GPU, 10 epochs, 10,340 steps (scripts/train_frozen_full.sh); two earlier starts were stopped by our own memory watchdog, which over-counted RAM, and were not resumed. The last epoch is the one evaluated, as written beforehand; all 10 were kept and none was chosen by score. After training, the 465 tensors of released Drive-JEPA are bit-identical in the checkpoint, and the EMA target encoder differs from the encoder only by rounding (relative 3e-6). Through paddock at be04b39 with DAWAM_ENCODER=2.0; our own runs after the gate use the same settings (scripts/bench_frozen.sh, bench_frozen_extra.sh)."
+notes = "Prediction P7/P8 committed before training (0ac1314), P10/P11 before any r2 benchmark finished (3e4965b, 64f45a5). Pipeline test first: 1 epoch on r1's 10 % cache (not a result). Trained 12-13 Dec 2026 at 37bfab4, with one uncommitted change: small.sh's optional GPU-memory hook (scripts/gpu_reserve/), committed later in 64f45a5 and bd5a956; on the shared GPU, 10 epochs, 10,340 steps (scripts/train_frozen_full.sh); two earlier starts were stopped by our own memory watchdog, which over-counted RAM, and were not resumed. The last epoch is the one evaluated, as written beforehand; all 10 were kept and none was chosen by score. After training, the 465 tensors of released Drive-JEPA are bit-identical in the checkpoint, and the EMA target encoder differs from the encoder only by rounding (relative 3e-6). Through paddock at be04b39 with DAWAM_ENCODER=2.0; our own runs after the gate use the same settings (scripts/bench_frozen.sh, bench_frozen_extra.sh)."
 
   [runs.code]
   modules = ["gallops.drivejepa_wajepa.code"]
@@ -570,8 +582,8 @@ notes = "Prediction P7/P8 committed before training (0ac1314), P10/P11 before an
   strength = "moderate"
   se = "0.145"
   t = "0.57"
-  note = "the gate printed CONFIG DIFFERS, so no verdict (t crit 2.26, MDE 0.457); the 30 scenes are the result to read"
-  source = "frozen_all.json (tools.gate check on gate_frozen.toml), POINTERS.md"
+  note = "the gate printed CONFIG DIFFERS on driver_profile alone; re-paired with that key allowed: NEUTRAL (t crit 2.26, MDE 0.457). The 30 scenes are the result to read"
+  source = "frozen_alpasim10_allow_driver_profile.json (POINTERS.md)"
 
   [[runs.gate]]
   date = 2026-12-13
@@ -580,7 +592,7 @@ notes = "Prediction P7/P8 committed before training (0ac1314), P10/P11 before an
   paddock_commit = "be04b3985e6c14ee34cf109bda6d7e42b05acec1"
   manifest = "experiments/H23_da_wam/gate_frozen.toml"
   verdict = "FAIL"
-  note = "Overall FAIL on NAVSIM alone (0.857 to 0.833, t -3.60 on 126 logs, beyond its MDE of 0.019), so not the chance FAIL a single pair can give. KITScenes and nuScenes are GAINs, the closed-loop pairs NEUTRAL, and AlpaSim has no verdict (CONFIG DIFFERS). The quick tier's pairs (neuroNCAP 3 pairs 3.179 to 2.476 NEUTRAL; Bench2Drive and AlpaSim one unit each, TOO FEW UNITS and CONFIG DIFFERS) decide nothing. Paddock marks every r2 run invalid for the leaderboard because the checkpoint is set through the environment, and prints that the two runs used different paddock code and model repos."
+  note = "Overall FAIL on NAVSIM alone (0.857 to 0.833, t -3.60 on 126 logs, beyond its MDE of 0.019), so not the chance FAIL a single pair can give. KITScenes and nuScenes are GAINs, the closed-loop pairs NEUTRAL; AlpaSim's CONFIG DIFFERS is driver_profile alone, NEUTRAL once allowed. The quick tier's pairs (neuroNCAP 3 pairs 3.179 to 2.476 NEUTRAL; Bench2Drive and AlpaSim one unit each, TOO FEW UNITS and CONFIG DIFFERS) decide nothing. Paddock marks every r2 run invalid for the leaderboard because the checkpoint is set through the environment, and prints that the two runs used different paddock code and model repos."
 
     [[runs.gate.pairs]]
     bench = "navsim"
