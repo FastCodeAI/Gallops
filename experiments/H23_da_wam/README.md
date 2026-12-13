@@ -1,6 +1,7 @@
 # H23 — Per-path future latents for the scorer (DA-WAM)
 
-**Owner:** Mitish · **Started:** 2026-12-07 · **Status:** done, verdict inconclusive, closed 13 Dec 2026 (D26)
+**Owner:** Mitish · **Started:** 2026-12-07 · **Status:** done, closed 13 Dec 2026 (D26): can be used in the future final
+architecture
 
 The facts — runs, data, checkpoints, results, gate verdicts — live in
 [experiment.toml](experiment.toml) and are rendered into the repository README. This page is the
@@ -79,11 +80,12 @@ The small sets (7, 10, 15) are the gate's; each sits inside the larger set, whic
 
 ## Decision
 
-Closed, verdict inconclusive: D26 in `experiments/decisions.toml` (13 Dec 2026). **Promising, not proven.**
+**The frozen model can be used in the future final architecture** (Mitish, 13 Dec 2026; D26 in
+`experiments/decisions.toml`). Closed loop improved on Bench2Drive and regressed nowhere.
 
 - The released weights are not adopted.
-- The frozen model is not adopted either, because the gate FAILs it. It is kept as a candidate for the final
-  architecture: closed loop improved on Bench2Drive and regressed nowhere.
+- The base does not change now, because the gate FAILs the frozen model. The registry has five fixed verdict words;
+  `inconclusive` is the one that fits.
 - **Why not negative,** which [docs/experiments.md](../../docs/experiments.md#deciding) gives for a FAIL that stands:
   the hypothesis is about closed loop, and all its rules passed there. The FAIL is one open-loop benchmark.
 - **Why not positive:** that needs a SHIP.
