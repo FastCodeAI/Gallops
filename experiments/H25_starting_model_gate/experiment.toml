@@ -1,0 +1,28 @@
+# H25 -- the ladder's starting model, chosen at the full gate: 0.1.7 or H20's control, against released. Owner Siddesh.
+# Source: the consolidation plan of 19 Nov 2026 (Siddesh, "The ladder", step 0) and its review of 16 Dec 2026
+# (Naren). Owner proposed in that review, to be confirmed. Nothing has run.
+
+schema = 1
+id = "H25"
+title = "The consolidation ladder starts from the Physical AI AV retrain: 0.1.7 or H20's control beats released Drive-JEPA at the full gate"
+short = "Ladder start: full gate"
+track = "hypothesis"
+owner = "Siddesh"
+contributors = ["Naren"]
+benchmarks = ["kitscenes", "nuscenes", "navsim", "alpasim", "bench2drive", "neuroncap"]
+started = 2026-12-16
+status = "planned"
+verdict = "none"
+question = """Which model does the ladder build on? The two strongest AlpaSim numbers on record were never \
+through the full gate: 0.1.7 (GC05.run2, 0.5433 → 0.7697 on 30 scenes) and H20's history-hidden control \
+(H20.r2, 0.8431 against its starting model's 0.7527 on the same 30 scenes, no rule written for it). Both were \
+chosen on those 30 scenes, and neither has been run on KITScenes, nuScenes, NAVSIM, Bench2Drive or neuroNCAP. \
+If either SHIPs against released Drive-JEPA it earns gallops-v0.1, the first version."""
+hypothesis = """The Physical AI AV retrain keeps its AlpaSim gain on scenes it was not chosen on and costs \
+nothing elsewhere: at the full gate (quick and closed tiers) 0.1.7 gains on AlpaSim against released \
+Drive-JEPA with no benchmark regressing, and so does H20.r2. Refuted for a candidate if any benchmark \
+REGRESSES, or if its AlpaSim gain is NEUTRAL on a subset whose MDE is below 0.10. If 0.1.7 regresses on \
+KITScenes, nuScenes or NAVSIM, the gain is specific to AlpaSim's world and the ladder starts from released."""
+predictions = "experiments/H25_starting_model_gate/PREDICTIONS.md"
+parents = ["GC05", "H20"]
+narrative = "experiments/H25_starting_model_gate/README.md"

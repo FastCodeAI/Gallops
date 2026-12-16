@@ -1,0 +1,113 @@
+# H24 -- the consolidation ladder's report split, and the size each rung's AlpaSim test needs. Owner Naren.
+# Source: the consolidation plan of 19 Nov 2026 (Siddesh, "Drive-JEPA experiments in Gallop": "The ladder"
+# and "Decisions needed"), its review of 16 Dec 2026 (Naren), and the per-scene tables of H20 and H17
+# committed in this repository. No GPU was used.
+
+schema = 1
+id = "H24"
+title = "A report split per benchmark, drawn before the consolidation ladder and opened once, on its final model; and AlpaSim's measured noise"
+short = "Report split for the ladder"
+track = "enabler"
+owner = "Naren"
+benchmarks = ["kitscenes", "nuscenes", "navsim", "alpasim", "bench2drive", "neuroncap"]
+started = 2026-12-16
+status = "running"
+verdict = "none"
+question = """Which scenes, per benchmark, stay unread until the consolidated model is final, and how many \
+AlpaSim scenes does a rung need to see the gain it predicts? Every rung of the ladder (H25, H27, H28) \
+chooses on the gate's subsets, so after a few rungs the final number on those subsets is a maximum over \
+choices and reads high; that cannot be corrected afterwards. And H02's AlpaSim MDE (about 0.23 on 10 \
+scenes) was argued, never measured."""
+hypothesis = """Not a claim: an enabler. It gives, per benchmark, a committed list disjoint from every gate \
+subset and from every AlpaSim scene a record drove, and AlpaSim's paired noise measured from the per-scene \
+tables already committed. Done when every list is committed, the KITScenes gate decides on the half it \
+keeps, and no rung's record reads a report list."""
+learned = """AlpaSim is noisier than H02 argued. From 15 pairs of checkpoints driven on the same scenes \
+(380 paired scene differences, H20 and H17), the per-scene difference has a pooled spread of 0.379, so \
+the gate's 10 scenes detect only about 0.34, not 0.23; 30 scenes detect 0.19, 60 detect 0.14, 120 detect \
+0.10. Seeing a 0.05 gain takes about 450 scenes. AlpaSim repeats a drive exactly (0.1.8b p06 on 30 \
+scenes, two experiments apart: largest difference 5e-7), so all of this is scene-to-scene spread, not \
+seed noise. One consequence for the ladder: H20's control, 0.0734 above 0.1.7 on 30 scenes, is well inside \
+that pair's 30-scene MDE of 0.187; it is not shown to be the better starting model. Drawn on 17 Dec, seed \
+20261217: AlpaSim report 120 scenes and a separate 60-scene selection set, from the 862 of public_2601 no \
+record drove; NAVSIM all 11,128 navtest scenarios outside the gate; nuScenes all 4,119 val keyframes \
+outside the gate; Bench2Drive 40 of the 213 routes outside the gate; KITScenes 103 val keyframes from 58 \
+of 117 val scenes; neuroNCAP runs 1-10 of all 20 official pairs."""
+predictions = "none: an enabler; it measures noise from tables already committed and draws lists, and claims nothing that could have been predicted"
+parents = ["H02"]
+narrative = "experiments/H24_report_split/README.md"
+
+[[runs]]
+id = "H24.alpasim-noise"
+label = "AlpaSim's paired noise, measured from per-scene scores already committed (H20, H17)"
+started = 2026-12-17
+ended = 2026-12-17
+notes = """Cost: CPU, seconds. Reads H20's 30-scene table (06_closed_loop_30_scenes/REPORT.md) and H17's \
+12-, 18- and 20-scene tables, nothing else. Five checkpoints (0.1.7, 0.1.8b p06, H17 memory carried and \
+reset, H20.r1 and H20.r2), every pair with at least 10 shared scenes. MDE = 2.80 x spread / sqrt(n): \
+two-sided 5%, 80% power, H02's standard. The scores pile up at 0 and 1, so the normal approximation is \
+rough below about 20 scenes; the numbers size a test, they do not grade one. Per-pair numbers in \
+tables/alpasim_noise.json."""
+
+  [runs.code]
+  as_run = ["experiments/H24_report_split/scripts/"]
+
+  [[runs.results]]
+  bench = "alpasim"
+  metric = "MDE, 10 scenes (paired, 80% power, two-sided 5%)"
+  value = "0.336"
+  better = "lower"
+  baseline = "H02's argued figure"
+  baseline_value = "0.23"
+  n = 380
+  unit = "paired scene difference"
+  strength = "moderate"
+  headline = true
+  note = "15 checkpoint pairs; pooled spread of the per-scene difference 0.379; AlpaSim repeats a drive to 5e-7"
+  source = "tables/alpasim_noise.json"
+
+  [[runs.results]]
+  bench = "alpasim"
+  metric = "MDE, 60 scenes (the ladder's selection set)"
+  value = "0.137"
+  better = "lower"
+  n = 380
+  unit = "paired scene difference"
+  strength = "moderate"
+  source = "tables/alpasim_noise.json"
+
+  [[runs.results]]
+  bench = "alpasim"
+  metric = "MDE, 120 scenes (the report split)"
+  value = "0.097"
+  better = "lower"
+  n = 380
+  unit = "paired scene difference"
+  strength = "moderate"
+  source = "tables/alpasim_noise.json"
+
+  [[runs.results]]
+  bench = "alpasim"
+  metric = "H20.r2 minus 0.1.7, 30 scenes, against that pair's 30-scene MDE"
+  value = "0.0734"
+  better = "higher"
+  n = 30
+  unit = "scene"
+  strength = "moderate"
+  flags = ["selected-on-report"]
+  note = "MDE 0.187 for this pair at 30 scenes: not distinguishable"
+  source = "tables/alpasim_noise.json"
+
+[[runs]]
+id = "H24.draw"
+label = "the report split per benchmark and the AlpaSim selection set, drawn once"
+started = 2026-12-17
+ended = 2026-12-17
+notes = """Seed 20261217, one generator per benchmark. A simple random draw, not stratified: the gate \
+subsets weigh rare driving more on purpose, the report split estimates the full benchmark. Lists and \
+counts in report_split/ (summary.json); sha256 of each list in the README. Inputs: paddock's gate subsets \
+(tools/gate_smoke/*.toml at 6d4b02e1), AlpaSim's suite table, a full navtest run (12,146 scenarios) and a \
+full nuScenes val run (5,119 keyframes) of released Drive-JEPA, and bench2drive220.xml."""
+
+  [runs.code]
+  as_run = ["experiments/H24_report_split/scripts/"]

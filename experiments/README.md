@@ -50,6 +50,11 @@ indexed now, and the record moves into the folder when the branch merges.
 | [H19](H19_prediction_memory/CARD.md) | Carrying the planner's output embeddings across moments makes the picker steadier and earlier | hypothesis | Naren, Siddesh | 5 Nov 2026 | 🗑 dropped | [H19_prediction_memory/](H19_prediction_memory/) |
 | [H20](H20_motion_history/CARD.md) | The car's own motion over the last 4 s, read by the generator and the scorer, makes the driving better | hypothesis | Siddesh | 17 Nov – 20 Nov 2026 | 🗑 dropped | [H20_motion_history/](H20_motion_history/) |
 | [H21](H21_reach_look_six_views/CARD.md) | One planner that proposes and judges, with a reach look over 6 views x 4 frames, trained on NAVSIM + LEAD | hypothesis | Navvrat | 25 Nov 2026 | ⏳ running | [H21_reach_look_six_views/](H21_reach_look_six_views/) |
+| [H24](H24_report_split/CARD.md) | A report split per benchmark, drawn before the consolidation ladder and opened once, on its final model; and AlpaSim's measured noise | enabler | Naren | 16 Dec 2026 | ⏳ running | [H24_report_split/](H24_report_split/) |
+| [H25](H25_starting_model_gate/CARD.md) | The consolidation ladder starts from the Physical AI AV retrain: 0.1.7 or H20's control beats released Drive-JEPA at the full gate | hypothesis | Siddesh, Naren | 16 Dec 2026 | 📝 planned | [H25_starting_model_gate/](H25_starting_model_gate/) |
+| [H26](H26_graded_moments/CARD.md) | How many training moments per dataset carry what a rule-check grade needs: a map and the other road users | enabler | Siddesh, Navvrat | 16 Dec 2026 | 📝 planned | [H26_graded_moments/](H26_graded_moments/) |
+| [H27](H27_generator_real_camera_mix/CARD.md) | One generator trained on every real-camera dataset draws better menus on KITScenes, nuScenes and NAVSIM and keeps AlpaSim | hypothesis | Siddesh | 16 Dec 2026 | 📝 planned | [H27_generator_real_camera_mix/](H27_generator_real_camera_mix/) |
+| [H28](H28_rule_check_scorer/CARD.md) | A scorer trained on rule-check grades of the new generator's menus picks safer paths on the single front camera | hypothesis | Navvrat, Siddesh | 16 Dec 2026 | 📝 planned | [H28_rule_check_scorer/](H28_rule_check_scorer/) |
 <!-- /experiments:index -->
 
 ## Enablers
@@ -64,6 +69,8 @@ What the hypotheses need before they can be decided.
 | [**H09**](H09_shared_runner/CARD.md) | Shared gate runner | Naren | 9 | ⏳ running | So far: the queue landed (paddock #109, 26 Oct) and runs as the paddock account, one job at a time, with each submitted checkpoint copied into a shared store by its sha256 and the code pinned to a pushed commit; by 27 Oct it had made Drive-JEPA's quick- and closed-tier baselines and gated a teammate's candidate. |
 | [**H10**](H10_pdm_terms/CARD.md) | PDM-style terms on every benchmark | Naren | 10 | ☑️ done | paddock #102, merged 22 Oct: NAVSIM's five terms print under every gate pair, as far as each benchmark can measure them, and never change a verdict. neuroNCAP has all five by NAVSIM's rules, its collision check agreeing with neuroNCAP's own on 600 of 600 stored runs; NAVSIM has all five; AlpaSim NC, DAC and EP; nuScenes NC, EP and C; Bench2Drive NC and EP; KITScenes and nuPlan EP and C. |
 | [**H11**](H11_hugsim/CARD.md) | HUGSIM trial | Navvrat | 11 | ⏳ running | So far: HUGSIM is a paddock benchmark (#118, merged 27 Oct PDT, 28 Oct IST) on 420 of the release's 436 scenarios (16 fail for every model), with upstream PR #57's controller fix. |
+| [**H24**](H24_report_split/CARD.md) | Report split for the ladder | Naren | — | ⏳ running | AlpaSim is noisier than H02 argued. |
+| [**H26**](H26_graded_moments/CARD.md) | Count graded moments | Siddesh, Navvrat | — | 📝 planned | How many moments per dataset can be graded on the rule checks a scorer would learn (collision, drivable area, lane, time to collision, progress, comfort)? |
 <!-- /experiments:enablers -->
 
 ## Regression gate log
