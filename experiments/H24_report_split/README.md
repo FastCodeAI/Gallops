@@ -1,6 +1,6 @@
 # H24 — Report split for the ladder
 
-**Owner:** Naren · **Started:** 16 Dec 2026 · **Status:** planned (enabler)
+**Owner:** Naren · **Started:** 16 Dec 2026 · **Status:** running (enabler)
 
 The facts are in [experiment.toml](experiment.toml). This page is the account.
 
@@ -9,27 +9,68 @@ The facts are in [experiment.toml](experiment.toml). This page is the account.
 The consolidation plan of 19 Nov (Siddesh) builds one model in rungs: a starting model through the full
 gate ([H25](../H25_starting_model_gate/README.md)), the generator on all real-camera data
 ([H27](../H27_generator_real_camera_mix/README.md)), then a rule-check scorer
-([H28](../H28_rule_check_scorer/README.md)). Each rung keeps or drops a change on the gate's subsets. That
-is selection, and CLAUDE.md is plain about it: select on one split, report on another, because a number
-chosen as the best of several reads high and cannot be corrected afterwards.
+([H28](../H28_rule_check_scorer/README.md)). Each rung keeps or drops a change, and that raises two
+problems:
 
-Two sets we might have used are already spent:
+1. **The tests may be too small to see the gains.** H02 put AlpaSim's 10-scene MDE at about 0.23, argued
+   from past swings, never measured.
+2. **Choosing on the same scenes inflates them.** A number chosen as the best of several reads high, and
+   that cannot be corrected afterwards. CLAUDE.md: select on one split, report on another.
 
-- **The 30 AlpaSim trial scenes** chose 0.1.7 (GC05) over 0.1.8, 0.1.8b and camera memory, and are the
-  scenes H20's two arms were compared on.
-- **The 20 "never used" AlpaSim scenes** were read by H17 (`H17.closed-loop`: 0.6353 against 0.7644).
+## 1. AlpaSim's noise, measured (`H24.alpasim-noise`)
 
-## What it gives
+[scripts/alpasim_noise.py](scripts/alpasim_noise.py) reads the per-scene tables H20 and H17 already
+committed: five checkpoints, 15 pairs, 380 paired scene differences. AlpaSim repeats a drive exactly
+(0.1.8b p06, driven on the same 30 scenes by both experiments: largest difference 5e-7), so the spread of
+a per-scene difference is all scene-to-scene, not seed noise.
 
-Per benchmark, a scene list that:
+| Scenes | Smallest change detectable (80% power, two-sided 5%) |
+|---:|---:|
+| 10 (the gate) | 0.34 |
+| 30 | 0.19 |
+| 60 (the selection set below) | 0.14 |
+| 120 (the report split below) | 0.10 |
+| about 450 | 0.05 |
 
-- is disjoint from every gate subset, from GC05's and H17's AlpaSim scenes, and from every training set the
-  ladder reads (record the list read, not the tier);
-- is drawn at random within paddock's strata (turns, speeds, places), seed recorded;
-- is large enough that the gain the ladder predicts clears its MDE (H02's method). On AlpaSim that means
-  well over 10 clips: H02 put the 10-clip MDE at about 0.23 (argued), as large as GC05's whole gain;
-- is committed before H25 runs, and read once, by the final model and its starting model together.
+The gate's 10 scenes catch only a drop of about a third of the score. And H20's control, 0.0734 above
+0.1.7 on 30 scenes, is well inside that pair's 30-scene MDE (0.187): it is not shown to be better.
 
-## Decision
+## 2. The lists, drawn once (`H24.draw`)
 
-None yet. When the lists are committed, a decision row records them and the seed.
+[scripts/draw_report_split.py](scripts/draw_report_split.py), seed 20261217, 17 Dec 2026. A simple random
+draw, not stratified: the gate subsets weigh rare driving more on purpose, while a report number should
+estimate the whole benchmark.
+
+| Benchmark | Report split | Left out | sha256 of the list |
+|---|---|---|---|
+| AlpaSim | [120 scenes](report_split/alpasim.txt) of `public_2601` | the 51 any record drove (gate's 10, the 30 trial scenes, H17's 20 and their swaps) | `a5bee7ee6b55` |
+| NAVSIM | [11,128 scenarios](report_split/navsim.txt): all of navtest outside the gate | the gate's 1,018 | `b409a3437288` |
+| nuScenes | [4,119 keyframes](report_split/nuscenes.txt): all scored val outside the gate | the gate's 1,000 | `47ea312411c6` |
+| Bench2Drive | [40 routes](report_split/bench2drive.txt) | the gate's 7 | `b1bc48adfd66` |
+| KITScenes | [103 val keyframes](report_split/kitscenes.txt), from 58 of 117 val scenes | the other 59 scenes; `overlap_train_val` | `bd0524e42dc1` |
+| neuroNCAP | runs 1–10 of all 20 official pairs | run 0, which the gate reads | — |
+
+Beside them: an AlpaSim **selection set** of [60 scenes](report_split/alpasim_selection.txt) (`ee522a8ba667`)
+for any rung that must choose on AlpaSim, and the [order replacements come in](report_split/alpasim_replacement_order.txt)
+when a scene cannot run (`5a45727a20d9`). Counts are in [summary.json](report_split/summary.json).
+
+## Rules for every rung
+
+- **No rung reads a report list.** It is read once, by the final model and its starting model together.
+- **Decide on the benchmark that can see the gain.** Name it, the gain expected and the subset's MDE in
+  PREDICTIONS.md before training. NAVSIM's gate subset sees about 0.0035 EPDMS (H02), far smaller than
+  any rung's expected move; AlpaSim's 10 scenes only catch a collapse.
+- **A rung that must choose on AlpaSim uses the 60-scene selection set** (MDE 0.14), never the 30 trial
+  scenes, which chose 0.1.7 already. A predicted AlpaSim gain under 0.14 cannot be decided on AlpaSim at
+  all; say so in the predictions and decide elsewhere.
+- **Training stays off the AlpaSim suite.** GC05 kept all 913 of `public_2601` out of training
+  (08_scorer_diagnosis, "exam overlap"); H27 and H28 must do the same.
+
+## Still to do
+
+- **KITScenes needs a paddock change.** The gate runs all 223 keyframes, so the report half above is
+  currently read by every gate. Paddock's `tools/gate_smoke/kitscenes.toml` must decide on the other 83 val
+  keyframes only. Until then, a rung's KITScenes verdict reads the report half too.
+- **Check the AlpaSim scenes download and run**, in list order; swap any that cannot from the replacement
+  order, in its own commit that says why.
+- When both are done, a decision row records the lists and the seed, and H24 is done.
