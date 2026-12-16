@@ -1,0 +1,25 @@
+# H24 -- a report split per benchmark, drawn before the consolidation ladder and opened once. Owner Naren.
+# Source: the consolidation plan of 19 Nov 2026 (Siddesh, "Drive-JEPA experiments in Gallop": "The ladder"
+# and "Decisions needed") and its review of 16 Dec 2026 (Naren). Nothing has run.
+
+schema = 1
+id = "H24"
+title = "A report split per benchmark, drawn before the consolidation ladder and opened once, on its final model"
+short = "Report split for the ladder"
+track = "enabler"
+owner = "Naren"
+benchmarks = ["kitscenes", "nuscenes", "navsim", "alpasim", "bench2drive", "neuroncap"]
+started = 2026-12-16
+status = "planned"
+verdict = "none"
+question = """Which scenes, per benchmark, stay unread until the consolidated model is final? Every rung of \
+the ladder (H25, H27, H28) chooses on the gate's subsets, so after a few rungs the final number on those \
+subsets is a maximum over choices and reads high; that cannot be corrected afterwards. The 30 AlpaSim trial \
+scenes have already chosen 0.1.7 over 0.1.8, 0.1.8b and camera memory, and H17 has spent the 20 scenes it \
+called never used, so the report split has to be drawn fresh, recorded as a scene list, and opened once."""
+hypothesis = """Not a claim: an enabler. It gives, per benchmark, a committed scene list disjoint from every \
+gate subset, from GC05's and H17's AlpaSim scenes and from every training set the ladder reads, drawn at \
+random within paddock's strata (turns, speeds, places), with its size chosen so that the gain the ladder \
+predicts clears that list's MDE. Done when each list is committed and no rung's record reads it."""
+parents = ["H02"]
+narrative = "experiments/H24_report_split/README.md"

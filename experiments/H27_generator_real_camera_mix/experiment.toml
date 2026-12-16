@@ -1,0 +1,28 @@
+# H27 -- the generator retrained on every real-camera dataset at once. Owner Siddesh.
+# Source: the consolidation plan of 19 Nov 2026 (Siddesh, "The ladder", step 2; "Recipes for the open parts",
+# generator data, option A) and its review of 16 Dec 2026 (Naren). Owner proposed in that review, to be
+# confirmed. Nothing has run.
+
+schema = 1
+id = "H27"
+title = "One generator trained on every real-camera dataset draws better menus on KITScenes, nuScenes and NAVSIM and keeps AlpaSim"
+short = "Generator: all real-camera data"
+track = "hypothesis"
+owner = "Siddesh"
+benchmarks = ["kitscenes", "nuscenes", "navsim", "alpasim", "bench2drive", "neuroncap"]
+started = 2026-12-16
+status = "planned"
+verdict = "none"
+question = """Each generator retrain so far learned one world: Physical AI AV (GC05) lifted AlpaSim, \
+Bench2Drive's data lifted Bench2Drive (GC04), and neither was run on the other benchmarks. Does one generator \
+trained on all real-camera data (Physical AI AV, nuPlan/NAVSIM, nuScenes, KITScenes), from H25's starting \
+model with its scorer kept, draw menus whose best path is closer to the human on every open-loop benchmark \
+without losing AlpaSim?"""
+hypothesis = """Retraining the generator alone on the real-camera mix, encoder frozen and scorer kept, \
+brings the best path on the menu closer to the human on KITScenes and nuScenes and raises NAVSIM, while \
+AlpaSim holds. A small drop in the picked path is expected and is H28's to fix. Refuted if the best path on \
+the menu does not improve on KITScenes and nuScenes beyond their MDE, or if AlpaSim REGRESSES; and if the \
+same training on Physical AI AV alone does as well, the gain is retraining, not the mix."""
+predictions = "experiments/H27_generator_real_camera_mix/PREDICTIONS.md"
+parents = ["H25", "GC05", "GC04"]
+narrative = "experiments/H27_generator_real_camera_mix/README.md"

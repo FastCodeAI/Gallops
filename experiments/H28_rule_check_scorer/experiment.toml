@@ -1,0 +1,31 @@
+# H28 -- a scorer trained on rule-check grades of H27's menus, on the single front camera. Owner Navvrat.
+# Source: the consolidation plan of 19 Nov 2026 (Siddesh, "The ladder", step 3; "Recipes for the open parts",
+# scorer target, options A and B) and its review of 16 Dec 2026 (Naren). Owner proposed in that review, to be
+# confirmed. Nothing has run.
+
+schema = 1
+id = "H28"
+title = "A scorer trained on rule-check grades of the new generator's menus picks safer paths on the single front camera"
+short = "Rule-check scorer on new menus"
+track = "hypothesis"
+owner = "Navvrat"
+contributors = ["Siddesh"]
+benchmarks = ["kitscenes", "nuscenes", "navsim", "alpasim", "bench2drive", "neuroncap"]
+started = 2026-12-16
+status = "planned"
+verdict = "none"
+question = """Which target should the scorer learn on the single front camera? Closest to the human won \
+KITScenes and nuScenes and broke driving (H07.exp3: gate FAIL; GC01: never picks a stop). Rule checks held \
+NAVSIM and raised Bench2Drive on the 4-camera stack (H04, gate HOLD), with pick weights tuned on the logs \
+that chose that version; a richer fact target cost NAVSIM (H18, gate FAIL). GC05's scorer diagnosis found the \
+map-dependent checks readable from front-camera features. Does a rule-check scorer, trained on H27's menus \
+with the generator frozen, lift the closed-loop benchmarks without costing the open-loop ones?"""
+hypothesis = """Trained on rule-check grades of H27's menus (H26's graded moments), generator and encoder \
+frozen, momentum on at pick time, the scorer raises NAVSIM, AlpaSim and Bench2Drive against H27 with its \
+kept scorer, and KITScenes, nuScenes and neuroNCAP hold. Two recipes are run side by side: (A) rule checks \
+only; (B) rule checks first, then the most human-like among the paths that pass. Refuted for a recipe if any \
+benchmark REGRESSES or if none of NAVSIM, AlpaSim and Bench2Drive gains; if both recipes are refuted, H27's \
+scorer with momentum stays and the rule-check scorer becomes a research track."""
+predictions = "experiments/H28_rule_check_scorer/PREDICTIONS.md"
+parents = ["H27", "H26", "H04", "H18"]
+narrative = "experiments/H28_rule_check_scorer/README.md"
