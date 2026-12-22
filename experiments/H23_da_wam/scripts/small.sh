@@ -33,7 +33,14 @@ mkdir -p "$NAVSIM_EXP_ROOT"
 common_train_env() {
   : "${PRETRAIN_PT_PATH:?}" "${DA_WAM_METRIC_CACHE_ROOT:?}" "${VJEPA2_CODE:?}"
   export PYTHONPATH="$VJEPA2_CODE"  # the launcher prepends the tree and its vendored vjepa2
-  # Optional: hold DAWAM_GPU_RESERVE_GB of the shared card from start-up (scripts/gpu_reserve/sitecustomize.py)
+  # Off unless asked for twice. DAWAM_GPU_RESERVE_GB holds that much of the shared card from start-up to the end
+  # (scripts/gpu_reserve/sitecustomize.py), so the out-of-memory error lands on whichever colleague's job grows next,
+  # not on this one. H23.r2 held 22 GB for all 32.7 GPU hours. Reserving is a box-wide decision, not a launcher's:
+  # set DAWAM_GPU_RESERVE_AGREED=1 only when the team has agreed it for this run.
+  if [[ -n "${DAWAM_GPU_RESERVE_GB:-}" && "${DAWAM_GPU_RESERVE_AGREED:-}" != 1 ]]; then
+    echo "DAWAM_GPU_RESERVE_GB is set but not agreed (DAWAM_GPU_RESERVE_AGREED=1): not reserving" >&2
+    unset DAWAM_GPU_RESERVE_GB
+  fi
   [[ -n "${DAWAM_GPU_RESERVE_GB:-}" ]] && export DAWAM_GPU_RESERVE_GB PYTHONPATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/gpu_reserve:$PYTHONPATH"
   export PRETRAIN_PT_PATH DA_WAM_METRIC_CACHE_ROOT
   export NUM_GPUS=1 BATCH_SIZE=8 MAX_EPOCHS="${MAX_EPOCHS:-10}" DATALOADER_NUM_WORKERS=8

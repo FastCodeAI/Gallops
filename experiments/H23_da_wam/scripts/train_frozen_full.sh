@@ -3,6 +3,8 @@
 # checkout, branch mitish/dawam), PADDOCK_RUNS, PADDOCK_SITE (the queue site), GALLOPS, DRIVEJEPA_CACHE, MODEL_ENV, ALPASIM_REPO.
 # H23.r2 full run: start only after cache_full.sh has finished.
 # Pipeline test already passed on 2026-12-08 (1 epoch on the 10% cache, val 0.868).
+# As run, this held 22 GB of the shared card for the whole run (DAWAM_GPU_RESERVE_GB below). small.sh now also needs
+# DAWAM_GPU_RESERVE_AGREED=1 for that, so rerunning this file as it stands reserves nothing.
 cd ${DAWAM_DIR}
 N=$(find ${DAWAM_NAS}/cache_full -name da_wam_target.gz | wc -l)
 echo "$(date) cache: $N scenes with targets"
