@@ -80,7 +80,16 @@ case "${1:-}" in
     : "${DRIVEJEPA_CKPT:?}"
     # Drive-JEPA's encoder: V-JEPA 2.0 ViT-L, full fine-tune (no LoRA), as released Drive-JEPA was trained
     export VJEPA_VERSION=2.0 IMAGE_ARCHITECTURE=vit_large USE_LORA=False
-    export POSTTRAJ_FUTURE_ENABLED=True POSTTRAJ_STAGE2_ENABLED=false POSTTRAJ_JOINT_ENABLED=true
+    # FUTURE and JOINT default to r2 (both on). The ablations (r3, r4) turn them off: JOINT=false drops the anchor
+    # loss; FUTURE=false also needs JOINT=false, because the released code scores anchors only through the future
+    # (r1's control C died at epoch 2 for this). With the future off the model is Drive-JEPA's own scorer, all of
+    # whose tensors load, so r4 is released Drive-JEPA with its scorer trained 10 more epochs.
+    FUTURE="${FUTURE:-true}" JOINT="${JOINT:-true}"
+    if [[ "$FUTURE" == false && "$JOINT" == true ]]; then
+      echo "FUTURE=false needs JOINT=false: the anchor loss runs only through the future" >&2; exit 2
+    fi
+    export POSTTRAJ_FUTURE_ENABLED="$([[ "$FUTURE" == true ]] && echo True || echo False)"
+    export POSTTRAJ_STAGE2_ENABLED=false POSTTRAJ_JOINT_ENABLED="$JOINT"
     # 2 + 2 of 10 epochs, as r1; a 1-epoch pipeline test sets both to 0 so the anchor loss runs at least once
     export POSTTRAJ_JOINT_WARMUP_EPOCHS="${POSTTRAJ_JOINT_WARMUP_EPOCHS:-2}" POSTTRAJ_JOINT_RAMP_EPOCHS="${POSTTRAJ_JOINT_RAMP_EPOCHS:-2}"
     export POSTTRAJ_STAGE2_ANCHOR_CACHE_ROOT="$DA_WAM_METRIC_CACHE_ROOT/anchors_scores_v1_full_fp16"
