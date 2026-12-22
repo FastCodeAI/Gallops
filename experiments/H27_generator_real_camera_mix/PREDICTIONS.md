@@ -17,14 +17,15 @@ came first; a prediction written after the result is not one.
 | P1 | KITScenes, the gate's keyframes | best path on the menu, ADE at 3 s | H25's start | lower, by more than the MDE (set by the owner) | GAIN | NEUTRAL or worse |
 | P2 | nuScenes, the gate's keyframes | best path on the menu, L2 at 3 s | H25's start | lower | GAIN | NEUTRAL or worse |
 | P3 | NAVSIM, the gate's 1,000 scenarios | EPDMS of the pick | H25's start | higher | GAIN | REGRESSION |
-| P4 | AlpaSim gate subset | scene_score | H25's start | no change | NEUTRAL or GAIN | REGRESSION |
+| P4 | AlpaSim gate subset (10 scenes: catches only a drop of about 0.34, `H24.alpasim-noise`) | scene_score | H25's start | no change | NEUTRAL or GAIN | REGRESSION |
 | P5 | Bench2Drive, neuroNCAP | their own scores | H25's start | may dip | (not decisive) | (not decisive; recorded) |
 | P6 | every benchmark | picked path vs best path on the menu | H25's start | gap may widen | (diagnostic) | (diagnostic) |
 
 ## Controls
 
 - **The same training on Physical AI AV alone**, same schedule, steps and seed. H20's two arms showed that
-  retraining alone moved AlpaSim by 0.09 on 30 scenes; without this arm a gain cannot be put on the mix.
+  retraining alone moved AlpaSim by 0.09 on 30 scenes (inside that pair's 30-scene MDE of 0.15, so not
+  shown either way); without this arm a gain cannot be put on the mix.
 - The encoder stays frozen and the scorer is H25's, unchanged, so a change in the menu is the generator's.
 
 ## Decision rules
@@ -39,4 +40,5 @@ came first; a prediction written after the result is not one.
 ## Selection
 
 The checkpoint is chosen on held-out moments of each training dataset (a validation slice per dataset,
-listed in the run's data), not on the gate. The gate decides keep or drop. H24's report split is not read.
+listed in the run's data), not on the gate. The gate decides keep or drop. H24's report split is not read;
+AlpaSim training data stays off all 913 `public_2601` scenes, as GC05's did.

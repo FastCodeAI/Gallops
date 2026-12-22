@@ -1,0 +1,40 @@
+{
+  "seed": 20261217,
+  "date": "2026-12-17",
+  "alpasim": {
+    "suite": 913,
+    "spent": 51,
+    "pool": 862,
+    "drawn": 120,
+    "selection": 60
+  },
+  "navsim": {
+    "benchmark": 12146,
+    "gate": 1018,
+    "report": 11128,
+    "sha256": "b409a3437288bc8559150c22d091d28e0e91417b817bb2db9ab4a6a1e76d0791"
+  },
+  "nuscenes": {
+    "benchmark": 5119,
+    "gate": 1000,
+    "report": 4119,
+    "sha256": "47ea312411c61ca3839714146f639fc40907521e0046d680890ba863c0320d3d"
+  },
+  "bench2drive": {
+    "routes": 220,
+    "gate": 7,
+    "pool": 213,
+    "drawn": 40
+  },
+  "kitscenes": {
+    "val_keyframes": 186,
+    "val_scenes": 117,
+    "report_scenes": 58,
+    "report_keyframes": 103
+  },
+  "neuroncap": {
+    "pairs": "all 20 official",
+    "runs": "1-10",
+    "gate_reads": "run 0 of 15 pairs"
+  }
+}

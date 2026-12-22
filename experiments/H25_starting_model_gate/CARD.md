@@ -15,7 +15,7 @@ Which model does the ladder build on? The two strongest AlpaSim numbers on recor
 
 ## Hypothesis
 
-The Physical AI AV retrain keeps its AlpaSim gain on scenes it was not chosen on and costs nothing elsewhere: at the full gate (quick and closed tiers) GC05.run2 gains on AlpaSim against released Drive-JEPA with no benchmark regressing, and so does H20.r2. Refuted for a candidate if any benchmark REGRESSES, or if its AlpaSim gain is NEUTRAL on a subset whose MDE is below 0.10. If GC05.run2 regresses on KITScenes, nuScenes or NAVSIM, the gain is specific to AlpaSim's world and the ladder starts from released.
+The Physical AI AV retrain keeps its AlpaSim gain on scenes it was not chosen on and costs nothing elsewhere: at the full gate (quick and closed tiers) GC05.run2 gains on AlpaSim against released Drive-JEPA with no benchmark regressing, and so does H20.r2. Refuted for a candidate if any benchmark REGRESSES, or if its AlpaSim gain is NEUTRAL on H24's 60-scene AlpaSim selection set (MDE 0.14, `H24.alpasim-noise`). If GC05.run2 regresses on KITScenes, nuScenes or NAVSIM, the gain is specific to AlpaSim's world and the ladder starts from released.
 
 ## Predictions
 
