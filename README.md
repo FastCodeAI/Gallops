@@ -11,7 +11,7 @@
 <!-- experiments:badges -->
   <a href="#gap-closing-experiments"><img src="https://img.shields.io/badge/gap_closing-8_experiments-2E8B4E.svg" alt="gap closing: 8 experiments"></a>
   <a href="#hypothesis-experiments"><img src="https://img.shields.io/badge/hypotheses-13_open_or_tested-1F6FEB.svg" alt="hypotheses: 13 open or tested"></a>
-  <a href="experiments/README.md#regression-gate-log"><img src="https://img.shields.io/badge/gated_checkpoints-10-B4560A.svg" alt="gated checkpoints: 10"></a>
+  <a href="experiments/README.md#regression-gate-log"><img src="https://img.shields.io/badge/gated_checkpoints-9-B4560A.svg" alt="gated checkpoints: 9"></a>
   <a href="#where-we-are"><img src="https://img.shields.io/badge/gallops_version-none_yet-555555.svg" alt="gallops version: none yet"></a>
 <!-- /experiments:badges -->
 </p>
