@@ -7,7 +7,7 @@
 
 [← all experiments](../../README.md#hypothesis-experiments) · [the account](README.md) · [experiment.toml](experiment.toml)
 
-**Evidence for:** D26 ([decision log](../README.md#decision-log))
+**Evidence for:** D27 ([decision log](../README.md#decision-log))
 
 ## Question
 
