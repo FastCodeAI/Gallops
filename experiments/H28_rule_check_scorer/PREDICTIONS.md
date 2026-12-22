@@ -18,7 +18,7 @@ that pass), against H27 with its kept scorer.
 | # | Benchmark / subset | Metric | Predicted | Counts as support if | Counts as refuted if |
 |---|---|---|---|---|---|
 | P1 | NAVSIM, the gate's 1,000 scenarios | EPDMS | higher | GAIN | REGRESSION |
-| P2 | AlpaSim gate subset | scene_score | higher | GAIN | REGRESSION |
+| P2 | AlpaSim, H24's 60-scene selection set (MDE 0.14) | scene_score | higher, by 0.14 or more; a smaller gain cannot be decided on AlpaSim | GAIN | REGRESSION |
 | P3 | Bench2Drive gate routes | driving score | higher; its MDE is 17–38, so a NEUTRAL here decides nothing | GAIN | REGRESSION |
 | P4 | KITScenes, nuScenes | picked path ADE / L2 at 3 s | no change for B; may worsen for A | NEUTRAL or GAIN | REGRESSION |
 | P5 | neuroNCAP closed tier | NCAP score | no change | NEUTRAL or GAIN | REGRESSION |

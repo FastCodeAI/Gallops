@@ -28,7 +28,7 @@ with its data, code, checkpoint sha256, results and gate verdicts.
 - **Base model:** released Drive-JEPA; the 4-camera stack (`H01.four-camera-planner`) went through the gate by hand on 21, 27 and 28 Oct (overall HOLD, no pair regressed) with a paddock adapter not yet committed.
 - **Shipped version:** none yet. A version is earned by a gate SHIP ([how](docs/experiments.md#versions)).
 - **Last gate run:** 2 Dec · [H21.reach-look](experiments/H21_reach_look_six_views/CARD.md) · ⛔ **FAIL** — regressed on nuScenes, NAVSIM, neuroNCAP.
-- **In progress:** 8 hypotheses, 3 enablers. Next by priority: [H24](experiments/H24_report_split/CARD.md) Report split for the ladder, [H25](experiments/H25_starting_model_gate/CARD.md) Ladder start: full gate, [H26](experiments/H26_graded_moments/CARD.md) Count graded moments.
+- **In progress:** 8 hypotheses, 4 enablers. Next by priority: [H25](experiments/H25_starting_model_gate/CARD.md) Ladder start: full gate, [H26](experiments/H26_graded_moments/CARD.md) Count graded moments, [H27](experiments/H27_generator_real_camera_mix/CARD.md) Generator: all real-camera data.
 <!-- /experiments:status -->
 
 <a id="training-so-far"></a>
