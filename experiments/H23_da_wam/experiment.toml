@@ -21,8 +21,8 @@ hypothesis = """DA-WAM scores higher than released Drive-JEPA on AlpaSim's 30 sc
 than worse, and is not lower on neuroNCAP 15 and Bench2Drive 7. Refuted if AlpaSim is equal or lower."""
 predictions = "experiments/H23_da_wam/PREDICTIONS.md"
 narrative = "experiments/H23_da_wam/README.md"
-learned = """Not adopted. DA-WAM's future predictor and scorer, trained on a frozen released Drive-JEPA (r2), are a \
-candidate, not shown to beat Drive-JEPA on equal inputs. The gate FAILs it on NAVSIM v2 (0.857 to 0.833, t -3.60, \
+learned = """Not adopted, but can be considered for the future final architecture. DA-WAM's future predictor and \
+scorer, trained on a frozen released Drive-JEPA (r2), are not shown to beat Drive-JEPA on equal inputs. The gate FAILs it on NAVSIM v2 (0.857 to 0.833, t -3.60, \
 beyond its MDE): less time to collision and comfort, more progress. Closed loop it was higher and regressed nowhere: \
 Bench2Drive's 30 routes 40.9 to 55.1 (t 2.49, GAIN), AlpaSim's 30 scenes 0.571 to 0.683 (t 2.04, a tie by the gate's \
 reading, t crit 2.045; 12 scenes better, 4 worse), neuroNCAP's 20 pairs 4.01 to 3.79 (t -0.63, NEUTRAL). The gain \

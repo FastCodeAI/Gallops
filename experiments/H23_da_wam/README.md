@@ -1,7 +1,7 @@
 # H23 — Per-path future latents for the scorer (DA-WAM)
 
-**Owner:** Mitish · **Started:** 2026-12-07 · **Status:** done, closed 13 Dec 2026 (D27): not adopted; a candidate
-pending two follow-ups
+**Owner:** Mitish · **Started:** 2026-12-07 · **Status:** done, closed 13 Dec 2026 (D27): not adopted, but can be
+considered for the future final architecture
 
 The facts — runs, data, checkpoints, results, gate verdicts — live in
 [experiment.toml](experiment.toml) and are rendered into the repository README. This page is the
@@ -84,7 +84,8 @@ weights' column is paddock's result (paddock PR #PADDOCK_PR), shown here because
 
 ## Decision
 
-**Not adopted; the frozen model is a candidate, pending follow-ups 1 and 2** (Mitish, 13 Dec 2026, reworded
+**Not adopted, but the frozen model can be considered for the future final architecture, after follow-ups 1
+and 2** (Mitish, 13 Dec 2026, reworded
 22 Dec after review; D27 in `experiments/decisions.toml`).
 
 - The gate FAILs the frozen model on NAVSIM v2, and the regression stands (t −3.60, beyond its MDE of 0.019, on
