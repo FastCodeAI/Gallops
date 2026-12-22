@@ -1,0 +1,25 @@
+# H26 -- how many training moments can teach a rule-check scorer, per dataset. Owner Siddesh.
+# Source: the consolidation plan of 19 Nov 2026 (Siddesh, "The ladder", step 1; "Recipes for the open parts",
+# scorer target) and its review of 16 Dec 2026 (Naren). Owner proposed in that review, to be confirmed.
+
+schema = 1
+id = "H26"
+title = "How many training moments per dataset carry what a rule-check grade needs: a map and the other road users"
+short = "Count graded moments"
+track = "enabler"
+owner = "Siddesh"
+contributors = ["Navvrat"]
+benchmarks = ["offline"]
+started = 2026-12-16
+status = "planned"
+verdict = "none"
+question = """How many moments per dataset can be graded on the rule checks a scorer would learn \
+(collision, drivable area, lane, time to collision, progress, comfort)? A grade needs a map and the other road \
+users' boxes; the plan names only NAVSIM, Bench2Drive and the Physical AI AV simulator subset (about 1,600 \
+clips) as having both. The count decides H28's data: if few moments outside NAVSIM can be graded, the scorer \
+trains on NAVSIM and Bench2Drive alone."""
+hypothesis = """Not a claim: an enabler. It gives a table per dataset and split of moments with a usable \
+map, moments with other road users' boxes, and moments with both, read from the files the trainers would read \
+(recorded as scene lists), with each dataset's overlap with H24's report split shown as zero."""
+parents = ["GC05", "H04"]
+narrative = "experiments/H26_graded_moments/README.md"
