@@ -38,7 +38,7 @@ def h20_table() -> dict[str, dict[str, float]]:
     )
     for scene, p06, a, b in row.findall(text):
         out[scene] = {
-            "0.1.8b p06": float(p06),
+            "H20 start (later Physical AI AV retrain, unregistered)": float(p06),
             "H20.r1 history shown": float(a),
             "H20.r2 history hidden": float(b),
         }
@@ -53,17 +53,17 @@ def h17_tables() -> dict[str, dict[str, float]]:
         "09_closed_loop_12_scenes/tables/cl12_table.csv": {
             "score_carry": "H17 memory carried",
             "score_reset": "H17 memory reset",
-            "score_018bp06": "0.1.8b p06",
-            "score_017": "0.1.7",
+            "score_018bp06": "H20 start (later Physical AI AV retrain, unregistered)",
+            "score_017": "GC05.run2 (Physical AI AV retrain)",
         },
         "10_closed_loop_18_new_scenes/tables/cl18_table.csv": {
             "score_carry": "H17 memory carried",
-            "score_018bp06": "0.1.8b p06",
-            "score_017": "0.1.7",
+            "score_018bp06": "H20 start (later Physical AI AV retrain, unregistered)",
+            "score_017": "GC05.run2 (Physical AI AV retrain)",
         },
         "12_closed_loop_20_more_scenes/tables/cl20_table.csv": {
             "score_carry": "H17 memory carried",
-            "score_018b": "0.1.8b p06",
+            "score_018b": "H20 start (later Physical AI AV retrain, unregistered)",
         },
     }
     out: dict[str, dict[str, float]] = {}
@@ -95,8 +95,15 @@ def main() -> None:
 
     h20, h17 = h20_table(), h17_tables()
     # The same checkpoint, driven twice by two experiments: AlpaSim's repeatability.
-    shared = sorted(set(h20) & {s for s, m in h17.items() if "0.1.8b p06" in m})
-    repeat = [h20[s]["0.1.8b p06"] - h17[s]["0.1.8b p06"] for s in shared]
+    shared = sorted(
+        set(h20)
+        & {s for s, m in h17.items() if "H20 start (later Physical AI AV retrain, unregistered)" in m}
+    )
+    repeat = [
+        h20[s]["H20 start (later Physical AI AV retrain, unregistered)"]
+        - h17[s]["H20 start (later Physical AI AV retrain, unregistered)"]
+        for s in shared
+    ]
 
     scores: dict[str, dict[str, float]] = {}
     for src in (h20, h17):
@@ -115,7 +122,7 @@ def main() -> None:
     pooled_sd = math.sqrt(sum((p["n"] - 1) * p["sd_diff"] ** 2 for p in pairs.values()) / dof)
     result = {
         "repeatability": {
-            "model": "0.1.8b p06",
+            "model": "H20 start (later Physical AI AV retrain, unregistered)",
             "scenes_driven_twice": len(shared),
             "max_abs_difference": max(abs(x) for x in repeat),
         },

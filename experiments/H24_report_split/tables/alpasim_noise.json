@@ -1,29 +1,11 @@
 {
   "repeatability": {
-    "model": "0.1.8b p06",
+    "model": "H20 start (later Physical AI AV retrain, unregistered)",
     "scenes_driven_twice": 30,
     "max_abs_difference": 4.739634086314837e-07
   },
   "pairs": {
-    "0.1.8b p06 - 0.1.7": {
-      "n": 30,
-      "mean_diff": -0.017,
-      "sd_diff": 0.3538,
-      "scenes_that_differ": 8,
-      "mde": {
-        "10": 0.313,
-        "30": 0.181,
-        "50": 0.14,
-        "100": 0.099
-      },
-      "scenes_needed": {
-        "0.03": 1092,
-        "0.05": 393,
-        "0.07": 201,
-        "0.10": 99
-      }
-    },
-    "H17 memory carried - 0.1.7": {
+    "H17 memory carried - GC05.run2 (Physical AI AV retrain)": {
       "n": 30,
       "mean_diff": 0.0507,
       "sd_diff": 0.3396,
@@ -41,7 +23,7 @@
         "0.10": 91
       }
     },
-    "H17 memory reset - 0.1.7": {
+    "H17 memory reset - GC05.run2 (Physical AI AV retrain)": {
       "n": 12,
       "mean_diff": -0.1565,
       "sd_diff": 0.5516,
@@ -59,7 +41,25 @@
         "0.10": 239
       }
     },
-    "H20.r1 history shown - 0.1.7": {
+    "H20 start (later Physical AI AV retrain, unregistered) - GC05.run2 (Physical AI AV retrain)": {
+      "n": 30,
+      "mean_diff": -0.017,
+      "sd_diff": 0.3538,
+      "scenes_that_differ": 8,
+      "mde": {
+        "10": 0.313,
+        "30": 0.181,
+        "50": 0.14,
+        "100": 0.099
+      },
+      "scenes_needed": {
+        "0.03": 1092,
+        "0.05": 393,
+        "0.07": 201,
+        "0.10": 99
+      }
+    },
+    "H20.r1 history shown - GC05.run2 (Physical AI AV retrain)": {
       "n": 30,
       "mean_diff": 0.0074,
       "sd_diff": 0.3861,
@@ -77,7 +77,7 @@
         "0.10": 118
       }
     },
-    "H20.r2 history hidden - 0.1.7": {
+    "H20.r2 history hidden - GC05.run2 (Physical AI AV retrain)": {
       "n": 30,
       "mean_diff": 0.0734,
       "sd_diff": 0.3665,
@@ -93,78 +93,6 @@
         "0.05": 422,
         "0.07": 216,
         "0.10": 106
-      }
-    },
-    "H17 memory carried - 0.1.8b p06": {
-      "n": 50,
-      "mean_diff": -0.011,
-      "sd_diff": 0.3262,
-      "scenes_that_differ": 14,
-      "mde": {
-        "10": 0.289,
-        "30": 0.167,
-        "50": 0.129,
-        "100": 0.091
-      },
-      "scenes_needed": {
-        "0.03": 928,
-        "0.05": 335,
-        "0.07": 171,
-        "0.10": 84
-      }
-    },
-    "H17 memory reset - 0.1.8b p06": {
-      "n": 12,
-      "mean_diff": -0.0743,
-      "sd_diff": 0.2715,
-      "scenes_that_differ": 3,
-      "mde": {
-        "10": 0.241,
-        "30": 0.139,
-        "50": 0.108,
-        "100": 0.076
-      },
-      "scenes_needed": {
-        "0.03": 643,
-        "0.05": 232,
-        "0.07": 119,
-        "0.10": 58
-      }
-    },
-    "H20.r1 history shown - 0.1.8b p06": {
-      "n": 30,
-      "mean_diff": 0.0244,
-      "sd_diff": 0.3824,
-      "scenes_that_differ": 10,
-      "mde": {
-        "10": 0.339,
-        "30": 0.196,
-        "50": 0.152,
-        "100": 0.107
-      },
-      "scenes_needed": {
-        "0.03": 1276,
-        "0.05": 460,
-        "0.07": 235,
-        "0.10": 115
-      }
-    },
-    "H20.r2 history hidden - 0.1.8b p06": {
-      "n": 30,
-      "mean_diff": 0.0904,
-      "sd_diff": 0.2976,
-      "scenes_that_differ": 10,
-      "mde": {
-        "10": 0.264,
-        "30": 0.152,
-        "50": 0.118,
-        "100": 0.083
-      },
-      "scenes_needed": {
-        "0.03": 773,
-        "0.05": 279,
-        "0.07": 142,
-        "0.10": 70
       }
     },
     "H17 memory reset - H17 memory carried": {
@@ -183,6 +111,24 @@
         "0.05": 461,
         "0.07": 235,
         "0.10": 116
+      }
+    },
+    "H20 start (later Physical AI AV retrain, unregistered) - H17 memory carried": {
+      "n": 50,
+      "mean_diff": 0.011,
+      "sd_diff": 0.3262,
+      "scenes_that_differ": 14,
+      "mde": {
+        "10": 0.289,
+        "30": 0.167,
+        "50": 0.129,
+        "100": 0.091
+      },
+      "scenes_needed": {
+        "0.03": 928,
+        "0.05": 335,
+        "0.07": 171,
+        "0.10": 84
       }
     },
     "H20.r1 history shown - H17 memory carried": {
@@ -221,6 +167,24 @@
         "0.10": 103
       }
     },
+    "H20 start (later Physical AI AV retrain, unregistered) - H17 memory reset": {
+      "n": 12,
+      "mean_diff": 0.0743,
+      "sd_diff": 0.2715,
+      "scenes_that_differ": 3,
+      "mde": {
+        "10": 0.241,
+        "30": 0.139,
+        "50": 0.108,
+        "100": 0.076
+      },
+      "scenes_needed": {
+        "0.03": 643,
+        "0.05": 232,
+        "0.07": 119,
+        "0.10": 58
+      }
+    },
     "H20.r1 history shown - H17 memory reset": {
       "n": 12,
       "mean_diff": 0.0916,
@@ -255,6 +219,42 @@
         "0.05": 571,
         "0.07": 292,
         "0.10": 143
+      }
+    },
+    "H20.r1 history shown - H20 start (later Physical AI AV retrain, unregistered)": {
+      "n": 30,
+      "mean_diff": 0.0244,
+      "sd_diff": 0.3824,
+      "scenes_that_differ": 10,
+      "mde": {
+        "10": 0.339,
+        "30": 0.196,
+        "50": 0.152,
+        "100": 0.107
+      },
+      "scenes_needed": {
+        "0.03": 1276,
+        "0.05": 460,
+        "0.07": 235,
+        "0.10": 115
+      }
+    },
+    "H20.r2 history hidden - H20 start (later Physical AI AV retrain, unregistered)": {
+      "n": 30,
+      "mean_diff": 0.0904,
+      "sd_diff": 0.2976,
+      "scenes_that_differ": 10,
+      "mde": {
+        "10": 0.264,
+        "30": 0.152,
+        "50": 0.118,
+        "100": 0.083
+      },
+      "scenes_needed": {
+        "0.03": 773,
+        "0.05": 279,
+        "0.07": 142,
+        "0.10": 70
       }
     },
     "H20.r2 history hidden - H20.r1 history shown": {

@@ -25,9 +25,9 @@ keeps, and no rung's record reads a report list."""
 learned = """AlpaSim is noisier than H02 argued. From 15 pairs of checkpoints driven on the same scenes \
 (380 paired scene differences, H20 and H17), the per-scene difference has a pooled spread of 0.379, so \
 the gate's 10 scenes detect only about 0.34, not 0.23; 30 scenes detect 0.19, 60 detect 0.14, 120 detect \
-0.10. Seeing a 0.05 gain takes about 450 scenes. AlpaSim repeats a drive exactly (0.1.8b p06 on 30 \
+0.10. Seeing a 0.05 gain takes about 450 scenes. AlpaSim repeats a drive exactly (H20's starting model on 30 \
 scenes, two experiments apart: largest difference 5e-7), so all of this is scene-to-scene spread, not \
-seed noise. One consequence for the ladder: H20's control, 0.0734 above 0.1.7 on 30 scenes, is well inside \
+seed noise. One consequence for the ladder: H20.r2 (history-hidden control), 0.0734 above GC05.run2 (Physical AI AV retrain) on 30 scenes, is well inside \
 that pair's 30-scene MDE of 0.187; it is not shown to be the better starting model. Drawn on 17 Dec, seed \
 20261217: AlpaSim report 120 scenes and a separate 60-scene selection set, from the 862 of public_2601 no \
 record drove; NAVSIM all 11,128 navtest scenarios outside the gate; nuScenes all 4,119 val keyframes \
@@ -43,7 +43,8 @@ label = "AlpaSim's paired noise, measured from per-scene scores already committe
 started = 2026-12-17
 ended = 2026-12-17
 notes = """Cost: CPU, seconds. Reads H20's 30-scene table (06_closed_loop_30_scenes/REPORT.md) and H17's \
-12-, 18- and 20-scene tables, nothing else. Five checkpoints (0.1.7, 0.1.8b p06, H17 memory carried and \
+12-, 18- and 20-scene tables, nothing else. Five checkpoints (GC05.run2; H17's and H20's starting model, a later unregistered Physical AI AV \
+retrain; H17 memory carried and \
 reset, H20.r1 and H20.r2), every pair with at least 10 shared scenes. MDE = 2.80 x spread / sqrt(n): \
 two-sided 5%, 80% power, H02's standard. The scores pile up at 0 and 1, so the normal approximation is \
 rough below about 20 scenes; the numbers size a test, they do not grade one. Per-pair numbers in \
@@ -88,7 +89,7 @@ tables/alpasim_noise.json."""
 
   [[runs.results]]
   bench = "alpasim"
-  metric = "H20.r2 minus 0.1.7, 30 scenes, against that pair's 30-scene MDE"
+  metric = "H20.r2 (history-hidden control) minus GC05.run2 (Physical AI AV retrain), 30 scenes, against that pair's 30-scene MDE"
   value = "0.0734"
   better = "higher"
   n = 30

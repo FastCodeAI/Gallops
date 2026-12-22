@@ -21,7 +21,8 @@ problems:
 
 [scripts/alpasim_noise.py](scripts/alpasim_noise.py) reads the per-scene tables H20 and H17 already
 committed: five checkpoints, 15 pairs, 380 paired scene differences. AlpaSim repeats a drive exactly
-(0.1.8b p06, driven on the same 30 scenes by both experiments: largest difference 5e-7), so the spread of
+(H20's and H17's starting model, a later unregistered Physical AI AV retrain, driven on the same 30
+scenes by both experiments: largest difference 5e-7), so the spread of
 a per-scene difference is all scene-to-scene, not seed noise.
 
 | Scenes | Smallest change detectable (80% power, two-sided 5%) |
@@ -33,7 +34,7 @@ a per-scene difference is all scene-to-scene, not seed noise.
 | about 450 | 0.05 |
 
 The gate's 10 scenes catch only a drop of about a third of the score. And H20's control, 0.0734 above
-0.1.7 on 30 scenes, is well inside that pair's 30-scene MDE (0.187): it is not shown to be better.
+GC05.run2 (Physical AI AV retrain) on 30 scenes, is well inside that pair's 30-scene MDE (0.187): it is not shown to be better.
 
 ## 2. The lists, drawn once (`H24.draw`)
 
@@ -62,7 +63,7 @@ sorted ids, one a line, so anyone can check they computed the same set. Counts a
   PREDICTIONS.md before training. NAVSIM's gate subset sees about 0.0035 EPDMS (H02), far smaller than
   any rung's expected move; AlpaSim's 10 scenes only catch a collapse.
 - **A rung that must choose on AlpaSim uses the 60-scene selection set** (MDE 0.14), never the 30 trial
-  scenes, which chose 0.1.7 already. A predicted AlpaSim gain under 0.14 cannot be decided on AlpaSim at
+  scenes, which chose GC05.run2 already. A predicted AlpaSim gain under 0.14 cannot be decided on AlpaSim at
   all; say so in the predictions and decide elsewhere.
 - **Training stays off the AlpaSim suite.** GC05 kept all 913 of `public_2601` out of training
   (08_scorer_diagnosis, "exam overlap"); H27 and H28 must do the same.
