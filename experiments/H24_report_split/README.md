@@ -15,7 +15,8 @@ chosen as the best of several reads high and cannot be corrected afterwards.
 
 Two sets we might have used are already spent:
 
-- **The 30 AlpaSim trial scenes** chose 0.1.7 (GC05) over 0.1.8, 0.1.8b and camera memory, and are the
+- **The 30 AlpaSim trial scenes** chose GC05 (Physical AI AV retrain) over two later, unregistered retrains and H05 (camera
+  memory), and are the
   scenes H20's two arms were compared on.
 - **The 20 "never used" AlpaSim scenes** were read by H17 (`H17.closed-loop`: 0.6353 against 0.7644).
 

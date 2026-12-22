@@ -11,7 +11,7 @@
 
 ## Question
 
-Which scenes, per benchmark, stay unread until the consolidated model is final? Every rung of the ladder (H25, H27, H28) chooses on the gate's subsets, so after a few rungs the final number on those subsets is a maximum over choices and reads high; that cannot be corrected afterwards. The 30 AlpaSim trial scenes have already chosen 0.1.7 over 0.1.8, 0.1.8b and camera memory, and H17 has spent the 20 scenes it called never used, so the report split has to be drawn fresh, recorded as a scene list, and opened once.
+Which scenes, per benchmark, stay unread until the consolidated model is final? Every rung of the ladder (H25, H27, H28) chooses on the gate's subsets, so after a few rungs the final number on those subsets is a maximum over choices and reads high; that cannot be corrected afterwards. The 30 AlpaSim trial scenes have already chosen GC05 (Physical AI AV retrain) over two later, unregistered retrains and H05 (camera memory), and H17 has spent the 20 scenes it called never used, so the report split has to be drawn fresh, recorded as a scene list, and opened once.
 
 ## Hypothesis
 

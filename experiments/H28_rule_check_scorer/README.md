@@ -8,7 +8,8 @@ The facts are in [experiment.toml](experiment.toml); the predictions in [PREDICT
 
 Step 3 of the consolidation plan of 19 Nov. Every track found the scorer to be the weak part (D11). Of the
 scorer targets tried, closest to the human broke driving (H07.exp3, GC01), the simulator's grade did not
-help (0.1.8b, per the 19 Nov plan; not in this registry), and rule checks are the one that has not regressed a benchmark at the
+help (a Physical AI AV retrain trained on the simulator's grade, per the 19 Nov plan; not in this
+registry), and rule checks are the one that has not regressed a benchmark at the
 gate (H04, HOLD on 20 Nov). That evidence is on the 4-camera stack, with pick weights tuned on the logs that
 chose that version, so this is the real test on the single front camera. GC05's scorer diagnosis
 (`08_scorer_diagnosis`) found the map-dependent checks readable from front-camera features, which says it
