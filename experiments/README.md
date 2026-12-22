@@ -51,6 +51,7 @@ indexed now, and the record moves into the folder when the branch merges.
 | [H20](H20_motion_history/CARD.md) | The car's own motion over the last 4 s, read by the generator and the scorer, makes the driving better | hypothesis | Siddesh | 17 Nov – 20 Nov 2026 | 🗑 dropped | [H20_motion_history/](H20_motion_history/) |
 | [H21](H21_reach_look_six_views/CARD.md) | One planner that proposes and judges, with a reach look over 6 views x 4 frames, trained on NAVSIM + LEAD | hypothesis | Navvrat | 25 Nov 2026 | ⏳ running | [H21_reach_look_six_views/](H21_reach_look_six_views/) |
 | [H22](H22_actworld/CARD.md) | ActWorld-JEPA's plan-conditioned reranker on released Drive-JEPA | hypothesis | Siddesh | 26 Nov – 8 Dec 2026 | ❔ inconclusive | [H22_actworld/](H22_actworld/) |
+| [H23](H23_da_wam/CARD.md) | Scoring each path on its own predicted future (DA-WAM) picks safer paths than scoring the scene alone | hypothesis | Mitish | 7 Dec – 13 Dec 2026 | ❔ inconclusive | [H23_da_wam/](H23_da_wam/) |
 <!-- /experiments:index -->
 
 ## Enablers
@@ -90,6 +91,7 @@ tier's 3 neuroNCAP episodes can fail a checkpoint but cannot ship one.
 | 20 Nov 2026 | [H18.fact-scorer](H18_fact_scorer_navsim_lead/CARD.md) | `12ab840ef813` | all | 🔴 0.8572 → 0.8067 | ⚪ 2.5375 → 2.8596 | 🟢 2.4314 → 2.1173 | ⚪ 3.6792 → 3.9265 | ⚪ 59.0360 → 87.9614 | ⚪ 0.4162 → 0.1317 | ⛔ **FAIL** |
 | 2 Dec 2026 | [H21.reach-look](H21_reach_look_six_views/CARD.md) | `5b44d9b08cb8` | all | 🔴 0.8572 → 0.8112 | ⚪ 2.5375 → 2.4707 | 🔴 2.4314 → 2.7737 | 🔴 3.6792 → 2.1900 | ⚪ 59.0360 → 66.2067 | ⚪ 0.4162 → 0.3307 | ⛔ **FAIL** |
 | 6 Dec 2026 | [H22.step1](H22_actworld/CARD.md) | `10f8652dde2e` | all | ⚪ 0.857 → 0.857 | 🟢 2.517 → 2.443 | 🟢 2.431 → 2.352 | ⚪ 3.679 → 3.750 | ⚪ 51.76 → 72.53 | ▫️ 0.498 → 0.529 | ⏸ **HOLD** |
+| 13 Dec 2026 | [H23.r2](H23_da_wam/CARD.md) | `2be2f7c9c948` | all | 🔴 0.857 → 0.833 | 🟢 2.517 → 1.619 | 🟢 2.431 → 2.157 | ⚪ 3.679 → 3.391 | ⚪ 51.76 → 61.87 | ▫️ 0.498 → 0.580 | ⛔ **FAIL** |
 <!-- /experiments:gate -->
 
 ## Decision log
@@ -126,6 +128,7 @@ What the team decided, in date order, on what evidence. It is kept in
 | **D24** | 30 Nov 2026 | **Motion history closed (negative).** Closed (negative). The car's own motion history, read by the generator and the scorer (H20), did not justify adoption: with the history shown, the mean over 30 AlpaSim scenes was 0.7771 against the starting model's 0.7527 and 0.8431 for the same training with the history hidden; the rule written beforehand needed 0.8194 and a win over the hidden copy, and failed both. Part of the memory lane closed on 30 Nov (D21). | Siddesh | [H20.r1](H20_motion_history/CARD.md) | — |
 | **D25** | 30 Nov 2026 | **Corrects D21: camera memory not significant.** Closed (negative). Camera history beyond 1 s showed no significant improvement; the camera frame from 1 s ago improved speed RMSE by 0.0134 m/s [0.0082, 0.0186], possibly just the extra 128 numbers. The step-0 probe met its pre-written rule on only 1 of 8 comparisons, which is consistent with chance, and the control put even that gain on the car's own past, not the camera: camera history beyond 1 s added −0.0009 m/s [−0.0045, +0.0025], an interval that includes zero. No window predicted braking better than one moment. The camera layer was therefore not built. The follow-up memory designs (H19, H17, H20) also did not justify adoption. Memory lane closed 30 Nov. | Siddesh | [H05.r2](H05_ssm_memory/CARD.md) | — |
 | **D26** | 8 Dec 2026 | **H22 closed, ActWorld reranker not adopted.** Closed (inconclusive); ActWorld's reranker is not adopted. On frozen released Drive-JEPA it lowers open-loop path error by about 3 % (KITScenes, nuScenes: gate GAINs), but the gate ended HOLD with no closed-loop gain, and both closed-loop rules written before their runs failed: AlpaSim's 30 scenes -0.008 (t -0.24), neuroNCAP's 200 official samples -0.065 on the 0-5 score (t -0.93), worst on side crashes (-0.33). Nothing follows from it; why the reranker loses on side crashes is a possible follow-up only, not a next step. | Siddesh | [H22.step1](H22_actworld/CARD.md), [H22.r4](H22_actworld/CARD.md), [H22.r5](H22_actworld/CARD.md), [H22.r6](H22_actworld/CARD.md), [H22.r7](H22_actworld/CARD.md) | — |
+| **D27** | 13 Dec 2026 | **H23 closed: DA-WAM not adopted, but can be considered for the future final architecture.** DA-WAM on a frozen released Drive-JEPA (H23.r2) is not adopted. The gate FAILs it on NAVSIM v2 (0.857 to 0.833, t -3.60, beyond its MDE of 0.019), and that regression stands, so nothing builds on this checkpoint and the base does not change. It can be considered for the future final architecture, though it is not shown to beat Drive-JEPA on equal inputs: closed loop it gained on Bench2Drive's 30 routes (40.9 to 55.1, t 2.49) and regressed on no set, but AlpaSim's 30 scenes, the deciding test, are a tie by the gate's reading (0.571 to 0.683, t 2.0448 against 2.045). The two adapters feed different inputs, and there was no future-off control and one seed, so the gain is not shown to come from predicting the future. Verdict inconclusive, pending follow-ups 1 (Drive-JEPA on the same inputs, on AlpaSim 30 and Bench2Drive 30) and 2 (the frozen model with the future off). PREDICTIONS.md planned the safety round after P7 and P8; it was not run and is follow-up 3. The authors' released weights, reported in paddock, are rejected: gate FAIL on NAVSIM (0.795), AlpaSim 30 lower (0.488). | Mitish | [H23.r2](H23_da_wam/CARD.md) | — |
 <!-- /experiments:decisions -->
 
 ## How to read the results
@@ -195,7 +198,7 @@ command line serve every experiment and are listed as shared.
 | `gallops.drivejepa_b2d.write_checkpoint` | GC04.split-v4, GC04.final | experiment |
 | `gallops.drivejepa_wajepa.agent_decoder_data` | H04.agent-decoder | experiment |
 | `gallops.drivejepa_wajepa.agent_targets` | H04.agent-decoder | experiment |
-| `gallops.drivejepa_wajepa.code` | H01.four-camera-planner, H04.agent-decoder, H04.subscore-agent-look | experiment |
+| `gallops.drivejepa_wajepa.code` | H01.four-camera-planner, H04.agent-decoder, H04.subscore-agent-look, H23.r1, H23.r2 | experiment |
 | `gallops.drivejepa_wajepa.dump_tokens` | H01.four-camera-planner | experiment |
 | `gallops.drivejepa_wajepa.eval_navtest` | H01.four-camera-planner, H04.subscore-agent-look | experiment |
 | `gallops.drivejepa_wajepa.extract_agents` | H04.agent-decoder | experiment |

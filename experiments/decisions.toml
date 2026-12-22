@@ -300,3 +300,21 @@ loses on side crashes is a possible follow-up only, not a next step."""
 by = ["Siddesh"]
 evidence = ["H22.step1", "H22.r4", "H22.r5", "H22.r6", "H22.r7"]
 source = "Siddesh, 8 Dec 2026, in H22's results PR (#43)"
+
+[[decision]]
+id = "D27"
+date = 2026-12-13
+short = "H23 closed: DA-WAM not adopted, but can be considered for the future final architecture"
+decision = """DA-WAM on a frozen released Drive-JEPA (H23.r2) is not adopted. The gate FAILs it on NAVSIM v2 (0.857 to \
+0.833, t -3.60, beyond its MDE of 0.019), and that regression stands, so nothing builds on this checkpoint and the base \
+does not change. It can be considered for the future final architecture, though it is not shown to beat Drive-JEPA on \
+equal inputs: closed loop it gained on \
+Bench2Drive's 30 routes (40.9 to 55.1, t 2.49) and regressed on no set, but AlpaSim's 30 scenes, the deciding test, are \
+a tie by the gate's reading (0.571 to 0.683, t 2.0448 against 2.045). The two adapters feed different inputs, and there \
+was no future-off control and one seed, so the gain is not shown to come from predicting the future. Verdict \
+inconclusive, pending follow-ups 1 (Drive-JEPA on the same inputs, on AlpaSim 30 and Bench2Drive 30) and 2 (the frozen \
+model with the future off). PREDICTIONS.md planned the safety round after P7 and P8; it was not run and is follow-up 3. \
+The authors' released weights, reported in paddock, are rejected: gate FAIL on NAVSIM (0.795), AlpaSim 30 lower (0.488)."""
+by = ["Mitish"]
+evidence = ["H23.r2"]
+source = "Mitish, 13 Dec 2026, in H23's results PR; reworded 22 Dec 2026 after Naren's review of that PR (finding 3)"

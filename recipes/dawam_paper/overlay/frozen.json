@@ -1,0 +1,35 @@
+{
+  "run": "frozen",
+  "description": "H23 frozen base, laid over overlay small: released Drive-JEPA (V-JEPA 2.0 ViT-L, BEV, 32-path planner) loaded and frozen; only DA-WAM's future predictor and scorer train.",
+  "upstream": {
+    "repo": "https://github.com/LeapWM/da-wam",
+    "sha": "2a97cafde7d75f9d2e7642dc027e1432f3600cc1"
+  },
+  "files": {
+    "navsim_v1/navsim/agents/drive_jepa_perception_based/drive_jepa_config.py": {
+      "sha256": "ecc13d23a166955fe412de3eaae690032c113a10c873727dbf655fbb8905a5f9",
+      "as_run_sha256": "ecc13d23a166955fe412de3eaae690032c113a10c873727dbf655fbb8905a5f9",
+      "note": "released file plus two H23 settings: posttraj_base_checkpoint (start the planner from another model's checkpoint) and posttraj_freeze_base (train only the future predictor and the scorer); upstream's machine-path defaults for pretrain_pt_path, b2d_carla_root and b2d_raw_root blanked (unused: the launchers set the first, the others are Bench2Drive training only)"
+    },
+    "navsim_v1/navsim/agents/drive_jepa_perception_based/drive_jepa_agent.py": {
+      "sha256": "4e6623d97e15ce71757c9e5abe3aa425493ee1fd8a085aad3c3acee359b20f51",
+      "as_run_sha256": "4e6623d97e15ce71757c9e5abe3aa425493ee1fd8a085aad3c3acee359b20f51",
+      "note": "released file plus _load_base: loads released Drive-JEPA's tensors, refusing any shape mismatch or any missing key outside DA-WAM's additions, and starts the EMA target encoder as a copy of the loaded encoder"
+    },
+    "navsim_v1/navsim/agents/drive_jepa_perception_based/drive_jepa_model.py": {
+      "sha256": "3854988006b1b39d0c9fdf955d747ea184c0729a5c62a49e1d27fe9a1406c3bb",
+      "as_run_sha256": "3854988006b1b39d0c9fdf955d747ea184c0729a5c62a49e1d27fe9a1406c3bb",
+      "note": "released file plus freeze_base: only _future_predictor and scorer train; every other module is frozen and kept in eval mode"
+    },
+    "navsim_v1/scripts/training/run_posttraj_future_stageA.sh": {
+      "sha256": "238d89edd809a3ecdb172067b19b78001e9a8412ab1e87d11597b89744a5fb95",
+      "as_run_sha256": "238d89edd809a3ecdb172067b19b78001e9a8412ab1e87d11597b89744a5fb95",
+      "note": "overlay small's launcher with the encoder settings (VJEPA_VERSION, IMAGE_ARCHITECTURE, USE_LORA) read from the environment; defaults unchanged (2.1, vjepa2_1_vit_large_384, True)"
+    },
+    "navsim_v1/vjepa2/configs/eval/vitl/in1k.yaml": {
+      "sha256": "4b687c0fa3419cd433b78cf3e5accb3af0c2de114e700f78cea7792a1e549234",
+      "as_run_sha256": "4b687c0fa3419cd433b78cf3e5accb3af0c2de114e700f78cea7792a1e549234",
+      "note": "V-JEPA 2.0's encoder config, which DA-WAM's vendored vjepa2 omits and its 2.0 path reads from ./vjepa2/configs; copied from Drive-JEPA e21f474 navsim_v2/vjepa2 (differs from Meta's 204698b only in an unused ImageNet path and use_activation_checkpointing)"
+    }
+  }
+}
