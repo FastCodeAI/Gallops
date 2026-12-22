@@ -33,8 +33,8 @@ and the AlpaSim rule (0.488)."""
 parents = []  # released Drive-JEPA / DA-WAM code
 external = [
   "The released weights are not trained here: navsim_final.ckpt and vjepa2_1_vitl.pt are the authors' release (Hugging Face Ruiguo1/DA-WAM, linked from LeapWM/da-wam at 2a97caf); POINTERS.md lists them with bytes and sha256.",
-  "The paddock adapter is in paddock PR #PADDOCK_PR (branch mitish/dawam), pending review (model dawam). The released weights' gate ran it at df5dba3 and r2's at be04b39, which adds the DAWAM_ENCODER switch (default unchanged). paddock/ here holds a copy of the adapter at be04b39, the da-wam patch it needs for r2 (0001) and the AlpaSim bridge patch (1675f4f) the 30-scene runs used.",
-  "The authors' released weights train nothing here, so their results are paddock's, not this repo's: the gate (--tier all), AlpaSim 30 (P5) and Bench2Drive 30 (P9), with the Drive-JEPA Bench2Drive 30 run r2 pairs against (20261211T042406-8d2206), are in paddock PR #PADDOCK_PR (branch mitish/dawam) and docs/models/dawam.md there. The [[checks]] entry below cites them as the reason r2 was built.",
+  "The paddock adapter is in paddock PR #260 (branch mitish/dawam), pending review (model dawam). The released weights' gate ran it at df5dba3 and r2's at be04b39, which adds the DAWAM_ENCODER switch (default unchanged). paddock/ here holds a copy of the adapter at be04b39, the da-wam patch it needs for r2 (0001) and the AlpaSim bridge patch (1675f4f) the 30-scene runs used.",
+  "The authors' released weights train nothing here, so their results are paddock's, not this repo's: the gate (--tier all), AlpaSim 30 (P5) and Bench2Drive 30 (P9), with the Drive-JEPA Bench2Drive 30 run r2 pairs against (20261211T042406-8d2206), are in paddock PR #260 (branch mitish/dawam) and docs/models/dawam.md there. The [[checks]] entry below cites them as the reason r2 was built.",
   "The gate's records, the AlpaSim 30 and Bench2Drive runs, r1's and r2's checkpoints and r2's training cache sit off-repo at the training site; POINTERS.md lists them with bytes and sha256.",
   "Registered as H22 on 2026-12-07 and renumbered to H23 the same week (be5f649): Siddesh's ActWorld record (PR #43) reached H22 first. r1's run folders keep the old name (h22_small_a2, h22_small_a3).",
 ]
@@ -385,7 +385,7 @@ name = "The authors' released DA-WAM weights, through paddock (gate --tier all, 
 date = 2026-12-12
 result = "Reported in paddock, not here, since nothing trained. Gate FAIL on NAVSIM v2 (0.857 to 0.795, t -5.47, beyond its MDE of 0.032; KITScenes, nuScenes, neuroNCAP 15 and Bench2Drive 7 NEUTRAL). AlpaSim 30 0.571 to 0.488 (t -1.24, NEUTRAL; 9 scenes better, 12 the same, 9 worse): P5 refuted. Bench2Drive 30 40.9 to 56.2 (t 2.20, GAIN; 16 routes better, 7 the same, 7 worse): P9 supported."
 decided = "Do not adopt the released weights. Test the idea on our own base instead: DA-WAM's new parts on a frozen released Drive-JEPA (r2)."
-source = "paddock PR #PADDOCK_PR (branch mitish/dawam): results/ for the dawam runs, docs/models/dawam.md; the gate's JSON and the AlpaSim and Bench2Drive comparisons are listed in POINTERS.md"
+source = "paddock PR #260 (branch mitish/dawam): results/ for the dawam runs, docs/models/dawam.md; the gate's JSON and the AlpaSim and Bench2Drive comparisons are listed in POINTERS.md"
 
 [[checks]]
 name = "Bench2Drive, released weights, 20 routes (exploratory)"

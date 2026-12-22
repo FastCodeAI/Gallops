@@ -21,7 +21,7 @@ above all in closed loop.
 ## What was done
 
 - **The authors' released weights** (not a run here: they train nothing, so their results are paddock's, in
-  paddock PR #PADDOCK_PR): unchanged, against released Drive-JEPA through paddock's gate (`--tier all`), then on
+  paddock PR #260): unchanged, against released Drive-JEPA through paddock's gate (`--tier all`), then on
   AlpaSim's 30 scenes, the set the prediction names. A paddock adapter (`dawam`) was written for it; a copy is in
   [paddock/](paddock/). One input bug was found and fixed before the recorded run: the car's lateral velocity and
   acceleration were sent as 0. After the fix, our input matched DA-WAM's own dataloader on 40 of 40 NAVSIM scenes.
@@ -54,7 +54,7 @@ Measured, against released Drive-JEPA (paired; t clustered on the independent un
 | AlpaSim 10 | 0.498 | 0.444 | −0.66 | 0.580 | 0.57 | NEUTRAL (driver_profile allowed) |
 
 The small sets (7, 10, 15) are the gate's; each sits inside the larger set, which is the one to read. The released
-weights' column is paddock's result (paddock PR #PADDOCK_PR), shown here because it is why r2 was built.
+weights' column is paddock's result (paddock PR #260), shown here because it is why r2 was built.
 
 - **The frozen model passed all four of its rules.** AlpaSim 30 (P7): 12 scenes better, 14 the same, 4 worse.
   neuroNCAP 15 and Bench2Drive 7 (P8) and neuroNCAP 20 (P10): no regression. Bench2Drive 30 (P11): 17 better,
