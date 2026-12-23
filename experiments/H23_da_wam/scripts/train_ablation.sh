@@ -29,6 +29,12 @@ case "$MODE" in
   *) echo "mode must be test or full" >&2; exit 2 ;;
 esac
 LOG="${DAWAM_NAS}/${EXPERIMENT_NAME}.log"
+# RESUME_CKPT=<run>/checkpoints/last.ckpt continues a stopped run (H23.r3 stopped in epoch 7 on a NAS read error,
+# 2026-12-23); it writes its own log so the first part's stays, and its epochs land in a new dated folder.
+if [[ -n "${RESUME_CKPT:-}" ]]; then
+  [[ -f "${RESUME_CKPT}" ]] || { echo "RESUME_CKPT not found: ${RESUME_CKPT}" >&2; exit 1; }
+  export RESUME_CKPT; LOG="${DAWAM_NAS}/${EXPERIMENT_NAME}_resume_$(date +%m%d_%H%M).log"
+fi
 echo "$(date) ${EXPERIMENT_NAME} (FUTURE=$FUTURE JOINT=$JOINT): start, log ${LOG}"
 set +e
 bash "${GALLOPS}/experiments/H23_da_wam/scripts/small.sh" frozen > "${LOG}" 2>&1
