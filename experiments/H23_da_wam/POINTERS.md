@@ -22,6 +22,8 @@ Hugging Face release (`Ruiguo1/DA-WAM`) that upstream's README (LeapWM/da-wam at
 | H23.r3, anchor loss off, epoch 10 (the last) | `{data.dawam_nas}/exp/ke/h23_nojoint/12.23_17.56/checkpoints/last.ckpt` | 2,602,061,963 | `ad379de006055cea33cb666077a8d34913b992822174342effaf8188104059ac` |
 | H23.r4, future off, epoch 10 (the last) | `{data.dawam_nas}/exp/ke/h23_nofuture/12.24_13.51/checkpoints/last.ckpt` | 1,282,843,095 | `c4f4c24bea6edea2c4466300b6bd0161faad04418ca2d844c5931d59a01dbb96` |
 
+r3's and r4's sha256 were taken from local copies the benchmarks read; the NAS files above hash to the same values (checked 29 Dec 2026).
+
 r1's run folders are named `h22_small_*` because the experiment was registered as H22 before the clash with
 Siddesh's ActWorld record (see README). A2's checkpoint, which A3 started from, is
 `{data.dawam}/exp/ke/h22_small_a2/12.07_20.38/checkpoints/last.ckpt` (not hashed, not evaluated).
