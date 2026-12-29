@@ -94,3 +94,6 @@ collected in one folder on the NAS. The paddock runs they pair are in paddock's 
 | r4, NAVSIM gate subset against the gate manifest's Drive-JEPA run | `{data.dawam_nas}/bench/nofuture_navsim_compare.json` | 10,030 | `c440d9d02674c41507e2fb5a81e267ed57449ecdea142e1f6c0aea6dd238fad5` |
 | r4, KITScenes | `{data.dawam_nas}/bench/nofuture_kitscenes_compare.json` | 4,811 | `ee1dd80c1762eb51a89b13146b3642dab54618d609fe2275ede7710701d46de7` |
 | r4, nuScenes gate subset | `{data.dawam_nas}/bench/nofuture_nuscenes_compare.json` | 6,357 | `78c60ebbbecb67cdc08671d57d1d7434d8a8ff183de6317f17e917c8e819ed7f` |
+| r4 paired with r2 directly, AlpaSim 30 | `{data.dawam_nas}/bench/r4_vs_r2_alpasim30_compare.json` | 5,794 | `adb9fd2689b4543bbb5a2494c8997d99a6642f66f0df4d1b016176ce11208a67` |
+| r4 paired with r2 directly, Bench2Drive 30 | `{data.dawam_nas}/bench/r4_vs_r2_b2d30_compare.json` | 4,802 | `b8b6f7fa8409307265338f206f6b4a02b044f5e12c50a91de6a64feefab050a4` |
+| r4 paired with r2 directly, neuroNCAP 20 | `{data.dawam_nas}/bench/r4_vs_r2_ncap20_compare.json` | 2,113 | `320622fad280dded168f679e0b53db6294f1f6df1a71e1ef49d36d563b04a4b5` |

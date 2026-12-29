@@ -21,3 +21,11 @@ for arm in "nojoint 20261224T055243-9619aa 20261224T053749-3dc4c6 20261224T05440
 done
 c --bench neuroncap --baseline drivejepa:20261207T064622-a9117d --baseline-results ${H22_STEP2_RESULTS} \
   --candidate dawam:20261228T183152-f1a3b3 --allow-config runs --json $O/nofuture_ncap20_compare.json
+# r4 paired with r2 directly on the three closed-loop sets (pr-review of #47, finding 1). r2's NAVSIM is not paired with
+# r3's or r4's: r2's run predates paddock #258 (the NAVSIM human-filter fix), which theirs include, and the run config
+# does not show the difference, so tools.gate compare would pair them without warning.
+c --bench alpasim --baseline dawam:20261213T072701-6703a2 --candidate dawam:20261227T171514-9019ea --allow-config driver_profile \
+  --json $O/r4_vs_r2_alpasim30_compare.json
+c --bench bench2drive --baseline dawam:20261213T091044-531b0b --candidate dawam:20261227T095714-82e946 --json $O/r4_vs_r2_b2d30_compare.json
+c --bench neuroncap --baseline dawam:20261213T083228-565f90 --candidate dawam:20261228T183152-f1a3b3 --allow-config runs \
+  --json $O/r4_vs_r2_ncap20_compare.json
