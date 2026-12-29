@@ -10,7 +10,7 @@ the NAVSIM experiment root that paddock's `drivejepa` model reads.
 The authors' release, downloaded 2026-12-07 by `{data.dawam}/downloads/fetch.sh` (640 bytes, sha256
 `67028dc73cabc7f67acaea041a4fe7dac74dfafb1deb318ba2ad5222dcf24972`). `navsim_final.ckpt` came from the DA-WAM
 Hugging Face release (`Ruiguo1/DA-WAM`) that upstream's README (LeapWM/da-wam at 2a97caf) points to.
-`vjepa2_1_vitl.pt` came from the same release, under `checkpoints/`. The last two rows are H23's own.
+`vjepa2_1_vitl.pt` came from the same release, under `checkpoints/`. The last four rows are H23's own.
 
 | Item | Template location | Bytes | sha256 |
 |---|---|---:|---|
@@ -19,6 +19,10 @@ Hugging Face release (`Ruiguo1/DA-WAM`) that upstream's README (LeapWM/da-wam at
 | Released Drive-JEPA, the baseline and r2's frozen base | `{data.navsim.exp}/Drive-JEPA-cache/drive_jepa_perception_based_agent_vitl_v2.ckpt` | 3,735,352,913 | `740335c800e248598949c2f3c70700da79fe52f5fdc282b887d08fe112d30d05` (H22's POINTERS) |
 | H23.r1's small model, A3 (the safety round), last epoch | `{data.dawam}/exp/ke/h22_small_a3/12.07_23.34/checkpoints/last.ckpt` | 2,589,226,528 | `b50b71b73499b8627a3dae13706242555765282afe7eb739b3d041c366a54e6e` |
 | H23.r2's frozen model, epoch 10 (the last) | `{data.dawam_nas}/exp/ke/h23_frozen/12.12_00.00/checkpoints/last.ckpt` | 2,602,607,612 | `2be2f7c9c94802879b74a3636fa6f1a7aff7a543cc2db4fddaef557dbacbbed8` |
+| H23.r3, anchor loss off, epoch 10 (the last) | `{data.dawam_nas}/exp/ke/h23_nojoint/12.23_17.56/checkpoints/last.ckpt` | 2,602,061,963 | `ad379de006055cea33cb666077a8d34913b992822174342effaf8188104059ac` |
+| H23.r4, future off, epoch 10 (the last) | `{data.dawam_nas}/exp/ke/h23_nofuture/12.24_13.51/checkpoints/last.ckpt` | 1,282,843,095 | `c4f4c24bea6edea2c4466300b6bd0161faad04418ca2d844c5931d59a01dbb96` |
+
+r3's and r4's sha256 were taken from local copies the benchmarks read; the NAS files above hash to the same values (checked 29 Dec 2026).
 
 r1's run folders are named `h22_small_*` because the experiment was registered as H22 before the clash with
 Siddesh's ActWorld record (see README). A2's checkpoint, which A3 started from, is
@@ -72,3 +76,26 @@ routes. Per-sample records of every run are under `{runs}/<bench>/<model>/<run i
 | The training cache: features and 0.5 s future targets for navtrain | `{data.dawam_nas}/cache_full/` | 79,572 scenes, each `da_wam_feature.gz` + `da_wam_target.gz`. The builder kept 77 % of navtrain's 103,288 (r1's 10 % cache kept 83 %), with no errors logged. Built 2026-12-08/09 by scripts/cache_full.sh. Not hashed: a directory tree |
 | DA-WAM's anchor scores (the authors' release) | `{data.dawam}/da_wam_cache/anchors_scores_v1_full_fp16/` | 1,194 logs |
 | The 1-epoch pipeline test on r1's 10 % cache (val score 0.868; not a result) | `{data.dawam}/frozen_test.log` | killed after its epoch ended, with the rest of that night's jobs |
+
+## Follow-up 2: r3 and r4
+
+Each file is one `tools.gate compare` pairing (scripts/bench_nojoint_main.sh, bench_nofuture_rest.sh, compare_ablation.sh),
+collected in one folder on the NAS. The paddock runs they pair are in paddock's `results/*/dawam/` (run ids in experiment.toml).
+
+| Item | Where it sits at the training site | Bytes | sha256 |
+|---|---|---:|---|
+| r3, neuroNCAP 20 against H22's Drive-JEPA run | `{data.dawam_nas}/bench/nojoint_ncap20_compare.json` | 2,538 | `1b328245a91ddd2e7e44158068c22b705b58ebbdddfaed53e104fdae091d12f3` |
+| r3, Bench2Drive 30 against P9's Drive-JEPA run | `{data.dawam_nas}/bench/nojoint_b2d30_compare.json` | 4,620 | `7719179adc99ad6350587de067f8e466c8c62e4e85496aa15a892bf30b9bda28` |
+| r3, AlpaSim 30 against H22 step 2's Drive-JEPA run | `{data.dawam_nas}/bench/nojoint_alpasim30_compare.json` | 5,600 | `3be9a7fcbaea146da54a7a49328fca6a45460fe05d32c3d9529dea6c3db6095b` |
+| r3, NAVSIM gate subset against the gate manifest's Drive-JEPA run | `{data.dawam_nas}/bench/nojoint_navsim_compare.json` | 9,751 | `75684327b5fbc700e4e597f4c1d32090c8a9ea31ef859a9880186f6e73a38162` |
+| r3, KITScenes | `{data.dawam_nas}/bench/nojoint_kitscenes_compare.json` | 4,637 | `3e4ca83189be067f4f2b44029c369fe08a70e8e6ba7027befd2973d14adf8d5d` |
+| r3, nuScenes gate subset | `{data.dawam_nas}/bench/nojoint_nuscenes_compare.json` | 6,145 | `8d5a3ed7e2ee7ebc37ed6cb4de68a192597d0594b5c860b0d4a9e945a6f7ba5c` |
+| r4, neuroNCAP 20 against H22's Drive-JEPA run | `{data.dawam_nas}/bench/nofuture_ncap20_compare.json` | 2,643 | `1ea823bdb83b8ccedca79af88992932c3aa8c884b09bea59fb4bcb6793da43f0` |
+| r4, Bench2Drive 30 against P9's Drive-JEPA run | `{data.dawam_nas}/bench/nofuture_b2d30_compare.json` | 4,865 | `ee086b78725b712a08939781a2b49e6f2c2a5214e778e499a4a60682715236e2` |
+| r4, AlpaSim 30 against H22 step 2's Drive-JEPA run | `{data.dawam_nas}/bench/nofuture_alpasim30_compare.json` | 5,904 | `6a2f71416579d6d62852150dbce9ead3991503061fc3bb2c1b619caf68e0b33a` |
+| r4, NAVSIM gate subset against the gate manifest's Drive-JEPA run | `{data.dawam_nas}/bench/nofuture_navsim_compare.json` | 10,030 | `c440d9d02674c41507e2fb5a81e267ed57449ecdea142e1f6c0aea6dd238fad5` |
+| r4, KITScenes | `{data.dawam_nas}/bench/nofuture_kitscenes_compare.json` | 4,811 | `ee1dd80c1762eb51a89b13146b3642dab54618d609fe2275ede7710701d46de7` |
+| r4, nuScenes gate subset | `{data.dawam_nas}/bench/nofuture_nuscenes_compare.json` | 6,357 | `78c60ebbbecb67cdc08671d57d1d7434d8a8ff183de6317f17e917c8e819ed7f` |
+| r4 paired with r2 directly, AlpaSim 30 | `{data.dawam_nas}/bench/r4_vs_r2_alpasim30_compare.json` | 5,794 | `adb9fd2689b4543bbb5a2494c8997d99a6642f66f0df4d1b016176ce11208a67` |
+| r4 paired with r2 directly, Bench2Drive 30 | `{data.dawam_nas}/bench/r4_vs_r2_b2d30_compare.json` | 4,802 | `b8b6f7fa8409307265338f206f6b4a02b044f5e12c50a91de6a64feefab050a4` |
+| r4 paired with r2 directly, neuroNCAP 20 | `{data.dawam_nas}/bench/r4_vs_r2_ncap20_compare.json` | 2,113 | `320622fad280dded168f679e0b53db6294f1f6df1a71e1ef49d36d563b04a4b5` |

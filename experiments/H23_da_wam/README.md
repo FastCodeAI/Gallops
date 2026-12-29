@@ -1,7 +1,7 @@
 # H23 — Per-path future latents for the scorer (DA-WAM)
 
-**Owner:** Mitish · **Started:** 2026-12-07 · **Status:** done, closed 13 Dec 2026 (D27): not adopted, but can be
-considered for the future final architecture
+**Owner:** Mitish · **Started:** 2026-12-07 · **Status:** done, closed 13 Dec 2026 (D27) and again after follow-up 2
+on 29 Dec 2026 (D28): negative. The gain does not come from the predicted future
 
 The facts — runs, data, checkpoints, results, gate verdicts — live in
 [experiment.toml](experiment.toml) and are rendered into the repository README. This page is the
@@ -36,6 +36,13 @@ above all in closed loop.
 - **More closed-loop routes:** the gate's 7 Bench2Drive routes are too few to see anything (MDE 63.8). 13 more
   routes gave a tie (20 routes, exploratory), so both models drove fresh runs over the gate's seeded 30, 20 of
   them seen in the exploratory look, with the rule written first (P9). r2 later drove the same 30 (P11) and neuroNCAP's 20 pairs (P10).
+- **Follow-up 2, after the first close (r3, r4):** r2 trained again on the same cache, epochs, seed and code, once
+  with DA-WAM's anchor loss off (r3; the future predictor stays on, since the loss runs only through it) and once
+  with the future off as well (r4). With the future off the model builds Drive-JEPA's own scorer, so r4 is released
+  Drive-JEPA with its scorer trained 10 more epochs on navtrain: the control C that r1 planned and never ran. Both
+  drove the sets r2 drove. No prediction was written for them first (PREDICTIONS.md says so); they are read against
+  r2. Each run was stopped once (r3 by a NAS read error, r4 when benchmarks beside it filled the server's memory) and
+  continued from its last checkpoint (`RESUME_CKPT`).
 
 ## What it showed
 
@@ -68,10 +75,35 @@ weights' column is paddock's result (paddock PR #260), shown here because it is 
 - **Our small model (r1, A3)** loses on NAVSIM (0.741) and ties on KITScenes and nuScenes, as expected from a
   tenth of the data.
 
+### Follow-up 2: what turning the parts off did
+
+| Benchmark | Drive-JEPA | r2: future + loss | r3: future, no loss | r4: no future, no loss |
+|---|---:|---:|---:|---:|
+| **AlpaSim 30** | 0.571 | 0.683 (t 2.04) | 0.642 (t 1.71) | 0.630 (t 0.93) |
+| **Bench2Drive 30** | 40.9 | 55.1 (GAIN) | 53.5 (GAIN) | **56.2 (GAIN)** |
+| neuroNCAP 20 (0–5) | 4.01 | 3.79 | 3.59 | **4.11** |
+| KITScenes ADE, m (whole run) | 2.491 | 1.583 (GAIN) | 1.626 (GAIN) | **1.568 (GAIN)** |
+| nuScenes L2, m | 2.431 | 2.157 (GAIN) | 1.968 (GAIN) | **1.933 (GAIN)** |
+| NAVSIM v2 EPDMS (newer baseline) | 0.903 | not run on this baseline | 0.895 (NEUTRAL) | 0.896 (NEUTRAL) |
+
+r2's KITScenes cell is its whole run in paddock #260 (20261213T052847-987c7e), not the gate subset in its record. Each cell is paired with released Drive-JEPA; a verdict is named where the pair is a GAIN or REGRESSION, and the rest
+are NEUTRAL. The NAVSIM row uses the gate manifest's newer Drive-JEPA run (0.903), so it cannot be set beside r2's
+0.833, which was paired with the older one (0.857).
+
+- **With the future off, nothing gets measurably worse.** Paired with r2 directly, r4 is within noise on every
+  closed-loop set: lower on AlpaSim 30 (0.683 to 0.630, t −1.34), higher on Bench2Drive 30 (t 0.17) and neuroNCAP 20
+  (t 1.23). r3, the loss off alone, is the lowest of the three on Bench2Drive and neuroNCAP (not paired with r2). The
+  future predictor and the anchor loss add nothing these sets can see.
+- **What r2 gained, r4 gains too:** Bench2Drive 30 (t 2.78), KITScenes and nuScenes. On AlpaSim 30 neither clears
+  the bar against Drive-JEPA (r2 t 2.04, r4 t 0.93). r4 shows the same pattern of more
+  progress and less comfort on NAVSIM and nuScenes. It comes from training Drive-JEPA's scorer 10 more epochs on
+  navtrain.
+
 ## What this does not show
 
-- **That predicting the future causes the gain.** The same training with the future off (control C) was not run, so
-  a better-trained scorer could explain it.
+- **That predicting the future causes the gain.** At the first close this was open. Follow-up 2 answered it: with the
+  future off (r4) the Bench2Drive and open-loop gains are still there, and r4 is within noise of r2 everywhere, so a
+  better-trained scorer explains them.
 - **That the gain is DA-WAM's parts alone.** Paddock's two adapters differ: DA-WAM's keeps the car's sideways
   velocity and acceleration in the input, as NAVSIM's own data does, where Drive-JEPA's sets both to zero; and
   Drive-JEPA runs with its momentum-aware selection on, which DA-WAM does not have. Either could move the scores.
@@ -79,10 +111,20 @@ weights' column is paddock's result (paddock PR #260), shown here because it is 
 - **That each prediction came first, to an outsider.** Each was committed before its runs (P7 and P8 in 0ac1314, P9 in
   f82fc76, P10 and P11 in 3e4965b and 64f45a5), but the branch was not pushed until this record's PR, so the order
   rests on local commit dates.
-- **How stable it is.** One training run (seed 0) and one drive per route. Both Bench2Drive 30 gains share one
+- **How stable it is.** One training run (seed 0) per arm and one drive per route. Both Bench2Drive 30 gains share one
   Drive-JEPA run, so if that run was unlucky, both look better than they are.
 
 ## Decision
+
+**After follow-up 2: negative** (Mitish, 29 Dec 2026; D28 in `experiments/decisions.toml`). By the rule, r2's gate
+FAIL on NAVSIM v2 stands. Follow-up 2 explains the rest: scoring each path on its predicted future is not what improved
+the frozen model, since r4, with the future and the anchor loss off, is within noise of r2 on every set it was paired
+with r2 on. DA-WAM's future predictor is not taken further. Whether r2 still loses on NAVSIM under paddock's fixed
+NAVSIM scoring (#258, which r3's and r4's runs have and r2's does not) is not known. What did help, training Drive-JEPA's own
+scorer longer on navtrain, is a separate claim; if the team wants it, it needs its own hypothesis, a second seed and
+the gate.
+
+The first close, kept for the record:
 
 **Not adopted, but the frozen model can be considered for the future final architecture, after follow-ups 1
 and 2** (Mitish, 13 Dec 2026, reworded
@@ -103,6 +145,6 @@ PREDICTIONS.md planned the safety round if P7 and P8 passed. It was not run; H23
 Possible follow-ups, each its own run or hypothesis:
 
 1. Drive-JEPA with the same inputs as the frozen model, on AlpaSim 30 and Bench2Drive 30: no training needed, and it
-   says whether the gain is DA-WAM's at all.
-2. The frozen model trained with the future off (control C), on the same sets.
+   says whether the gain is DA-WAM's at all. Still open; it now bears on r4 as much as on r2.
+2. The frozen model trained with the future off (control C), on the same sets. Done: r3 and r4 (above).
 3. The safety round, aimed at the NAVSIM loss; then the gate again.

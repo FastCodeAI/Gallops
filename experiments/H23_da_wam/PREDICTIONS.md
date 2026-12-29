@@ -146,3 +146,10 @@ the per-path future is a likely cause; if not, it more likely came from DA-WAM's
 
 Checkpoints are chosen on the 21 held-out val logs (the last epoch unless val says otherwise); results are
 reported on navtest, which plays no part in the choice.
+
+## r3 and r4, follow-up 2 (added 2026-12-29, after both ran: no prediction was written for them)
+
+r3 (anchor loss off) and r4 (future off, control C above) were trained on 22-25 Dec and benchmarked on 24-29 Dec
+without a written prediction. They answer r2's open question, whether its gain is the future's, by comparison with
+r2 on the same sets, not by a rule written first, so they decide nothing on their own. Read them as the control
+the arms above planned and r1 did not run.

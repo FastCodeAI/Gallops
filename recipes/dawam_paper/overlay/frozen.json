@@ -30,6 +30,11 @@
       "sha256": "4b687c0fa3419cd433b78cf3e5accb3af0c2de114e700f78cea7792a1e549234",
       "as_run_sha256": "4b687c0fa3419cd433b78cf3e5accb3af0c2de114e700f78cea7792a1e549234",
       "note": "V-JEPA 2.0's encoder config, which DA-WAM's vendored vjepa2 omits and its 2.0 path reads from ./vjepa2/configs; copied from Drive-JEPA e21f474 navsim_v2/vjepa2 (differs from Meta's 204698b only in an unused ImageNet path and use_activation_checkpointing)"
+    },
+    "navsim_v1/navsim/planning/script/run_training.py": {
+      "sha256": "80192afd92f883446ff328033fbad0425dd03c0089ab58cec3a89141c90a8d1f",
+      "as_run_sha256": "80192afd92f883446ff328033fbad0425dd03c0089ab58cec3a89141c90a8d1f",
+      "note": "released file plus RESUME_CKPT: trainer.fit continues from a last.ckpt when it is set (added 2026-12-23 to resume H23.r3 after a NAS read error); unset, unchanged. r2 ran without it."
     }
   }
 }
