@@ -70,7 +70,7 @@ One structural change each, judged against the base by paddock's regression gate
 | [**H20**](experiments/H20_motion_history/CARD.md) | Car motion history | Siddesh | 🗑 dropped | AlpaSim mean windowed score, 30 scenes, history shown (line written beforehand 0.8194, not met) 0.7527 → **0.7771** (n=30 scenes) | ●●○○ moderate | — |
 | [**H21**](experiments/H21_reach_look_six_views/CARD.md) | Reach look, 6 views x 4 frames | Navvrat | ⏳ running | NAVSIM EPDMS 0.8572 → **0.8112** (n=1,018 tokens) | ●●○○ moderate · adapted, open-loop | ⛔ **FAIL** 2 Dec |
 | [**H22**](experiments/H22_actworld/CARD.md) | ActWorld reranker on released DJ | Siddesh | ❔ inconclusive | neuroNCAP NCAP score (0-5) 4.0635 → **3.9982** (n=200 samples) | ●●○○ moderate | ⏸ **HOLD** 6 Dec |
-| [**H23**](experiments/H23_da_wam/CARD.md) | Per-path future latents (DA-WAM) | Mitish | ❔ inconclusive | AlpaSim scene_score 0.571 → **0.683** (n=30 scenes) | ●●○○ moderate | ⛔ **FAIL** 13 Dec |
+| [**H23**](experiments/H23_da_wam/CARD.md) | Per-path future latents (DA-WAM) | Mitish | ❌ negative | AlpaSim scene_score 0.571 → **0.683** (n=30 scenes) | ●●○○ moderate | ⛔ **FAIL** 13 Dec |
 <!-- /experiments:hypotheses -->
 
 **Strength:** ●●●● proof · ●●●○ strong · ●●○○ moderate · ●○○○ argued · ○○○○ unverified.

@@ -10,9 +10,9 @@ track = "hypothesis"
 owner = "Mitish"
 benchmarks = ["navsim", "kitscenes", "nuscenes", "neuroncap", "bench2drive", "alpasim"]  # kitscenes, nuscenes, neuroncap, navsim, bench2drive, alpasim, hugsim, offline
 started = 2026-12-07
-ended = 2026-12-13
+ended = 2026-12-29
 status = "done"
-verdict = "inconclusive"
+verdict = "negative"
 question = """Drive-JEPA's scorer judges all 32 paths from the same scene features; it never sees what \
 each path would lead to. DA-WAM (arXiv 2608.19085) predicts a short future latent per path and scores the path on \
 it. Does DA-WAM drive better than released Drive-JEPA, open and closed loop? First the authors' released weights, \
@@ -21,15 +21,16 @@ hypothesis = """DA-WAM scores higher than released Drive-JEPA on AlpaSim's 30 sc
 than worse, and is not lower on neuroNCAP 15 and Bench2Drive 7. Refuted if AlpaSim is equal or lower."""
 predictions = "experiments/H23_da_wam/PREDICTIONS.md"
 narrative = "experiments/H23_da_wam/README.md"
-learned = """Not adopted, but can be considered for the future final architecture. DA-WAM's future predictor and \
-scorer, trained on a frozen released Drive-JEPA (r2), are not shown to beat Drive-JEPA on equal inputs. The gate FAILs it on NAVSIM v2 (0.857 to 0.833, t -3.60, \
-beyond its MDE): less time to collision and comfort, more progress. Closed loop it was higher and regressed nowhere: \
-Bench2Drive's 30 routes 40.9 to 55.1 (t 2.49, GAIN), AlpaSim's 30 scenes 0.571 to 0.683 (t 2.04, a tie by the gate's \
-reading, t crit 2.045; 12 scenes better, 4 worse), neuroNCAP's 20 pairs 4.01 to 3.79 (t -0.63, NEUTRAL). The gain \
-cannot be put down to predicting the future: there was no future-off control and one seed, and the two paddock \
-adapters feed different inputs (lateral velocity and acceleration, momentum). Pending follow-ups 1 (Drive-JEPA on the \
-same inputs) and 2 (future off). The authors' released weights, reported in paddock, FAIL the gate on NAVSIM (0.795) \
-and the AlpaSim rule (0.488)."""
+learned = """The predicted future is not what helped. Follow-up 2 trained r2 again with the anchor loss off (r3) and \
+with the future off as well (r4, released Drive-JEPA with only its own scorer trained 10 more epochs on navtrain), on \
+the same cache, epochs and seed. r4 matches or passes r2 everywhere: Bench2Drive's 30 routes 40.9 to 56.2 (t 2.78, \
+GAIN; r2 55.1, r3 53.5), AlpaSim's 30 scenes 0.571 to 0.630 (NEUTRAL; r2 0.683, r3 0.642), neuroNCAP's 20 pairs 4.01 \
+to 4.11 (NEUTRAL; r2 3.79, r3 3.59), KITScenes ADE 2.491 to 1.568 and nuScenes L2 2.431 to 1.933 (GAINs; r3 1.626 and \
+1.968). So the closed-loop and open-loop gains of the frozen model (r2) come from training the scorer further on \
+navtrain, not from scoring each path on its predicted future or from the anchor loss. One seed per arm and one drive \
+per route; the two paddock adapters still feed different inputs (lateral velocity and acceleration, momentum), which \
+is follow-up 1. r2 is not adopted: the gate FAILs it on NAVSIM v2 (0.857 to 0.833, t -3.60). The authors' released \
+weights, reported in paddock, FAIL the gate on NAVSIM (0.795) and the AlpaSim rule (0.488)."""
 parents = []  # released Drive-JEPA / DA-WAM code
 external = [
   "The released weights are not trained here: navsim_final.ckpt and vjepa2_1_vitl.pt are the authors' release (Hugging Face Ruiguo1/DA-WAM, linked from LeapWM/da-wam at 2a97caf); POINTERS.md lists them with bytes and sha256.",
@@ -379,6 +380,275 @@ notes = "Prediction P7/P8 committed before training (0ac1314), P10/P11 before an
     mde = "0.457"
     units = 10
     verdict = "CONFIG DIFFERS"
+
+
+[[runs]]
+id = "H23.r3"
+label = "Follow-up 2a, anchor loss off: r2 exactly, but without DA-WAM's counterfactual joint (anchor) loss; the future predictor stays on. All of navtrain, 10 epochs, seed 0, one GPU"
+started = 2026-12-22
+ended = 2026-12-24
+start_from = "released Drive-JEPA checkpoint (drive_jepa_perception_based_agent_vitl_v2.ckpt), as r2: all 495 of its tensors; the scorer starts from Drive-JEPA's own 30 scorer tensors plus DA-WAM's 39 new ones, and the future predictor from scratch"
+trained = ["future predictor and dense decoder", "scorer"]
+frozen = ["V-JEPA 2.0 encoder", "BEV features", "planner (32 proposals)", "EMA target encoder (a copy of the frozen encoder)"]
+train_git_sha = "8b3b9d5"
+
+notes = "Run with JOINT=false (scripts/train_ablation.sh nojoint full, small.sh's frozen mode): the anchor loss runs only through the future predictor, so this arm keeps the future and drops the loss. No prediction was written before r3 or r4: they test r2's open question (README, follow-up 2), and are read against r2 and against Drive-JEPA, not against a rule. Launched 13 minutes before its switches were committed (8b3b9d5, the same content). On 23 Dec, in its 7th epoch (86 %), it stopped on an Input/output error reading the cache from the NAS; it was continued from that run's last.ckpt (weights, optimizer, epoch) with RESUME_CKPT (3146396), so epochs 7 to 10 saw the data in a different order than an unbroken run would. The last epoch is the one evaluated, as for r2. Its benchmarks ran one at a time through paddock (branch mitish/dawam at 6eca864, then 6aada53, which only lengthens the model's start-up limit), from a local copy of the checkpoint (same bytes; the NAS ran below 1 MB/s): the gate (--tier all, stopped after the quick tier; scripts/bench_nojoint.sh), then neuroNCAP 20, Bench2Drive 30 and AlpaSim 30 (scripts/bench_nojoint_main.sh). The open-loop rows were re-paired afterwards (scripts/compare_ablation.sh). Paddock marks every run invalid for the leaderboard, as for r2."
+
+  [runs.code]
+  modules = ["gallops.drivejepa_wajepa.code"]
+  as_run = ["experiments/H23_da_wam/scripts/", "recipes/dawam_paper/overlay/frozen/"]
+
+  [[runs.data]]
+  dataset = "navsim"
+  split = "navtrain"
+  role = "train"
+  n = 79572
+  unit = "scenes"
+  note = "r2's cache, unchanged (train_ablation.sh refuses a full run on fewer than 75,000 cached scenes)"
+
+  [runs.checkpoint]
+  model = "dawam"
+  train_run = "h23_nojoint"
+  step = 10
+  step_unit = "epoch"
+  file = "last.ckpt"
+  weights_sha256 = "ad379de006055cea33cb666077a8d34913b992822174342effaf8188104059ac"
+  location = "{data.dawam_nas}/exp/ke/h23_nojoint/12.23_17.56/checkpoints/"
+  sidecar = false
+  shipped_as = "a Lightning checkpoint, loaded by paddock's dawam adapter as DAWAM_CHECKPOINT, with DAWAM_ENCODER=2.0 and DAWAM_PRETRAIN set to Drive-JEPA's V-JEPA 2.0 encoder (vitl_merge_3dataset_e50.pt) (the same settings as r2)"
+
+  [[runs.results]]
+  bench = "alpasim"
+  metric = "scene_score"
+  subset = "30 scenes, H22 step 2's set"
+  n = 30
+  unit = "scene"
+  baseline = "released Drive-JEPA, H22 step 2's run 20261206T180744-538ed6, paired per scene"
+  baseline_value = "0.571"
+  value = "0.642"
+  better = "higher"
+  strength = "moderate"
+  se = "0.042"
+  t = "1.71"
+  note = "NEUTRAL by tools.gate compare (t crit 2.045, MDE 0.121). Progress 0.550 to 0.642 (GAIN); at-fault collision and off-road unchanged (0.100). r2 read 0.683."
+  source = "nojoint_alpasim30_compare.json (POINTERS.md)"
+
+  [[runs.results]]
+  bench = "bench2drive"
+  metric = "driving score"
+  subset = "30 routes (P9's)"
+  n = 30
+  unit = "route"
+  baseline = "released Drive-JEPA, P9's run 20261211T042406-8d2206, paired per route"
+  baseline_value = "40.9"
+  value = "53.5"
+  better = "higher"
+  strength = "moderate"
+  se = "4.50"
+  t = "2.80"
+  note = "GAIN by tools.gate compare (t crit 2.045, MDE 13.0). Route completion 56.3 to 72.6 (GAIN), collision rate 0.30 to 0.33 (NEUTRAL). r2 read 55.1. One drive per route, against the same Drive-JEPA run as r2 and r4."
+  source = "nojoint_b2d30_compare.json (POINTERS.md)"
+
+  [[runs.results]]
+  bench = "neuroncap"
+  metric = "NCAP score (0-5)"
+  subset = "all 20 official scenario-scene pairs"
+  n = 20
+  unit = "scenario pair"
+  baseline = "released Drive-JEPA, H22's run 20261207T064622-a9117d, the same single run of each pair"
+  baseline_value = "4.009"
+  value = "3.591"
+  better = "higher"
+  strength = "moderate"
+  se = "0.275"
+  t = "-1.52"
+  note = "NEUTRAL by tools.gate compare (t crit 2.093, MDE 0.81). r2 read 3.794. One run each; 11 of the 20 pairs come from the run's first pass, the other 9 from the script's resume of the pairs that failed there."
+  source = "nojoint_ncap20_compare.json (POINTERS.md)"
+
+  [[runs.results]]
+  bench = "navsim"
+  metric = "EPDMS"
+  subset = "the gate's NAVSIM subset"
+  n = 1018
+  unit = "scene"
+  baseline = "released Drive-JEPA, drivejepa:20261222T073332-f1e39f (the gate manifest's NAVSIM baseline since 22 Dec), paired per scene"
+  baseline_value = "0.903"
+  value = "0.895"
+  better = "higher"
+  strength = "moderate"
+  se = "0.007"
+  t = "-1.06"
+  flags = ["open-loop"]
+  note = "NEUTRAL by tools.gate compare, t clustered on 126 logs (t crit 1.98), MDE 0.019. Progress 0.867 to 0.893 (GAIN), comfort 0.977 to 0.953 (REGRESSION). r2's NAVSIM row (0.857 to 0.833) was paired with an earlier Drive-JEPA run, 20261130T203116-f1e39f; the gate manifest's NAVSIM baseline changed on 22 Dec (paddock job 20261222T070459-naren-e723) and reads 0.903, so this row is not comparable with r2's."
+  source = "nojoint_navsim_compare.json (POINTERS.md)"
+
+  [[runs.results]]
+  bench = "kitscenes"
+  metric = "ADE (m)"
+  subset = "paddock's KITScenes run, no overlap filter (223 keyframes in 140 scenes)"
+  n = 223
+  unit = "keyframe"
+  baseline = "released Drive-JEPA, drivejepa:20261201T004858-d4e371, paired per keyframe"
+  baseline_value = "2.491"
+  value = "1.626"
+  better = "lower"
+  strength = "moderate"
+  se = "0.173"
+  t = "5.00"
+  flags = ["open-loop"]
+  note = "GAIN by tools.gate compare, t clustered on 140 scenes (t crit 1.98), MDE 0.488. Progress GAIN, comfort NEUTRAL. The whole run, not r2's gate subset of 186 keyframes."
+  source = "nojoint_kitscenes_compare.json (POINTERS.md)"
+
+  [[runs.results]]
+  bench = "nuscenes"
+  metric = "L2 avg (m)"
+  subset = "the gate's nuScenes subset"
+  n = 1000
+  unit = "sample"
+  baseline = "released Drive-JEPA, drivejepa:20261130T211213-46948f, paired per sample"
+  baseline_value = "2.431"
+  value = "1.968"
+  better = "lower"
+  strength = "moderate"
+  se = "0.105"
+  t = "4.42"
+  flags = ["open-loop"]
+  note = "GAIN by tools.gate compare, t clustered on 143 units (t crit 1.98), MDE 0.295. Collision rate 0.021 to 0.006 (GAIN); comfort 0.412 to 0.322 (REGRESSION). r2 read 2.157."
+  source = "nojoint_nuscenes_compare.json (POINTERS.md)"
+
+[[runs]]
+id = "H23.r4"
+label = "Follow-up 2b, future off (control C): released Drive-JEPA frozen, and only its own scorer trains, with no future predictor and no anchor loss. All of navtrain, 10 epochs, seed 0, one GPU"
+started = 2026-12-24
+ended = 2026-12-25
+start_from = "released Drive-JEPA checkpoint (drive_jepa_perception_based_agent_vitl_v2.ckpt), all 495 of its tensors, its own scorer included; nothing new is added"
+trained = ["scorer (Drive-JEPA's own)"]
+frozen = ["V-JEPA 2.0 encoder", "BEV features", "planner (32 proposals)"]
+train_git_sha = "3146396"
+
+notes = "Run with FUTURE=false JOINT=false (scripts/train_ablation.sh nofuture full): with the future off the model builds Drive-JEPA's own Scorer, not DA-WAM's, so this is released Drive-JEPA with its scorer trained 10 more epochs on navtrain, on the same cache, epochs, seed and code as r2 and r3. No prediction was written first (see r3). Stopped on 24 Dec after its first epoch, when benchmarks run beside it filled the shared server's memory; continued from that run's last.ckpt with RESUME_CKPT, so later epochs saw the data in a different order. The last epoch is the one evaluated. Benchmarks through paddock (branch mitish/dawam at 34e0f30, which adds DAWAM_FUTURE=off, then 746b5c9 for neuroNCAP's 60-minute renderer start-up limit), one at a time: Bench2Drive 30, AlpaSim 30 and the gate's open-loop subsets (scripts/bench_nofuture_rest.sh; its Bench2Drive and AlpaSim quick subsets were skipped, their 30-unit runs being done), then neuroNCAP 20 (scripts/bench_nofuture_ncap.sh), whose results file was written by --resume when the checkout's disk filled (scripts/compare_ablation.sh). A strict CPU load of the checkpoint (scripts/load_test_nofuture.sh) checked first that every tensor loads with the future off."
+
+  [runs.code]
+  modules = ["gallops.drivejepa_wajepa.code"]
+  as_run = ["experiments/H23_da_wam/scripts/", "recipes/dawam_paper/overlay/frozen/"]
+
+  [[runs.data]]
+  dataset = "navsim"
+  split = "navtrain"
+  role = "train"
+  n = 79572
+  unit = "scenes"
+  note = "r2's cache, unchanged (train_ablation.sh refuses a full run on fewer than 75,000 cached scenes)"
+
+  [runs.checkpoint]
+  model = "dawam"
+  train_run = "h23_nofuture"
+  step = 10
+  step_unit = "epoch"
+  file = "last.ckpt"
+  weights_sha256 = "c4f4c24bea6edea2c4466300b6bd0161faad04418ca2d844c5931d59a01dbb96"
+  location = "{data.dawam_nas}/exp/ke/h23_nofuture/12.24_13.51/checkpoints/"
+  sidecar = false
+  shipped_as = "a Lightning checkpoint, loaded by paddock's dawam adapter as DAWAM_CHECKPOINT, with DAWAM_ENCODER=2.0 and DAWAM_PRETRAIN set to Drive-JEPA's V-JEPA 2.0 encoder (vitl_merge_3dataset_e50.pt), and DAWAM_FUTURE=off (paddock 34e0f30)"
+
+  [[runs.results]]
+  bench = "alpasim"
+  metric = "scene_score"
+  subset = "30 scenes, H22 step 2's set"
+  n = 30
+  unit = "scene"
+  baseline = "released Drive-JEPA, H22 step 2's run 20261206T180744-538ed6, paired per scene"
+  baseline_value = "0.571"
+  value = "0.630"
+  better = "higher"
+  strength = "moderate"
+  se = "0.064"
+  t = "0.93"
+  note = "NEUTRAL by tools.gate compare (t crit 2.045, MDE 0.186). Progress 0.550 to 0.679 (GAIN); at-fault collision 0.100 to 0.100, off-road 0.100 to 0.133 (NEUTRAL). r2 read 0.683, r3 0.642."
+  source = "nofuture_alpasim30_compare.json (POINTERS.md)"
+
+  [[runs.results]]
+  bench = "bench2drive"
+  metric = "driving score"
+  subset = "30 routes (P9's)"
+  n = 30
+  unit = "route"
+  baseline = "released Drive-JEPA, P9's run 20261211T042406-8d2206, paired per route"
+  baseline_value = "40.9"
+  value = "56.2"
+  better = "higher"
+  strength = "moderate"
+  se = "5.49"
+  t = "2.78"
+  note = "GAIN by tools.gate compare (t crit 2.045, MDE 15.9). Route completion 56.3 to 68.5 (NEUTRAL, t 2.04), collision rate 0.30 to 0.30. r2 read 55.1, r3 53.5. One route hung in CARLA for 4 hours and was driven again by the script's resume."
+  source = "nofuture_b2d30_compare.json (POINTERS.md)"
+
+  [[runs.results]]
+  bench = "neuroncap"
+  metric = "NCAP score (0-5)"
+  subset = "all 20 official scenario-scene pairs"
+  n = 20
+  unit = "scenario pair"
+  baseline = "released Drive-JEPA, H22's run 20261207T064622-a9117d, the same single run of each pair"
+  baseline_value = "4.009"
+  value = "4.107"
+  better = "higher"
+  strength = "moderate"
+  se = "0.346"
+  t = "0.28"
+  note = "NEUTRAL by tools.gate compare (t crit 2.093, MDE 1.02). r2 read 3.794, r3 3.591. One run each."
+  source = "nofuture_ncap20_compare.json (POINTERS.md)"
+
+  [[runs.results]]
+  bench = "navsim"
+  metric = "EPDMS"
+  subset = "the gate's NAVSIM subset"
+  n = 1018
+  unit = "scene"
+  baseline = "released Drive-JEPA, drivejepa:20261222T073332-f1e39f (the gate manifest's NAVSIM baseline since 22 Dec), paired per scene"
+  baseline_value = "0.903"
+  value = "0.896"
+  better = "higher"
+  strength = "moderate"
+  se = "0.006"
+  t = "-1.17"
+  flags = ["open-loop"]
+  note = "NEUTRAL by tools.gate compare, t clustered on 126 logs (t crit 1.98), MDE 0.016. Progress 0.867 to 0.891 and PDM style 0.921 to 0.931 (GAIN), comfort 0.977 to 0.960 (REGRESSION). r2's NAVSIM row (0.857 to 0.833) was paired with an earlier Drive-JEPA run, 20261130T203116-f1e39f; the gate manifest's NAVSIM baseline changed on 22 Dec (paddock job 20261222T070459-naren-e723) and reads 0.903, so this row is not comparable with r2's."
+  source = "nofuture_navsim_compare.json (POINTERS.md)"
+
+  [[runs.results]]
+  bench = "kitscenes"
+  metric = "ADE (m)"
+  subset = "paddock's KITScenes run, no overlap filter (223 keyframes in 140 scenes)"
+  n = 223
+  unit = "keyframe"
+  baseline = "released Drive-JEPA, drivejepa:20261201T004858-d4e371, paired per keyframe"
+  baseline_value = "2.491"
+  value = "1.568"
+  better = "lower"
+  strength = "moderate"
+  se = "0.172"
+  t = "5.38"
+  flags = ["open-loop"]
+  note = "GAIN by tools.gate compare, t clustered on 140 scenes (t crit 1.98), MDE 0.484. Progress GAIN, comfort NEUTRAL. r3 read 1.626."
+  source = "nofuture_kitscenes_compare.json (POINTERS.md)"
+
+  [[runs.results]]
+  bench = "nuscenes"
+  metric = "L2 avg (m)"
+  subset = "the gate's nuScenes subset"
+  n = 1000
+  unit = "sample"
+  baseline = "released Drive-JEPA, drivejepa:20261130T211213-46948f, paired per sample"
+  baseline_value = "2.431"
+  value = "1.933"
+  better = "lower"
+  strength = "moderate"
+  se = "0.111"
+  t = "4.51"
+  flags = ["open-loop"]
+  note = "GAIN by tools.gate compare, t clustered on 143 units (t crit 1.98), MDE 0.312. Collision rate 0.021 to 0.006 (GAIN); comfort 0.412 to 0.344 (REGRESSION). r2 read 2.157, r3 1.968."
+  source = "nofuture_nuscenes_compare.json (POINTERS.md)"
 
 [[checks]]
 name = "The authors' released DA-WAM weights, through paddock (gate --tier all, AlpaSim 30, Bench2Drive 30)"

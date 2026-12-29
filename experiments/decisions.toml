@@ -318,3 +318,20 @@ The authors' released weights, reported in paddock, are rejected: gate FAIL on N
 by = ["Mitish"]
 evidence = ["H23.r2"]
 source = "Mitish, 13 Dec 2026, in H23's results PR; reworded 22 Dec 2026 after Naren's review of that PR (finding 3)"
+
+[[decision]]
+id = "D28"
+date = 2026-12-29
+short = "H23 negative: the frozen model's gain is the scorer's extra training, not the predicted future"
+decision = """H23 closes negative after follow-up 2. r2 was trained again on the same cache, epochs and seed with \
+DA-WAM's anchor loss off (H23.r3) and with the future predictor off as well (H23.r4, released Drive-JEPA with only its \
+own scorer trained 10 more epochs on navtrain). r4 matches or passes r2 on every set: Bench2Drive's 30 routes 40.9 to \
+56.2 (t 2.78, GAIN; r2 55.1), AlpaSim's 30 scenes 0.571 to 0.630 (NEUTRAL; r2 0.683), neuroNCAP's 20 pairs 4.01 to \
+4.11 (NEUTRAL; r2 3.79), KITScenes and nuScenes GAINs as large as r3's. So scoring each path on its predicted future, \
+and the anchor loss, add nothing these sets can see, and DA-WAM's future predictor is not taken further. Training \
+Drive-JEPA's scorer longer is a separate claim: one seed, no gate, and Drive-JEPA's adapter still differs in its \
+inputs (follow-up 1), so it is not adopted here; if wanted, it is its own hypothesis. No prediction was written \
+before r3 or r4."""
+by = ["Mitish"]
+evidence = ["H23.r2", "H23.r3", "H23.r4"]
+source = "Mitish, 29 Dec 2026, in the PR recording H23.r3 and H23.r4"
